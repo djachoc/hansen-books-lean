@@ -1,0 +1,29 @@
+[Econometrics: records](../README.md) / [`ch21`](README.md)
+
+### Theorem 21.1
+
+**Depends on:** Definition (21.2 sharp regression discontinuity design), Definition (21.3 cut-off conditional ATE and potential outcome CEFs)
+
+**Regime.** sharp RDD assignment D = 1{X >= c}; potential outcome CEFs m_0(x) and m_1(x) continuous at x = c; no sampling scheme stated (population identification)
+
+**Delivers.** identification of the cut-off conditional ATE as the CEF jump m(c+) - m(c-)
+
+**Statement.**
+Theorem 21.1 Assume that treatment is assigned as $D=\mathbb{1}\lbrace X \geq c\rbrace$. Suppose that $m _ {0}(x)$ and $m _ {1}(x)$ are continuous at $x=c$. Then $\bar{\theta}=m(c+)-m(c-)$.
+
+**Proof.**
+A formal proof of Theorem 21.1 is simple. We can write the observed outcome as $Y=Y _ {0} \mathbb{1}\lbrace X\lt c\rbrace+$ $Y _ {1} \mathbb{1}\lbrace X \geq c\rbrace$. Taking expectations conditional on $X=x$ we find
+
+$$
+    m(x)=m _ {0}(x) \mathbb{1}\lbrace x\lt c\rbrace+m _ {1}(x) \mathbb{1}\lbrace x \geq c\rbrace . \qquad (21.1)
+$$
+
+Since $m _ {0}(x)$ and $m _ {1}(x)$ are continuous at $x=c$, we deduce $m(c+)=m _ {1}(c)$ and $m(c-)=m _ {0}(c)$. Thus $m(c+)-m(c-)=m _ {1}(c)-m _ {0}(c)=\theta(c)$, as claimed.
+
+**Note (addendum).** Mathematical completion: Rigorous population identification is ensured by three implicit hypotheses (sufficient, not necessary: (ii) and (iii) may be replaced by $ℙ[X \in (c - \delta, c)] \gt 0$ and $ℙ[X \in (c, c + \delta)] \gt 0$ for every ${\delta \gt 0}$, under which every version $m$ that has one-sided limits at $c$ satisfies $m(c+) = m _ {1}(c)$ and $m(c-) = m _ {0}(c)$; for example, $X$ with atoms only at the points $c \pm 1/n$ violates (ii) yet identifies $\bar{\theta}$) in addition to $D = \mathbb{1}\lbrace X \ge c\rbrace$ and continuity of versions $m _ {0}, m _ {1}$ at $x = c$: (i) $Y _ {0}, Y _ {1} \in L^{1}(ℙ)$ so $Y = Y _ {0}\mathbb{1}\lbrace X \lt c\rbrace + Y _ {1}\mathbb{1}\lbrace X \ge c\rbrace \in L^{1}(ℙ)$; (ii) two-sided local support positivity around $c$, namely there exists $\delta _ {0} \gt 0$ such that $P _ {X}(U) \gt 0$ for every nonempty open subset $U \subset (c - \delta _ {0}, c) \cup (c, c + \delta _ {0})$ (sufficiently, $X$ has Lebesgue density $f(x) \gt 0$ on $(c - \delta _ {0}, c) \cup (c, c + \delta _ {0}){}$); and (iii) continuity of a version $m(x)$ of $𝔼[Y \mid X = x]$ on $(c - \delta _ {0}, c)$ and $(c, c + \delta _ {0})$ (counterexample if (ii) is dropped: when $X \sim \mathop{\mathrm{Uniform}}\nolimits[c, c + 1]$ so $ℙ[X \lt c] = 0$, any arbitrary Borel function on $(-\infty, c)$ is a valid version of $𝔼[Y \mid X = x]$, leaving $m(c-)$ and $\bar{\theta}$ unidentified despite smooth $m _ {0}, m _ {1}$). To prove `Theorem 21.1` measure-theoretically, since $\mathbb{1}\lbrace X \lt c\rbrace$ and $\mathbb{1}\lbrace X \ge c\rbrace$ are bounded $\sigma(X)$-measurable random variables, linearity and `Theorem 2.3` yield $𝔼[Y \mid X] = \mathbb{1}\lbrace X \lt c\rbrace 𝔼[Y _ {0} \mid X] + \mathbb{1}\lbrace X \ge c\rbrace 𝔼[Y _ {1} \mid X]$ $ℙ$-a.s., so $\widetilde{m}(x) := m _ {0}(x)\mathbb{1}\lbrace x \lt c\rbrace + m _ {1}(x)\mathbb{1}\lbrace x \ge c\rbrace$ satisfies $m(x) = \widetilde{m}(x)$ for $P _ {X}$-a.e. $x$. By (ii), $\lbrace x \in (c - \delta _ {0}, c) : m(x) = m _ {0}(x)\rbrace$ is dense in $(c - \delta _ {0}, c)$ and $\lbrace x \in (c, c + \delta _ {0}) : m(x) = m _ {1}(x)\rbrace$ is dense in $(c, c + \delta _ {0})$, so, for any sequence $y _ {k} \in (c - \delta _ {0}, c)$ with $y _ {k} \to c$, continuity of $m$ at each $y _ {k}$ and density yield points $x _ {k}$ of the first set with $\vert x _ {k} - y _ {k}\vert \lt 1/k$ and $\vert m(x _ {k}) - m(y _ {k})\vert \lt 1/k$, hence $x _ {k} \to c$ from the left, $m(y _ {k}) - m(x _ {k}) \to 0$ and $m(x _ {k}) = m _ {0}(x _ {k}) \to m _ {0}(c)$ by continuity of $m _ {0}$ at $c$; thus $m(c-)$ exists and equals $m _ {0}(c)$, and symmetrically $m(c+) = m _ {1}(c)$ via the second set. This gives $\lim _ {x \downarrow c} m(x) = \lim _ {x \downarrow c} m _ {1}(x) = m _ {1}(c)$ (using right-continuity of $m _ {1}$ at $c$, while left-continuity links $m _ {1}(c)$ to the counterfactual treated mean at $c-$) and $\lim _ {x \uparrow c} m(x) = \lim _ {x \uparrow c} m _ {0}(x) = m _ {0}(c)$, whence $m(c+) - m(c-) = m _ {1}(c) - m _ {0}(c) = \theta(c) = \bar{\theta}$ (Hahn, Todd, and Van der Klaauw (2001, Theorem 1)). Analogously, in a sharp Regression Kink Design (RKD) where a continuous policy $B = b(X)$ is continuous at $c$ with slope kink $b'(c+) \ne b'(c-)$ in $Y = g(B, X, U)$, smoothness of $g$ and of the conditional law of $U \mid X = x$ across $c$ identifies the marginal causal effect $𝔼[\partial _ {b} g(b(c), c, U) \mid X = c] = \frac{m'(c+) - m'(c-)}{b'(c+) - b'(c-)}$ (Card, Lee, Pei, and Weber (2015, Proposition 1)), while in binary sharp RDD with $m _ {0}, m _ {1} \in C^{1}$, $m'(c+) - m'(c-) = \theta'(c)$.
+
+**Note.** The proof is given in running text at the end of Section 21.3 following commentary on the theorem. Attributed to Hahn, Todd, and Van der Klaauw (2001). Section 21.3 Identification. Source passage: Ch_21/Ch_21.md, lines 39-39; proof lines 51-57; manuscript p. 747.
+
+**Note (references).** (1) Card, David, David S. Lee, Zhuan Pei, and Andrea Weber (2015): “Inference on causal effects in a generalized regression kink design,” *Econometrica*, 83, 2453-2483. · [DOI 10.3982/ECTA11224](https://doi.org/10.3982/ECTA11224) (2) Hahn, Jinyong, Petra Todd, and Wilbert van der Klaauw (2001): “Identification and estimation of treatment effects with a regression-discontinuity design,” *Econometrica*, 69, 201-209. · [DOI 10.1111/1468-0262.00183](https://doi.org/10.1111/1468-0262.00183)
+
+**Note (machine verification):** [Lean 4 proof](../../../lean/Hansen_METRICS/Ch21/Identification.lean#L80-L110). Also: [`theorem_21_1`](../../../lean/Hansen_METRICS/Ch21/Identification.lean#L61-L78)

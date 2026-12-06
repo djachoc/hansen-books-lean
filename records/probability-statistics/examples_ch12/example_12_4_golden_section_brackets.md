@@ -1,0 +1,12 @@
+[Probability and Statistics: records](../README.md) / [`examples_ch12`](README.md)
+
+### Example (12.4 golden-section brackets)
+
+**Depends on:** Procedure (12.4 golden-section search), Example (12.4 Newton minimization iterations), Result (12.4 golden-section bracket length)
+
+**Statement.**
+To illustrate, Figure 12.2(b) shows the golden section iteration sequence starting with the bracket [0.1,4] marked with " $a$ " and " $b$ ". We sketched a dotted line between $f(a)$ and $f(b)$, calculated the intermediate points $c=1.6$ and $d=2.5$, marked on the line, and computed $f(c)$ and $f(d)$, marked with the arrows. Since $f(c)\lt f(d)$ (slightly) we move the right endpoint to $d$, obtaining the bracket $[a, d]=[0.1,2.5]$. We sketched a dotted line between $f(a)$ and $f(d)$ and calculated the new intermediate point $e=1.0$, labeled " $e$ ", with an arrow to $f(e)$. Since $f(e)\gt f(c)$ we move the left endpoint to $e$, obtaining the bracket $[e, d]=[1.0,2.5]$. We sketched a dotted line between $f(e)$ and $f(d)$, calculated the intermediate point $f=1.9$. Since $f(c)\gt f(f)$ we move the left endpoint to $c$, obtaining the bracket $[c, d]=[1.6,2.5]$. Each iteration reduces the bracket length by 38\%. By 16 iterations the bracket is [1.99,2.00] with length less than 0.01 . This search required $N=16$ function evaluations.
+
+**Note (addendum).** Mathematical completion: On $[0.1, 4]$, $f(x) = -\log(x) + x/2$ is strictly unimodal since $f^{\prime}(x) = -x^{-1} + 1/2 \lt 0$ on $[0.1, 2)$ and $f^{\prime}(x) \gt 0$ on $(2, 4]$, with $f(0.1) \approx 2.3526 \gt f(c _ {0}) \approx 0.3313$ and $f(d _ {0}) \approx 0.3348 \lt f(4) \approx 0.6137$ at $c _ {0} \approx 1.5897, d _ {0} \approx 2.5103$. Distinguishing bracket-reduction iterations $N$ from function calls ($N + 2$ interior calls, or $N + 4$ if $f(0.1)$ and $f(4)$ are evaluated in step 2): starting from width ${3.9}$, width first falls below ${0.01}$ at $N = 13$ reductions ($3.9\varphi^{-13} \approx 0.00749$, bracket $[1.9973, 2.0047]$, ${15}$ interior calls); ${16}$ interior calls ($N = 14$ reductions) yield $[1.9973, 2.0019]$ of width ${0.00463}$; and $N = 16$ reductions (${18}$ interior calls) yield $[1.9990, 2.0008]$ of width $3.9\varphi^{-16} \approx 0.00177$.
+
+**Note.** The criterion and interval for Figure 12.2 are specified in the Newton example in this section. Section 12.4 Minimization in One Dimension. Source passage: Ch_12/Ch_12.md, lines 352-352; manuscript p. 257.

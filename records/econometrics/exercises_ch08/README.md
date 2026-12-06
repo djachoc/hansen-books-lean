@@ -1,0 +1,26 @@
+# Econometrics: Restricted Estimation, exercises
+
+The 22 records of [`exercises_ch08.md`](../exercises_ch08.md), one page each. [All chapters](../README.md) of *Econometrics*.
+
+- [Exercise 8.1](exercise_8_1.md)
+- [Exercise 8.2](exercise_8_2.md)
+- [Exercise 8.3](exercise_8_3.md)
+- [Exercise 8.4](exercise_8_4.md)
+- [Exercise 8.5](exercise_8_5.md)
+- [Exercise 8.6](exercise_8_6.md)
+- [Exercise 8.7](exercise_8_7.md)
+- [Exercise 8.8](exercise_8_8.md)
+- [Exercise 8.9](exercise_8_9.md)
+- [Exercise 8.10](exercise_8_10.md)
+- [Exercise 8.11](exercise_8_11.md)
+- [Exercise 8.12](exercise_8_12.md)
+- [Exercise 8.13](exercise_8_13.md)
+- [Exercise 8.14](exercise_8_14.md)
+- [Exercise 8.15](exercise_8_15.md)
+- [Exercise 8.16](exercise_8_16.md)
+- [Exercise 8.17](exercise_8_17.md)
+- [Exercise 8.18](exercise_8_18.md)
+- [Exercise 8.19](exercise_8_19.md)
+- [Exercise 8.20](exercise_8_20.md)
+- [Exercise 8.21](exercise_8_21.md)
+- [Exercise 8.22](exercise_8_22.md)

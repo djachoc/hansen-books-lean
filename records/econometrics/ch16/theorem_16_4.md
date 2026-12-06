@@ -1,0 +1,28 @@
+[Econometrics: records](../README.md) / [`ch16`](README.md)
+
+### Theorem 16.4
+
+**Depends on:** Definition 16.1, Definition (16.2 uniform metric), Theorem 14.15
+
+**Regime.** Unit root process $Y _ t$ whose first difference $\Delta Y _ t$ is strictly stationary, mean zero, and $\alpha$-mixing with $𝔼\Vert\Delta Y _ t\Vert^r \lt \infty$ and $\sum _ {\ell=1}^\infty \alpha(\ell)^{1 - 2/r} \lt \infty$ for some $r \gt 2$.
+
+**Delivers.** Functional weak convergence $Z _ n(r) = n^{-1/2} Y _ {\lfloor nr \rfloor} \xrightarrow{d} B(r)$ over $r \in [0, 1]$ to a vector Brownian motion with long-run covariance matrix $\Omega$.
+
+**Statement.**
+**Theorem 16.4** If $\Delta Y _ {t}$ is strictly stationary, $𝔼\left[\Delta Y _ {t}\right]=0$, with mixing coefficients $\alpha(\ell)$, and for some $r\gt2, 𝔼\left\Vert\Delta Y _ {t}\right\Vert^{r}\lt\infty$ and $\sum _ {\ell=1}^{\infty} \alpha(\ell)^{1-2 / r}\lt\infty$, then as a function over $r \in[0,1], Z _ {n}(r) \xrightarrow[d]{ } B(r)$, a vector Brownian motion with covariance matrix
+
+$$
+    \Omega=\sum _ {\ell=-\infty}^{\infty} 𝔼\left[\Delta Y _ {t} \Delta Y _ {t-\ell}\right] . \qquad (16.5)
+$$
+
+**Proof.** Not proved in source. The book says: "For a proof see Davidson (1994, Theorems 31.5 and 31.15)."
+
+**Note (printed slip).** Equation (16.5) prints $\Omega = \sum _ {\ell=-\infty}^\infty 𝔼[\Delta Y _ t \Delta Y _ {t-\ell}]$ without a transpose prime on the second factor; for vector-valued $\Delta Y _ t$ read $\Omega = \sum _ {\ell=-\infty}^\infty 𝔼[\Delta Y _ t \Delta Y _ {t-\ell}']$.
+
+**Note (addendum).** Mathematical completion (omitted proof of $\alpha$-mixing FCLT): Assume $Y _ {0} = O _ {p}(1)$ so $n^{-1/2}Y _ {0} \xrightarrow{p} 0$ (note also that the cited Theorems 31.5 and 31.15 refer to the second edition of Davidson's text; in the first edition Davidson (1994), the corresponding $\alpha$-mixing FCLTs, under their own NED and mixing-size conditions, are Davidson (1994, Theorem 29.6), Davidson (1994, Corollary 29.7), and Davidson (1994, Corollary 29.19)). Set $X _ {t} := \Delta Y _ {t} \in ℝ^{m}$ and $ℱ _ {t} := \sigma(X _ {s} : s \le t)$. First, by Davydov's $\alpha$-mixing covariance inequality (`Theorem 14.13`, $\Vert 𝔼[X _ {t}X _ {t-\ell}^{\prime}]\Vert \le 8\thinspace\alpha(\ell)^{1 - 2/r}(𝔼\Vert X _ {t}\Vert^{r})^{2/r}$), the condition $\sum _ {\ell=1}^{\infty}\alpha(\ell)^{1 - 2/r} \lt \infty$ guarantees absolute summability $\sum _ {\ell=-\infty}^{\infty}\Vert 𝔼[X _ {t}X _ {t-\ell}^{\prime}]\Vert \lt \infty$, so $\Omega = \sum _ {\ell=-\infty}^{\infty}𝔼[X _ {t}X _ {t-\ell}^{\prime}] = \Sigma + \Lambda + \Lambda^{\prime}$ is symmetric and positive semidefinite ($\lim _ {n \to \infty}\mathop{\mathrm{var}}\nolimits(n^{-1/2}\sum _ {t=1}^{n}X _ {t}) = \Omega \ge 0$ by `Result (14.13 convergence of normalized sample mean variance)`). Second, for each coordinate $x _ t$ of $X _ t$, set $g _ \ell=x _ 0\mathop{\mathrm{sgn}}\nolimits(x _ 0𝔼[x _ \ell\mid ℱ _ 0])$, taking the sign at zero to be one. Then $g _ \ell$ is $ℱ _ 0$-measurable with $\vert g _ \ell\vert=\vert x _ 0\vert$. Conditional expectation and centering give $𝔼\vert x _ 0𝔼[x _ \ell\mid ℱ _ 0]\vert=\mathop{\mathrm{cov}}\nolimits(g _ \ell,x _ \ell)\le 8\alpha(\ell)^{1-2/r}\Vert x _ 0\Vert _ {L^r}^2$ by the same covariance inequality. This bound proves the absolute $L^1$ summability of the projective series used by Dedecker and Rio (2000, Theorem 1). Apply that theorem to each coordinate on the canonical stationary path space to obtain tightness of the polygonal interpolants in the uniform topology. Finite products of the coordinate compact sets give vector tightness. The difference between the polygonal and step paths is at most $n^{-1/2}\max _ {1\le t\le n}\Vert X _ t\Vert$, which vanishes in probability by the union bound and the $r$-th moment. The Davidson mixingale route with mixing size $-r/(r-2)$ requires a stronger condition than the stated summability. Finite-dimensional Gaussian convergence follows from the $\alpha$-mixing CLT (`Theorem 14.15`) applied to block linear combinations via Cramér–Wold, since removing gaps of length $m _ {n}\to\infty$ with $m _ {n}/n\to0$ contributes $o _ p(1)$ by the summed covariance bound and gives asymptotic factorization of the joint characteristic function by strong mixing, completing $Z _ {n} \xrightarrow{d} B$ via `Result (16.2 Functional Central Limit Theorem)`. Without short-memory summability, e.g. fractionally integrated increments with $\mathop{\mathrm{cov}}\nolimits(\Delta Y _ {t}, \Delta Y _ {t-\ell}) \sim \ell^{2d-1}$ ($d \in (0, 1/2){}$), $n^{-1/2}Y _ {\lfloor nr \rfloor}$ diverges and requires $n^{-(1/2 + d)}$ scaling to fractional Brownian motion.
+
+**Note.** The commentary decomposes the long-run covariance matrix as $\Omega = \Sigma + \Lambda + \Lambda'$ where $\Sigma = \mathop{\mathrm{var}}\nolimits[\Delta Y _ t]$ and $\Lambda = \sum _ {\ell=1}^\infty 𝔼[\Delta Y _ t \Delta Y _ {t-\ell}']$. Section 16.4 Functional CLT. Source passage: Ch_16/Ch_16.md, lines 206-210; manuscript p. 554.
+
+**Note (references).** (1) Davidson, James (1994): *Stochastic Limit Theory: An Introduction for Econometricians*, Oxford University Press. · [DOI 10.1093/0198774036.001.0001](https://doi.org/10.1093/0198774036.001.0001) (2) Dedecker, Jérôme and Emmanuel Rio (2000): “On the functional central limit theorem for stationary processes,” *Annales de l'Institut Henri Poincaré, Probabilités et Statistiques*, 36, 1-34. · [DOI 10.1016/s0246-0203(00)00111-4](https://doi.org/10.1016/s0246-0203%2800%2900111-4)
+
+**Note (machine verification):** [Lean 4 proof](../../../lean/Hansen_METRICS/Ch16/MixingFunctionalLimit.lean#L84-L96)

@@ -1,0 +1,16 @@
+[Probability and Statistics: records](../README.md) / [`ch10`](README.md)
+
+### Definition (10.7 regularity and non-regular models)
+
+**Depends on:** Definition 10.1
+
+**Statement.**
+The assumptions that the support of $X$ does not depend on $\theta$ and that $\theta _ {0}$ lies in the interior of $\Theta$ are examples of **regularity conditions** ${ }^{1}$. The assumption that the support does not depend on the parameter is needed for interchange of integration and differentiation. The assumption that $\theta _ {0}$ lies in the interior of $\Theta$ is needed to ensure that the expected log-likelihood $\ell(\theta)$ satisfies a first-order-condition. In contrast, if the maximum occurs on the boundary then the first-order-condition may not hold.
+
+Most econometric models satisfy the conditions of Theorem 10.4 but some do not. The latter models are called **non-regular**.
+
+**Note (addendum).** Mathematical completion: In modern Hájek–Le Cam asymptotic theory (Bickel, Klaassen, Ritov, and Wellner (1993, Definition 2.1.1), van der Vaart (1998, Lemma 7.6)), a dominated parametric model $\lbrace P _ {\theta} : \theta \in \Theta\rbrace$ is *regular* at $\theta _ {0}$ when (i) $\theta _ {0} \in \mathop{\mathrm{int}}\nolimits(\Theta)$, (ii) the root-density map $\theta \mapsto \sqrt{p _ {\theta}} \in L^{2}(\mu)$ is Fréchet differentiable at $\theta _ {0}$ (differentiability in quadratic mean, DQM) with score $S \in L^{2}(P _ {\theta _ {0}})$, and (iii) the Fisher information matrix $ℐ _ {\theta} = 𝔼 _ {\theta _ {0}}[SS']$ is nonsingular ($ℐ _ {\theta} \gt 0$). Sufficient $C^{1}$ conditions for DQM are that $\theta \mapsto \sqrt{p _ {\theta}(x)}$ is continuously differentiable near $\theta _ {0}$ for $\mu$-a.e. $x$ and $\theta \mapsto ℐ _ {\theta}(\theta) = \int (\nabla _ {\theta}p _ {\theta}/p _ {\theta})(\nabla _ {\theta}p _ {\theta}/p _ {\theta})'p _ {\theta}\thinspace d\mu$ is continuous at $\theta _ {0}$ (van der Vaart (1998, Lemma 7.6)). Crucially, DQM explains why models with isolated kinks in $x$—such as the Laplace location family (`Example (10.8 double exponential information)`, van der Vaart (1998, Example 7.8))—are still regular with $\sqrt{n}$-normal MLEs, whereas moving-support models like $\mathrm{Uniform}[0, \theta]$ fail the necessary condition $P _ {\theta _ {0}+h}(p _ {\theta _ {0}}(X) = 0) = o(\Vert h\Vert^{2})$ since $P _ {\theta _ {0}+h}(X \in (\theta _ {0}, \theta _ {0}+h]) = h/(\theta _ {0}+h) = O(h)$ (van der Vaart (1998, Counterexample 7.9)).
+
+**Note.** Footnote 1 describes regularity conditions as sufficient assumptions for typical sampling behavior. Section 10.7 Score, Hessian, and Information. Source passage: Ch_10/Ch_10.md, lines 476-478; manuscript p. 204.
+
+**Note (references).** (1) Bickel, Peter J., Chris A. J. Klaassen, Ya'acov Ritov, and Jon A. Wellner (1993): *Efficient and Adaptive Estimation for Semiparametric Models*, Johns Hopkins University Press; reprinted 1998, Springer. · [ISBN 0-8018-4541-6](https://openlibrary.org/isbn/0801845416) · [ISBN 0-387-98473-9 (1998 reprint)](https://openlibrary.org/isbn/0387984739) (2) van der Vaart, Aad W. (1998): *Asymptotic Statistics*, Cambridge University Press. · [DOI 10.1017/CBO9780511802256](https://doi.org/10.1017/CBO9780511802256)

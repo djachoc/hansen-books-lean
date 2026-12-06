@@ -1,0 +1,41 @@
+# Probability and Statistics: Advanced Asymptotic Theory*, examples
+
+Records of *Probability and Statistics for Economists* by Bruce E. Hansen (Princeton University Press, 2022). They follow the manuscript that the author made public, dated 7 September 2021: theorem, equation, exercise and page numbers are the manuscript's and can differ from the printed book.
+
+### Example (9.4 truncated standardized mean)
+
+**Depends on:** none
+
+**Statement.**
+Consider the example from Section 7.12. Recall that $\bar{X}_{n} \leq 1$. This means that the standardized sample mean satisfies
+
+$$
+    \frac{\bar{X}_{n}}{\sqrt{\operatorname{var}\left[\bar{X}_{n}\right]}} \leq \sqrt{\frac{n p}{1-p}} .
+$$
+
+Suppose $p=1 /(n+1)$. The statistic is truncated at 1. It follows that the N(0, 1) approximation is not accurate, in particular in the right tail.
+
+**Note (addendum).** Mathematical completion: For i.i.d. $X_{1}, \dots, X_{n}$ drawn from the two-point law of Section 7.12 / Theorem 7.9 ($\mathbb{P}[X_{i} = 1] = 1 - p$ and $\mathbb{P}[X_{i} = -(1 - p)/p] = p$, $p \in (0, 1)$), one has $\mathbb{E}[X_{i}] = (1 - p) - (1 - p) = 0$ and $\operatorname{var}[X_{i}] = \mathbb{E}[X_{i}^{2}] = (1 - p) + \frac{(1 - p)^{2}}{p} = \frac{1 - p}{p}$, so $\operatorname{var}[\bar{X}_{n}] = \frac{1 - p}{np}$. Since $X_{i} \le 1$ almost surely, $\bar{X}_{n} \le 1$ and the standardized mean $Z_{n} := \sqrt{n}(\bar{X}_{n} - \mathbb{E}[X_{i}])/\sqrt{\operatorname{var}[X_{i}]} = \bar{X}_{n}/\sqrt{\operatorname{var}[\bar{X}_{n}]}$ satisfies $Z_{n} \le \sqrt{np/(1 - p)}$ almost surely. Along $p_{n} = 1/(n + 1)$, $\sqrt{np_{n}/(1 - p_{n})} = 1$, so $\mathbb{P}_{F_{n}}[Z_{n} \le x] = 1$ for every $x \ge 1$ and $\sup_{F} \vert\mathbb{P}_{F}[Z_{n} \le 1] - \Phi(1)\vert \ge 1 - \Phi(1) \approx 0.1587 > 0$ fails to vanish (indeed $1 - Z_{n} = \frac{n + 1}{n}\sum_{i=1}^{n} \mathbb{1}\{X_{i} = -n\} \xrightarrow{d} \mathrm{Poisson}(1)$). Theorem 9.5 is not contradicted along $\{F_{n}\}$ because although $\operatorname{var}_{F_{n}}[X] = n \ge 1$, for every $r > 2$ we have $\mathbb{E}_{F_{n}}\vert X\vert^{r} = \frac{n}{n + 1} + \frac{n^{r}}{n + 1} \sim n^{r-1} \to \infty$, and the standardized Lyapunov ratio $n^{-(r-2)/2}\mathbb{E}_{F_{n}}\vert X/\sqrt{\operatorname{var}_{F_{n}}[X]}\vert^{r} \sim 1 \not\to 0$ (consistent with the Berry-Esseen bound of Chen, Goldstein, and Shao (2011, Theorem 3.4)).
+
+**Note.** Section 7.12, in the proof of Theorem 7.9, specifies the two-point law used here. It places probability 1 − p at 1 and probability p at (p − 1)/p. Section 9.4 Uniform CLT. Source passage: Ch_09/Ch_09.md, lines 135-141; manuscript p. 181.
+
+**Note (references).** (1) Chen, L.H.Y., Goldstein, L. and Shao, Q.-M. (2011). "Normal Approximation by Stein's Method." Probability and Its Applications. Springer-Verlag Berlin Heidelberg. · [DOI 10.1007/978-3-642-15007-4](https://doi.org/10.1007/978-3-642-15007-4) · ISBN 978-3-642-15006-7
+
+---
+
+### Example (9.7 bounded means without moment convergence)
+
+**Depends on:** Theorem 9.8
+
+**Statement.**
+We next consider conditions under which $\mathbb{E}\left[Z_{n}\right]$ converges to $\mathbb{E}[Z]$. One might guess that the conditions of Theorem 9.8 would be sufficient, but a counter-example demonstrates that this is incorrect. Let $Z_{n}$ be a random variable which equals $n$ with probability ${1} / n$ and equals 0 with probability ${1}-1 / n$. Then $Z_{n} \xrightarrow[d]{ } Z$ where $\mathbb{P}[Z=0]=1$. We can also calculate that $\mathbb{E}\left[Z_{n}\right]=1$. Thus the assumptions of Theorem 9.8 are satisfied. However, $\mathbb{E}\left[Z_{n}\right]=1$ does not converge to $\mathbb{E}[Z]=0$. Thus the boundedness of moments $\mathbb{E}\left\vert Z_{n}\right\vert \leq C<\infty$ is not sufficient to ensure the convergence of moments. The problem is due to a lack of what is called "tightness" of the sequence of distributions. The culprit is the small probability mass ${ }^{1}$ which "escapes to infinity".
+
+${ }^{1}$ The probability mass at $n$.
+
+**Note (addendum).** The text attributes the example to a lack of tightness of the distributions. Its variables converge in probability to zero and their laws are tight, while the nonvanishing first-moment contribution from the escaping mass prevents uniform integrability.
+
+**Note (addendum).** Mathematical completion: Realizing the sequence on a common probability space via $U \sim \mathrm{Uniform}(0, 1)$ and $Z_{n} = n\mathbb{1}\{U \le 1/n\}$ (cf. Davidson (1994, Example 12.7)) shows that $Z_{n}(\omega) = 0$ for all $n > 1/U(\omega)$, so in fact $Z_{n} \to 0$ almost surely and $Z_{n} \xrightarrow{p} 0$ (not merely $Z_{n} \xrightarrow{d} 0$). Clarifying the informal prose 'lack of \"tightness\" of the sequence of distributions' on line 231: in standard probability terminology (`Definition (8.14 boundedness in probability)` and Billingsley (1999, Theorem 1.3)), the laws of $\{Z_{n}\}$ *are* tight because $\sup_{n \ge 1} \mathbb{P}[\vert Z_{n}\vert > M] \le \min(1, 1/\lceil M\rceil) \to 0$ as $M \to \infty$ (the probability mass ${1}/n$ vanishes); what escapes to infinity is the *$L^{1}$-weighted moment mass* $\mathbb{E}[\vert Z_{n}\vert\mathbb{1}\{\vert Z_{n}\vert > M\}] = n \cdot \mathbb{P}[U \le 1/n] = 1$ for every $n > M$, giving $\lim_{M \to \infty} \limsup_{n \to \infty} \mathbb{E}[\vert Z_{n}\vert\mathbb{1}\{\vert Z_{n}\vert > M\}] = 1 \ne 0$ in violation of Definition 9.1.
+
+**Note.** The closing line is footnote 1 from folio 184. Section 9.7 Convergence of Moments. Source passage: Ch_09/Ch_09.md, lines 231-231, 647-647; manuscript p. 183-184.
+
+**Note (references).** (1) Billingsley, Patrick (1999): *Convergence of Probability Measures*, Second Edition, New York: Wiley. · [DOI 10.1002/9780470316962](https://doi.org/10.1002/9780470316962) (2) Davidson, James (1994): *Stochastic Limit Theory: An Introduction for Econometricians*, Oxford University Press. · [DOI 10.1093/0198774036.001.0001](https://doi.org/10.1093/0198774036.001.0001)

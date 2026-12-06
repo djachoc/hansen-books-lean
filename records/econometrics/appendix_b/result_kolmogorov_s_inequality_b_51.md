@@ -1,0 +1,26 @@
+[Econometrics: records](../README.md) / [`appendix_b`](README.md)
+
+### Result (Kolmogorov's Inequality B.51)
+
+**Depends on:** hansen_2022_probabilitystatistics :: Theorem 7.13
+
+**Regime.** independent scalar random variables X_1, ..., X_n; E[X_i] = 0; E[X_i^2] < infty; threshold epsilon > 0
+
+**Delivers.** maximal partial-sum tail bound P[max\_{1 <= j <= n} &#124;sum\_{i=1}^j X_i&#124; > epsilon] <= epsilon^{-2} sum\_{i=1}^n E[X_i^2]
+
+**Statement.**
+**Kolmogorov's Inequality**. If $X _ {i}$ are independent, $𝔼\left[X _ {i}\right]=0$, and $𝔼\left[X _ {i}^{2}\right]\lt\infty$, then for any ${\epsilon\gt0}$
+
+$$
+    ℙ\left[\max _ {1 \leq j \leq n}\left\vert\sum _ {i=1}^{j} X _ {i}\right\vert\gt\epsilon\right] \leq \epsilon^{-2} \sum _ {i=1}^{n} 𝔼\left[X _ {i}^{2}\right] . \qquad (\text{B.51})
+$$
+
+**Proof.** Not proved in source. The book says: "See Probability and Statistics for Economists, Theorem 7.13."
+
+**Note (addendum).** Mathematical completion (omitted proof of Kolmogorov's maximal inequality): Assume $n \ge 1$, ${\epsilon \gt 0}$, and $X _ {1}, \dots, X _ {n}$ are *mutually* independent Borel-measurable real random variables with $𝔼[X _ {i}^{2}] \lt \infty$ (hence $𝔼\vert X _ {i}\vert \lt \infty$) and $𝔼[X _ {i}] = 0$, and set $S _ {0} := 0$ and $S _ {j} := \sum _ {i=1}^{j} X _ {i}$ ($1 \le j \le n$; cf. `hansen_2022_probabilitystatistics :: Theorem 7.13`, Hall and Heyde (1980, Theorem 2.1), and Davidson (1994, Theorem 15.14)). Neither mean zero nor mutual independence can be dropped: for the independent but uncentred constants $X _ {1} = X _ {2} \equiv 1$ and $\epsilon = 3/2$, $ℙ[\max _ {j \le 2}\vert S _ {j}\vert \gt 3/2] = 1 \gt 8/9 = \epsilon^{-2}(1 + 1)$, and the centred but dependent choice $X _ {1} = X _ {2} := \eta$ for a single Rademacher variable $\eta$ gives the same numbers, since $\vert S _ {2}\vert = 2 \gt 3/2$ surely. *Proof*: Partition the maximal event $A := \lbrace\max _ {1 \le j \le n} \vert S _ {j}\vert \gt \epsilon\rbrace$ by first passage time $\tau := \min\lbrace j \in \lbrace1, \dots, n\rbrace : \vert S _ {j}\vert \gt \epsilon\rbrace$ into pairwise disjoint measurable events $A _ {j} := \lbrace\vert S _ {j}\vert \gt \epsilon\rbrace \cap \bigcap _ {k=1}^{j-1} \lbrace\vert S _ {k}\vert \le \epsilon\rbrace \in \sigma(X _ {1}, \dots, X _ {j})$ ($1 \le j \le n$), so $A = \bigsqcup _ {j=1}^{n} A _ {j}$. For each $j = 1, \dots, n$, write $S _ {n} = S _ {j} + (S _ {n} - S _ {j})$ ($S _ {n} - S _ {n} := 0$); expanding $S _ {n}^{2}\mathbb{1} _ {A _ {j}}$ gives $𝔼[S _ {n}^{2}\mathbb{1} _ {A _ {j}}] = 𝔼[S _ {j}^{2}\mathbb{1} _ {A _ {j}}] + 2𝔼[S _ {j}\mathbb{1} _ {A _ {j}}(S _ {n} - S _ {j})] + 𝔼[(S _ {n} - S _ {j})^{2}\mathbb{1} _ {A _ {j}}]$. Because $S _ {j}\mathbb{1} _ {A _ {j}}$ is $\sigma(X _ {1}, \dots, X _ {j})$-measurable and $S _ {n} - S _ {j} = \sum _ {i=j+1}^{n} X _ {i}$ is $\sigma(X _ {j+1}, \dots, X _ {n})$-measurable, mutual independence (`hansen_2022_probabilitystatistics :: Theorem 4.5`) and $𝔼\vert S _ {j}\mathbb{1} _ {A _ {j}}\vert \le 𝔼\vert S _ {j}\vert \lt \infty$ yield $𝔼[S _ {j}\mathbb{1} _ {A _ {j}}(S _ {n} - S _ {j})] = 𝔼[S _ {j}\mathbb{1} _ {A _ {j}}]𝔼[S _ {n} - S _ {j}] = 0$. Since $(S _ {n} - S _ {j})^{2}\mathbb{1} _ {A _ {j}} \ge 0$ and $S _ {j}^{2} \gt \epsilon^{2}$ on $A _ {j}$, we obtain $𝔼[S _ {n}^{2}\mathbb{1} _ {A _ {j}}] \ge 𝔼[S _ {j}^{2}\mathbb{1} _ {A _ {j}}] \ge \epsilon^{2}ℙ[A _ {j}]$. Summing over $j = 1, \dots, n$ and using $\sum _ {j=1}^{n} \mathbb{1} _ {A _ {j}} = \mathbb{1} _ {A} \le 1$ plus orthogonality $𝔼[X _ {i}X _ {k}] = 0$ ($i \ne k$) gives $\epsilon^{2}ℙ[A] = \sum _ {j=1}^{n} \epsilon^{2}ℙ[A _ {j}] \le \sum _ {j=1}^{n} 𝔼[S _ {n}^{2}\mathbb{1} _ {A _ {j}}] = 𝔼[S _ {n}^{2}\mathbb{1} _ {A}] \le 𝔼[S _ {n}^{2}] = \sum _ {i=1}^{n} 𝔼[X _ {i}^{2}]$, dividing by $\epsilon^{2} \gt 0$ to establish (B.51). More generally, Doob's submartingale maximal inequality (Hall and Heyde (1980, Theorem 2.1); Davidson (1994, Theorem 15.14)) yields $\epsilon^{p}ℙ[\max _ {1 \le j \le n} \vert S _ {j}\vert \gt \epsilon] \le 𝔼\vert S _ {n}\vert^{p}$ for any martingale $(S _ {j}, ℱ _ {j}) _ {j=1}^{n}$ and $p \ge 1$.
+
+**Note.** Section B.4 Probability Inequalities. Source passage: Appendix_B/Appendix_B.md, lines 344-348; manuscript p. 985.
+
+**Note (references).** (1) Davidson, James (1994): *Stochastic Limit Theory: An Introduction for Econometricians*, Oxford University Press. · [DOI 10.1093/0198774036.001.0001](https://doi.org/10.1093/0198774036.001.0001) (2) Hall, Peter, and C. C. Heyde (1980): *Martingale Limit Theory and Its Application*, Academic Press. · [DOI 10.1016/C2013-0-10818-5](https://doi.org/10.1016/C2013-0-10818-5) (3) Hansen, Bruce E. (2022): *Probability and Statistics for Economists*, Princeton University Press. · [ISBN 978-0-691-23594-3](https://press.princeton.edu/books/hardcover/9780691235943/probability-and-statistics-for-economists)
+
+**Note (machine verification):** [Lean 4 proof](../../../lean/Hansen_METRICS/AppB/TailAndMaximalInequalities.lean#L4697-L4711). Also: [`result_kolmogorov_s_inequality_b_indep_extend`](../../../lean/Hansen_METRICS/AppB/TailAndMaximalInequalities.lean#L4713-L4779), [`result_kolmogorov_s_inequality_b_fin`](../../../lean/Hansen_METRICS/AppB/TailAndMaximalInequalities.lean#L4781-L4842)

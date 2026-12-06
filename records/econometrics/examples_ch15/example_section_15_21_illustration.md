@@ -1,0 +1,17 @@
+[Econometrics: records](../README.md) / [`examples_ch15`](README.md)
+
+### Example (Section 15.21 Illustration)
+
+**Depends on:** Example (Section 15.13 Illustration), Definition (15.19 orthogonalized and cumulative orthogonalized impulse response functions), Definition (15.20 orthogonalized impulse response estimator)
+
+**Statement.**
+To illustrate we use the three-variable system from Section 15.13. We use the ordering (1) real GDP growth rate, (2) inflation rate, (3) Federal funds interest rate. We discuss the choice later when we discuss identification. We use the estimated VAR(6) and calculate the orthogonalized impulse response functions using the standard VAR estimator.
+
+In Figure 15.1 we display the estimated orthogonalized impulse response of the GDP growth rate in response to a one standard deviation increase in the federal funds rate. Panel (a) shows the impulse response function and panel (b) the cumulative impulse response function. As we discussed earlier the interpretation of the impulse response and the cumulative impulse response depends on whether the variable enters the VAR in differences or in levels. In this case, GDP growth is the first difference of the natural logarithm. Thus panel (a) (the impulse response function) shows the effect of interest rates on the growth rate of GDP. Panel (b) (the cumulative impulse response) shows the effect on the log-level of GDP. The IRF shows that the GDP growth rate is negatively affected in the second quarter after an interest rate increase (a drop of about $0.2 {\char"25}$, non-annualized), and the negative effects continue for several quarters following. The CIRF shows the effect on the level of GDP measured as percentage changes. It shows that an interest rate increase causes GDP to fall for about 8 quarters, reducing GDP by about $0.6 {\char"25}$.
+
+*[Figure 15.1: image not reproduced; see manuscript p. 530.]*
+Figure 15.1: Response of GDP Growth to Orthogonalized Fed Funds Shock
+
+**Note (addendum).** Mathematical completion: Because variable ${1}$ enters the VAR as $Y _ {1t} = 100\Delta\log(\mathit{GDP} _ t) = 100(\log\mathit{GDP} _ t - \log\mathit{GDP} _ {t-1})$, telescoping from $t - 1$ to $t + h$ gives $100\log\mathit{GDP} _ {t+h} = 100\log\mathit{GDP} _ {t-1} + \sum _ {\ell=0}^h Y _ {1,t+\ell}$, so the exact response of $100\log\mathit{GDP} _ {t+h}$ to a unit structural shock $\varepsilon _ {jt}$ at time $t$ is $\sum _ {\ell=0}^h \mathop{\mathrm{OIRF}}\nolimits _ {1j}(\ell)$ starting at $\ell = 0$ (`Definition (15.5 cumulative and long-run impulse response)` printed-slip note). Notice why the $\ell = 1$ formula in `Definition (15.19 orthogonalized and cumulative orthogonalized impulse response functions)` nevertheless produces the exact log-level response in Figure 15.1(b): here the federal funds rate is ordered third ($j = 3$) and GDP growth first ($i = 1$), so the lower-triangular Cholesky factor $\widehat{𝑩}$ has contemporaneous entry $\widehat{\mathop{\mathrm{OIRF}}\nolimits} _ {13}(0) = [𝑰 _ 3 \widehat{𝑩}] _ {13} = \widehat{b} _ {13} = 0$, making $\sum _ {\ell=0}^h \widehat{\mathop{\mathrm{OIRF}}\nolimits} _ {13}(\ell) = \sum _ {\ell=1}^h \widehat{\mathop{\mathrm{OIRF}}\nolimits} _ {13}(\ell)$ identically (whereas for a shock to GDP itself, $j = 1$, $\widehat{b} _ {11} \gt 0$ must be included at $\ell = 0$).
+
+**Note.** Section 15.21 Illustration. Source passage: Ch_15/Ch_15.md, lines 735-737, 743-744; manuscript p. 529-530.

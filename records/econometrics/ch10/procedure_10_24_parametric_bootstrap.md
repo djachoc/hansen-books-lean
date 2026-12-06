@@ -1,0 +1,18 @@
+[Econometrics: records](../README.md) / [`ch10`](README.md)
+
+### Procedure (10.24 parametric bootstrap)
+
+**Depends on:** Definition (10.1 bootstrap)
+
+**Statement.**
+Throughout this chapter we have described the most popular form of the bootstrap known as the nonparametric bootstrap. However there are other forms of the bootstrap algorithm including the parametric bootstrap. This is appropriate when there is a full parametric model for the distribution as in likelihood estimation.
+
+First, consider the context where the model specifies the full distribution of the random vector $Y$, e.g. $Y \sim F(y \mid \beta)$ where the distribution function $F$ is known but the parameter $\beta$ is unknown. Let $\widehat{\beta}$ be an estimator of $\beta$ such as the maximum likelihood estimator. The parametric bootstrap algorithm generates bootstrap observations $Y _ {i}^{\ast}$ by drawing random vectors from the distribution function $F(y \mid \widehat{\beta})$. When this is done, the true value of $\beta$ in the bootstrap universe is $\widehat{\beta}$. Everything which has been discussed in the chapter can be applied using this bootstrap algorithm.
+
+Second, consider the context where the model specifies the conditional distribution of the random vector $Y$ given the random vector $X$, e.g. $Y \mid X \sim F(y \mid X, \beta)$. An example is the normal linear regression model, where $Y \mid X \sim \mathrm{\nobreakspace N}\left(X^{\prime} \beta, \sigma^{2}\right)$. In this context we can hold the regressors $X _ {i}$ fixed and then draw the bootstrap observations $Y _ {i}^{\ast}$ from the conditional distribution $F\left(y \mid X _ {i}, \widehat{\beta}\right)$. In the example of the normal regression model this is equivalent to drawing a normal error $e _ {i}^{\ast} \sim \mathrm{\nobreakspace N}\left(0, \widehat{\sigma}^{2}\right)$ and then setting $Y _ {i}^{\ast}=X _ {i}^{\prime} \widehat{\beta}+ e _ {i}^{\ast}$. Again, in this algorithm the true value of $\beta$ is $\widehat{\beta}$ and everything which is discussed in this chapter can be applied as before.
+
+**Note (addendum).** Mathematical completion: First-order asymptotic validity of the parametric bootstrap $Y _ i^\ast \stackrel{\mathrm{i.i.d.}}{\sim} F(\cdot \mid \widehat{\beta} _ n)$ requires **locally uniform** weak convergence along drifting parameter sequences $\beta _ n = \beta _ 0 + O(n^{-1/2})$ (rather than pointwise convergence at fixed $\beta _ 0$ alone!), formalized via local asymptotic normality (LAN) and Le Cam's third lemma in van der Vaart (1998, Section 23.2, Example 23.7): if $\lbrace P _ \beta : \beta \in \Theta\rbrace$ is quadratic-mean differentiable at $\beta _ 0 \in \mathop{\mathrm{int}}\nolimits(\Theta)$ with nonsingular Fisher information $𝑰 _ {\beta _ 0} \gt 0$ and $\sqrt{n}(\widehat{\beta} _ n - \beta _ 0) = O _ p(1)$, contiguity of $P _ {\widehat{\beta} _ n}^{\otimes n}$ and $P _ {\beta _ 0}^{\otimes n}$ yields $\sqrt{n}(\widehat{\beta} _ n^\ast - \widehat{\beta} _ n) \xrightarrow{d^\ast} \mathrm{N}(0, 𝑰 _ {\beta _ 0}^{-1})$. Conversely, if the parametric family $F(\cdot \mid \beta)$ is misspecified (e.g. normal homoskedastic bootstrap $e _ i^\ast \sim \mathrm{N}(0, \widehat{\sigma}^2)$ when $𝔼[e _ i^2 \mid X _ i]$ is heteroskedastic), $\sqrt{n}(\widehat{\beta} _ n^\ast - \widehat{\beta} _ n) \xrightarrow{d^\ast} \mathrm{N}(0, \sigma^2 𝑸 _ {XX}^{-1}) \neq \mathrm{N}(0, 𝑽 _ \beta)$ is first-order inconsistent for QMLE inference.
+
+**Note.** Section 10.24 Parametric Bootstrap. Source passage: Ch_10/Ch_10.md, lines 1352-1356; manuscript p. 290-291.
+
+**Note (references).** (1) van der Vaart, Aad W. (1998): *Asymptotic Statistics*, Cambridge University Press. · [DOI 10.1017/CBO9780511802256](https://doi.org/10.1017/CBO9780511802256)

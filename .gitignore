@@ -1,0 +1,10 @@
+# Lake build directory: compiled files, the Mathlib and Stat-Lean checkouts and their cache.
+# Never committed. `lake exe cache get` and `lake build` recreate it.
+/lean/.lake
+
+# graphify writes a query stamp and a cache beside the graph it reads.
+/graph/**/cache/
+
+# Python
+__pycache__/
+*.pyc

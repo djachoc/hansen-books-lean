@@ -1,0 +1,20 @@
+[Probability and Statistics: records](../README.md) / [`ch18`](README.md)
+
+### Definition 18.7
+
+**Depends on:** none
+
+**Statement.**
+**Definition 18.7** A random function $S _ {n}(\theta)$ is **asymptotically equicontinuous** with respect to a metric $d\left(\theta _ {1}, \theta _ {2}\right)$ on $\theta \in \Theta$ if for all ${\eta\gt0}$ and ${\epsilon\gt0}$ there is some ${\delta\gt0}$ such that
+
+$$
+    \limsup _ {n \rightarrow \infty} ℙ\left[\sup _ {d\left(\theta _ {1}, \theta _ {2}\right) \leq \delta}\left\Vert S _ {n}\left(\theta _ {1}\right)-S _ {n}\left(\theta _ {2}\right)\right\Vert\gt\eta\right] \leq \epsilon .
+$$
+
+If no specific metric is mentioned, the default is Euclidean: $d\left(\theta _ {1}, \theta _ {2}\right)=\left\Vert\theta _ {1}-\theta _ {2}\right\Vert$.
+
+**Note (addendum).** Mathematical completion: For uncountable index pairs $\lbrace(\theta _ {1}, \theta _ {2}) \in \Theta^{2} : d(\theta _ {1}, \theta _ {2}) \le \delta\rbrace$, the supremum inside $ℙ[\cdot]$ need not be $(\Omega, ℱ)$-measurable, so $ℙ[\cdot]$ is rigorously interpreted as Hoffmann-Jørgensen outer probability $ℙ^{\ast}[\cdot]$ as in van der Vaart and Wellner (2023, Theorem 1.5.7) and Kosorok (2008, Theorem 7.17). Moreover, $d$ need only be a semimetric (pseudometric) on $\Theta$: while the default Euclidean metric $d(\theta _ {1}, \theta _ {2}) = \Vert\theta _ {1} - \theta _ {2}\Vert$ suffices for smooth processes on bounded $\Theta \subset ℝ^{k}$ (Theorem 18.5) and for partial-sum processes on $[0, 1]$ (`hansen_2022_econometrics :: Theorem 16.1`), general empirical process limit theorems (Theorem 18.4, Theorem 18.6, Theorem 18.7, and Theorem 18.8) establish asymptotic equicontinuity with respect to the intrinsic $L _ {2}(P)$ semimetric $d _ {2}(\theta _ {1}, \theta _ {2}) = \Vert g(X _ {1}, \theta _ {1}) - g(X _ {1}, \theta _ {2})\Vert _ {2}$ rather than the Euclidean metric (for instance, for the EDF of $X _ {i} \stackrel{\mathrm{i.i.d.}}{\sim} \mathrm{Bernoulli}(1/2)$, $\sup _ {\vert\theta _ {1} - \theta _ {2}\vert \le \delta}\vert\nu _ {n}(\theta _ {1}) - \nu _ {n}(\theta _ {2})\vert \ge \vert\nu _ {n}(0) - \nu _ {n}(-\delta/2)\vert = \vert\nu _ {n}(0)\vert \xrightarrow{d} \vert\mathrm{N}(0, 1/4)\vert$ violates Euclidean asymptotic equicontinuity for all ${\delta \gt 0}$, whereas $d _ {2}(\theta _ {1}, \theta _ {2}) = \vert F(\theta _ {1}) - F(\theta _ {2})\vert^{1/2} \le \delta \lt 2^{-1/2}$ forces $\nu _ {n}(\theta _ {1}) = \nu _ {n}(\theta _ {2})$ identically). In nonsmooth M-estimation (`hansen_2022_econometrics :: Theorem 22.6`), translating $d _ {2}$-equicontinuity of scores into local Euclidean stochastic equicontinuity at $\theta _ {0}$ uses mean-square continuity $\lim _ {\theta \to \theta _ {0}}d _ {2}(\theta, \theta _ {0}) = 0$; by contrast, when the function class expands with sample size ($K \to \infty$ in nonparametric series), stochastic equicontinuity fails altogether and Gaussian strong approximation replaces the FCLT (`hansen_2022_econometrics :: Result (20.21 Gaussian strong approximation for series process)`).
+
+**Note.** The paragraph following the definition records the alternative name 'stochastic equicontinuity' (used in Exercises 18.2 and 18.3). Section 18.6 Functional Central Limit Theory. Source passage: Ch_18/Ch_18.md, lines 230-236; manuscript p. 364.
+
+**Note (references).** (1) Hansen, Bruce E. (2022): *Econometrics*, Princeton University Press. · [ISBN 978-0-691-23589-9](https://press.princeton.edu/books/hardcover/9780691235899/econometrics) (2) Kosorok, M.R. (2008). "Introduction to Empirical Processes and Semiparametric Inference." Springer Series in Statistics. Springer, New York. · [DOI 10.1007/978-0-387-74978-5](https://doi.org/10.1007/978-0-387-74978-5) · ISBN 978-0-387-74977-8 (3) van der Vaart, A. W. and Wellner, J. A. (2023). Weak Convergence and Empirical Processes: With Applications to Statistics, 2nd ed. Springer Series in Statistics. Springer, Cham. · [DOI 10.1007/978-3-031-29040-4](https://doi.org/10.1007/978-3-031-29040-4)

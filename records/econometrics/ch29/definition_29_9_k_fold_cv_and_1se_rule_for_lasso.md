@@ -1,0 +1,18 @@
+[Econometrics: records](../README.md) / [`ch29`](README.md)
+
+### Definition (29.9 K-fold CV and 1se rule for Lasso)
+
+**Depends on:** Definition (29.8 Lasso estimator)
+
+**Statement.**
+The most common selection method is minimization of K-fold cross validation (see Section 28.9). Leave-one-out CV is not typically used as it is computationally expensive. Many programs set the default number of folds as $K=10$, though some authors use $K=5$, while others recommend $K=20$.
+
+K-fold cross validation is an estimator of out-of-sample mean squared forecast error. Therefore penalty selection by minimization of the K-fold criterion is aimed to select models with good forecast accuracy, but not necessarily for other purposes such as accurate inference.
+
+Conventionally, the value of $\lambda$ selected by CV is the value which minimizes the CV criterion. Another popular choice is called the "1se" rule, which is the $\lambda$ which yields the most parsimonious model for $\lambda$ values within one standard error of the minimum. The idea is to select a model similar but more parsimonious than the CV-minimizing choice.
+
+**Note (addendum).** Mathematical completion: Partition $\lbrace1, \dots, n\rbrace = \bigsqcup _ {k=1}^{K} A _ {k}$ ($2 \le K \le n$, $n _ {k} = \vert A _ {k}\vert \ge 1$). Because $\mathop{\mathrm{SSE}}\nolimits _ {1}(\beta, \lambda) = \Vert 𝒀 - 𝑿\beta\Vert _ {2}^{2} + \lambda\Vert\beta\Vert _ {1}$ scales the least-squares sum with sample size, training on $A _ {-k} := \lbrace1, \dots, n\rbrace \setminus A _ {k}$ of size $n - n _ {k}$ parameterizes the penalty on the sample-size-invariant mean scale $\widetilde{\lambda} = \lambda/n$ (minimizing $(n - n _ {k})^{-1}\Vert 𝒀 _ {-k} - 𝑿 _ {-k}\beta\Vert _ {2}^{2} + \widetilde{\lambda}\Vert\beta\Vert _ {1}$, as in `glmnet`) to yield $\widehat{\beta}^{(-k)}(\widetilde{\lambda})$, fold MSE $\ell _ {k}(\widetilde{\lambda}) := n _ {k}^{-1}\sum _ {i \in A _ {k}}(Y _ {i} - X _ {i}^{\prime}\widehat{\beta}^{(-k)}(\widetilde{\lambda}))^{2}$, and $\overline{\mathop{\mathrm{CV}}\nolimits}(\widetilde{\lambda}) := K^{-1}\sum _ {k=1}^{K}\ell _ {k}(\widetilde{\lambda})$. Over a finite penalty grid $\widetilde{\Lambda}$, let $\widetilde{\lambda} _ {\min} := \mathop{\mathrm{argmin}}\nolimits _ {\widetilde{\lambda} \in \widetilde{\Lambda}}\overline{\mathop{\mathrm{CV}}\nolimits}(\widetilde{\lambda})$ and $\widehat{\mathop{\mathrm{se}}\nolimits}(\widetilde{\lambda} _ {\min}) := \bigl((K(K - 1))^{-1}\sum _ {k=1}^{K}(\ell _ {k}(\widetilde{\lambda} _ {\min}) - \overline{\mathop{\mathrm{CV}}\nolimits}(\widetilde{\lambda} _ {\min}))^{2}\bigr)^{1/2}$; the `1se` rule selects $\widetilde{\lambda} _ {1\mathrm{se}} := \max\lbrace\widetilde{\lambda} \in \widetilde{\Lambda} : \overline{\mathop{\mathrm{CV}}\nolimits}(\widetilde{\lambda}) \le \overline{\mathop{\mathrm{CV}}\nolimits}(\widetilde{\lambda} _ {\min}) + \widehat{\mathop{\mathrm{se}}\nolimits}(\widetilde{\lambda} _ {\min})\rbrace$. Chetverikov, Liao, and Chernozhukov (2021, Theorem 2.1) prove that $K$-fold CV Lasso attains near-oracle prediction and $\ell _ {2}$ rates up to $\log^{7/8} n$ factors, whereas CV-optimal penalties generally include some noise variables ($ℙ[\widehat{S} \supsetneq S _ {0}] \gt 0$) and do not remove regularization bias for post-selection inference.
+
+**Note.** Section 29.9 Lasso Penalty Selection. Source passage: Ch_29/Ch_29.md, lines 392-396; manuscript p. 933.
+
+**Note (references).** (1) Chetverikov, Denis, Zhipeng Liao, and Victor Chernozhukov (2021): “On cross-validated Lasso in high dimensions,” *Annals of Statistics*, 49, 1300-1317. · [DOI 10.1214/20-aos2000](https://doi.org/10.1214/20-aos2000)

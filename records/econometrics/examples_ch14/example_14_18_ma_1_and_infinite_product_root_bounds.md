@@ -1,0 +1,14 @@
+[Econometrics: records](../README.md) / [`examples_ch14`](README.md)
+
+### Example (14.18 MA(1) and infinite product root bounds)
+
+**Depends on:** Theorem 14.19, Definition (14.18 infinite-order autoregressive representation and polynomial roots)
+
+**Statement.**
+To understand the restriction on the roots of $b(z)$ consider the simple case $b(z)=1-b _ {1} z$. (Below we call this a MA(1) model.) The requirement $\vert b(z)\vert \geq \delta$ for $\vert z\vert \leq 1$ means ${ }^{5}\left\vert b _ {1}\right\vert \leq 1-\delta$. Thus the assumption in Theorem 14.19 bounds the coefficient strictly below 1. Now consider an infinite polynomial case $b(z)=\prod _ {j=1}^{\infty}\left(1-b _ {j} z\right)$. The assumption in Theorem 14.19 requires $\sup _ {j}\left\vert b _ {j}\right\vert\lt1$.
+
+**Note (addendum).** Mathematical completion: Two mathematical refinements are required here: (1) For $b(z) = 1 - b _ 1 z$ ($b _ 1 \in ℂ$), $\min _ {\vert z\vert \le 1} \vert1 - b _ 1 z\vert$ equals $1 - \vert b _ 1\vert$ when $\vert b _ 1\vert \le 1$ (attained at $z = e^{-i\arg b _ 1}$), whereas if $\vert b _ 1\vert \gt 1$ then $b(1/b _ 1) = 0$ lies inside $\vert z\vert \lt 1$; hence ${\exists \delta \gt 0}$ such that $\vert1 - b _ 1 z\vert \ge \delta$ for all $\vert z\vert \le 1$ iff $\vert b _ 1\vert \le 1 - \delta \lt 1$. (2) *Crucial infinite-product convergence condition*: For $b(z) = \prod _ {j=1}^\infty (1 - b _ j z)$, the stated condition $\sup _ j \vert b _ j\vert \lt 1$ is NECESSARY (if $\vert b _ {j _ 0}\vert \ge 1$, the factor $1 - b _ {j _ 0}z$ vanishes at $z = b _ {j _ 0}^{-1} \in \overline{𝔻}$) but NOT SUFFICIENT for the infinite product to converge or satisfy `Theorem 14.19`! Counterexample: if $b _ j = 1/2$ for all $j \ge 1$, then $\sup _ j \vert b _ j\vert = 1/2 \lt 1$, yet $\prod _ {j=1}^N (1 - z/2) = (1 - z/2)^N \to 0$ at $z = 1$ (violating $\vert b(1)\vert \ge \delta \gt 0$) and diverges for $z = -1$ ($(3/2)^N \to \infty$)! By standard infinite-product theory in Rudin (1987, Theorem 15.6), $\prod _ {j=1}^\infty (1 - b _ j z)$ converges uniformly on $\overline{𝔻}$ to a zero-free function in the Wiener algebra $𝒲 _ 0$ satisfying `Theorem 14.19` (at $s = 0$) when BOTH $\sup _ {j \ge 1} \vert b _ j\vert \lt 1$ AND $\sum _ {j=1}^\infty \vert b _ j\vert \lt \infty$ (under which $\Vert b\Vert _ {𝒲 _ 0} \le \prod _ {j=1}^\infty (1 + \vert b _ j\vert) \le \exp(\sum _ {j=1}^\infty \vert b _ j\vert) \lt \infty$ and $\inf _ {\vert z\vert \le 1} \vert b(z)\vert \ge \prod _ {j=1}^\infty (1 - \vert b _ j\vert) \gt 0$).
+
+**Note.** Section 14.18 Autoregressive Wold Representation. Source passage: Ch_14/Ch_14.md, lines 690-690; manuscript p. 463.
+
+**Note (references).** (1) Rudin, Walter (1987): *Real and Complex Analysis*, Third Edition, McGraw-Hill. · [ISBN 0-07-054234-1](https://openlibrary.org/isbn/0070542341)

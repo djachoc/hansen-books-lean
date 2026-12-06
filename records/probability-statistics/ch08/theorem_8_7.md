@@ -1,0 +1,27 @@
+[Probability and Statistics: records](../README.md) / [`ch08`](README.md)
+
+### Theorem 8.7
+
+**Depends on:** Theorem 8.6
+
+**Regime.** One sequence converges in distribution and the other converges in probability to a constant, nonzero for division. No moment condition.
+
+**Delivers.** Distributional limits for sums, products and ratios.
+
+**Statement.**
+**Theorem 8.7 Slutsky's Theorem** If $Z _ {n} \xrightarrow[d]{ } Z$ and $c _ {n} \xrightarrow[p]{ } c$ as $n \rightarrow \infty$, then
+
+1. $Z _ {n}+c _ {n} \xrightarrow[d]{ } Z+c$
+2. $Z _ {n} c _ {n} \xrightarrow[d]{ } Z c$
+3. $\frac{Z _ {n}}{c _ {n}} \xrightarrow[d]{ } \frac{Z}{c}$ if $c \neq 0$.
+
+**Proof.**
+A special case of the Continuous Mapping Theorem is known as Slutsky's Theorem.
+
+**Note (addendum).** Mathematical completion (common-space hypothesis, joint-convergence lift, and omitted proof): `Theorem 8.6` cannot be applied to $(Z _ n, c _ n)$ until two implicit requirements are met: first, for each $n \ge 1$, $Z _ n$ and $c _ n$ must be defined on a *common* probability space $(\Omega _ n, ℱ _ n, ℙ _ n)$ so the pair $(Z _ n, c _ n)$ is a well-defined random vector; second, marginal limits must lift to joint convergence $(Z _ n, c _ n) \xrightarrow{d} (Z, c)$. When $c$ is replaced by a non-degenerate random variable $Y$, marginal convergence $Z _ n \xrightarrow{d} Z$ and $Y _ n \xrightarrow{d} Y$ fails to imply joint convergence or Slutsky's conclusions (for independent $Z, Y \sim \mathrm{N}(0, 1)$, $Z _ n = Z$, and $Y _ n = -Z$, $Z _ n \xrightarrow{d} Z$ and $Y _ n \xrightarrow{d} Y$, yet $Z _ n + Y _ n = 0 \overset{d\rule[-0.5ex]{0pt}{0pt}}{\nrightarrow} Z + Y \sim \mathrm{N}(0, 2){}$). When $c \in ℝ^\ell$ is a *deterministic* constant and $Z _ n \in ℝ^m$ satisfies $Z _ n \xrightarrow{d} Z$ while $c _ n \xrightarrow{p} c$, joint convergence $(Z _ n, c _ n) \xrightarrow{d} (Z, c)$ holds by van der Vaart (1998, Theorem 2.7) and Billingsley (1999, Theorem 3.1): since $z \mapsto (z, c)$ is continuous, `Theorem 8.6` gives $(Z _ n, c) \xrightarrow{d} (Z, c)$; for any bounded ${1}$-Lipschitz $f : ℝ^{m+\ell} \to [-1, 1]$ and ${\epsilon \gt 0}$, $\Vert(Z _ n, c _ n) - (Z _ n, c)\Vert = \Vert c _ n - c\Vert$ gives $\vert 𝔼[f(Z _ n, c _ n)] - 𝔼[f(Z _ n, c)]\vert \le \epsilon + 2ℙ(\Vert c _ n - c\Vert \gt \epsilon) \to \epsilon$, hence ${\to 0}$, so $𝔼[f(Z _ n, c _ n)] \to 𝔼[f(Z, c)]$ and van der Vaart (1998, Lemma 2.2) yields $(Z _ n, c _ n) \xrightarrow{d} (Z, c)$ (equivalently via characteristic functions in van der Vaart (1998, Theorem 2.13), $\vert 𝔼[e^{is^{\prime}Z _ n + it^{\prime}c _ n}] - \varphi _ Z(s)e^{it^{\prime}c}\vert \le 𝔼\vert e^{it^{\prime}(c _ n - c)} - 1\vert + \vert\varphi _ {Z _ n}(s) - \varphi _ Z(s)\vert \to 0$). Following van der Vaart (1998, Lemma 2.8) (cf. Bass (2024, Proposition 21.32), Davidson (1994, Theorem 22.14), and `hansen_2022_econometrics :: Theorem 6.7`), applying `Theorem 8.6` to $(Z _ n, c _ n) \xrightarrow{d} (Z, c)$ with the continuous maps $(z, y) \mapsto z + y$ and $(z, y) \mapsto zy$ proves parts 1 and 2 (including vector addition and conformable matrix-vector products $𝑪 _ n Z _ n \xrightarrow{d} 𝑪Z$), and applying `Theorem 8.6` with $h _ 3(z, y) = z/y$ for $y \ne 0$ and $h _ 3(z, 0) = 0$ (matching `Mathlib`'s total division, where $D _ {h _ 3} = ℝ^m \times \lbrace0\rbrace$ satisfies $ℙ((Z, c) \in D _ {h _ 3}) = ℙ(c = 0) = 0$ for $c \ne 0$ and $ℙ(c _ n = 0) \le ℙ(\vert c _ n - c\vert \ge \vert c\vert/2) \to 0$, or $𝑪 _ n^{-1}Z _ n \xrightarrow{d} 𝑪^{-1}Z$ when $\det 𝑪 \ne 0$) proves part 3.
+
+**Note.** The preceding sentence identifies the result as a special case of the continuous mapping theorem. The chapter gives no further proof. Section 8.9 Delta Method. Source passage: Ch_08/Ch_08.md, lines 218-222; proof lines 216-216; manuscript p. 171.
+
+**Note (references).** (1) Bass, Richard F. (2024): *Real Analysis for Graduate Students*, Version 5.0, self-published. · No DOI, ISBN or JSTOR identifier found. (2) Billingsley, Patrick (1999): *Convergence of Probability Measures*, Second Edition, New York: Wiley. · [DOI 10.1002/9780470316962](https://doi.org/10.1002/9780470316962) (3) Davidson, James (1994): *Stochastic Limit Theory: An Introduction for Econometricians*, Oxford University Press. · [DOI 10.1093/0198774036.001.0001](https://doi.org/10.1093/0198774036.001.0001) (4) Hansen, Bruce E. (2022): *Econometrics*, Princeton University Press. · [ISBN 978-0-691-23589-9](https://press.princeton.edu/books/hardcover/9780691235899/econometrics) (5) van der Vaart, Aad W. (1998): *Asymptotic Statistics*, Cambridge University Press. · [DOI 10.1017/CBO9780511802256](https://doi.org/10.1017/CBO9780511802256)
+
+**Note (machine verification):** [Lean 4 proof](../../../lean/Hansen_PSE/Ch08/CLTAndContinuousMapping.lean#L229-L243). Also: [`theorem_8_7_clm_apply`](../../../lean/Hansen_PSE/Ch08/CLTAndContinuousMapping.lean#L245-L263), [`theorem_8_7_clm_inverse`](../../../lean/Hansen_PSE/Ch08/CLTAndContinuousMapping.lean#L265-L321), [`theorem_8_7_part1`](../../../lean/Hansen_PSE/Ch08/CLTAndContinuousMapping.lean#L166-L177), [`theorem_8_7_part2`](../../../lean/Hansen_PSE/Ch08/CLTAndContinuousMapping.lean#L179-L191), [`theorem_8_7_part3`](../../../lean/Hansen_PSE/Ch08/CLTAndContinuousMapping.lean#L193-L206), [`theorem_8_7_vec_smul`](../../../lean/Hansen_PSE/Ch08/CLTAndContinuousMapping.lean#L129-L144), [`theorem_8_7_vec_div`](../../../lean/Hansen_PSE/Ch08/CLTAndContinuousMapping.lean#L146-L164), [`theorem_8_7`](../../../lean/Hansen_PSE/Ch08/CLTAndContinuousMapping.lean#L208-L227)

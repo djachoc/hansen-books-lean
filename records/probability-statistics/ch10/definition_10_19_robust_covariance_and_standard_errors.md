@@ -1,0 +1,22 @@
+[Probability and Statistics: records](../README.md) / [`ch10`](README.md)
+
+### Definition (10.19 robust covariance and standard errors)
+
+**Depends on:** Definition (10.15 sample Hessian estimator), Definition (10.15 outer product estimator)
+
+**Statement.**
+The conventional estimators of the asymptotic variance of the MLE use the assumption of correct specification. These variance estimators are inconsistent under mis-specification. A consistent estimator needs to be an estimator of $𝑽=ℋ _ {\theta}^{-1} ℐ _ {\theta} ℋ _ {\theta}^{-1}$. This leads to the plug-in estimator
+
+$$
+    \widehat{𝑽}=\widehat{ℋ}^{-1} \widehat{ℐ} \widehat{ℋ}^{-1} .
+$$
+
+Asymptotic standard errors for $\widehat{\theta}$ are constructed by taking the square roots of the diagonal elements of $n^{-1} \widehat{𝑽}$. When $\theta$ is scalar this is $s(\widehat{\theta})=\sqrt{n^{-1} \widehat{V}}$. These standard errors will be different than the conventional MLE standard errors. This covariance matrix estimator $\widehat{𝑽}$ is called a **robust covariance matrix estimator**. Similarly standard errors constructed from $\widehat{𝑽}$ are called **robust standard errors**. As the word "robust" is used in a wide variety of situations it can often be confusing what is meant by "robust". The robustness for which $\widehat{𝑽}$ is relevant is mis-specification of the parametric model. The covariance matrix estimator $\widehat{𝑽}$ is a valid estimator of the covariance matrix of the estimator $\widehat{\theta}$ whether or not the model is correctly specified. Thus $\widehat{𝑽}$ and the associated standard errors are "model mis-specification robust".
+
+**Note (printed slip).** The prose calls V̂ an estimator of the covariance matrix of θ̂; V̂ estimates the asymptotic variance of √n(θ̂ − θ₀), whereas n⁻¹V̂ estimates the covariance matrix of θ̂.
+
+**Note (addendum).** Mathematical completion: Here $\widehat{ℋ} = -\frac{1}{n}\sum _ {i=1}^{n}\frac{\partial^{2}}{\partial \theta \partial \theta'}\log f(X _ {i} \mid \widehat{\theta})$ is the observed sample Hessian of `Definition (10.15 sample Hessian estimator)` (not `Definition (10.15 expected Hessian estimator)`, whose formula $ℋ _ {\theta}(\theta)$ often substitutes a model-implied expectation that fails under mis-specification) and $\widehat{ℐ} = \frac{1}{n}\sum _ {i=1}^{n} s _ {i}(\widehat{\theta})s _ {i}(\widehat{\theta})'$ is the OPG matrix of `Definition (10.15 outer product estimator)`, forming the Huber–White QMLE sandwich estimator (Huber (1967), White (1982, Theorem 3.2), Newey and McFadden (1994, Definition (the misspecification robust maximum likelihood variance estimator)), `hansen_2022_econometrics :: Definition (22.8 sandwich covariance matrix estimator)`). Well-definedness of $\widehat{𝑽} = \widehat{ℋ}^{-1}\widehat{ℐ}\widehat{ℋ}^{-1}$ requires $\det \widehat{ℋ} \ne 0$, but—unlike $\widehat{𝑽} _ {2} = \widehat{ℐ}^{-1}$—does *not* require $\widehat{ℐ}$ to be invertible (so it remains defined even for $n \le m$ whenever $\det \widehat{ℋ} \ne 0$), and because $\widehat{ℋ}$ is symmetric and $\widehat{ℐ} \ge 0$, $\widehat{𝑽}$ is always symmetric positive semidefinite ($𝒂'\widehat{𝑽}𝒂 = (\widehat{ℋ}^{-1}𝒂)'\widehat{ℐ}(\widehat{ℋ}^{-1}𝒂) \ge 0$), ensuring $[\widehat{𝑽}] _ {jj} \ge 0$.
+
+**Note.** Theorem 10.17 (consistency of V̂ for V) appears in the source between the plug-in formula and the passage naming the robust covariance matrix estimator and robust standard errors. Section 10.19 Variance Estimation under Mis-Specification. Source passage: Ch_10/Ch_10.md, lines 1070-1074, 1080-1080; manuscript p. 216.
+
+**Note (references).** (1) Hansen, Bruce E. (2022): *Econometrics*, Princeton University Press. · [ISBN 978-0-691-23589-9](https://press.princeton.edu/books/hardcover/9780691235899/econometrics) (2) Huber, Peter J. (1967): “The behavior of maximum likelihood estimates under nonstandard conditions,” in *Proceedings of the Fifth Berkeley Symposium on Mathematical Statistics and Probability*, Volume 1, 221-233, University of California Press. · No DOI, ISBN or JSTOR identifier found. (3) Newey, Whitney K. and Daniel L. McFadden (1994): “Large sample estimation and hypothesis testing,” in Robert Engle and Daniel McFadden (editors), *Handbook of Econometrics*, Volume 4, 2111-2245, North Holland. · [DOI 10.1016/s1573-4412(05)80005-4](https://doi.org/10.1016/s1573-4412%2805%2980005-4) (4) White, Halbert (1982): “Maximum likelihood estimation of misspecified models,” *Econometrica*, 50, 1-25. · [DOI 10.2307/1912526](https://doi.org/10.2307/1912526)

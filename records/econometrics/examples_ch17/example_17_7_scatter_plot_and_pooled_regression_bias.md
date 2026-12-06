@@ -1,0 +1,15 @@
+[Econometrics: records](../README.md) / [`examples_ch17`](README.md)
+
+### Example (17.7 scatter plot and pooled regression bias)
+
+**Depends on:** Definition (17.4 pooled regression model and estimator), Definition (17.7 fixed effect model)
+
+**Statement.**
+Correlation between $u _ {i}$ and $X _ {i t}$ will cause both pooled and random effect estimators to be biased. This is due to the classic problems of omitted variables bias and endogeneity. To see this in a generated example view Figure 17.1. This shows a scatter plot of three observations ( $Y _ {i t}, X _ {i t}$ ) from three firms. The true model is $Y _ {i t}=9-X _ {i t}+u _ {i}$. (The true slope coefficient is -1.) The variables $u _ {i}$ and $X _ {i t}$ are highly correlated so the fitted pooled regression line through the nine observations has a slope close to +1. (The random effects estimator is identical.) The apparent positive relationship between $Y$ and $X$ is driven entirely by the positive correlation between $X$ and $u$. Conditional on $u$, however, the slope is -1. Thus regression techniques which do not control for $u _ {i}$ will produce biased and inconsistent estimators.
+
+*[Figure 17.1: image not reproduced; see manuscript p. 608.]*
+Figure 17.1: Scatter Plot and Pooled Regression Line
+
+**Note (addendum).** Mathematical completion: The parenthetical remark "(The random effects estimator is identical.)" requires examining how feasible random effects (17.44)–(17.48) behaves when $u _ {i}$ is strongly linearly correlated with $\bar{X} _ {i}$ across $N = 3$ firms ($T = 3$, $n = 9$). Suppose $Y _ {it} = 9 - X _ {it} + u _ {i} + \varepsilon _ {it}$ where $u _ {i} = c _ {0} + 2\bar{X} _ {i}$ is an exact affine function of $\bar{X} _ {i}$ (e.g., $\bar{X} _ {1} = 2, \bar{X} _ {2} = 4, \bar{X} _ {3} = 6$ and $u _ {i} = -4 + 2\bar{X} _ {i}$): then the firm-mean equation is $\bar{Y} _ {i} = 5 + \bar{X} _ {i} + \bar{\varepsilon} _ {i}$, so the between regression of $\bar{Y} _ {i}$ on $(1, \bar{X} _ {i})$ absorbs $u _ {i}$ completely into the biased slope $\widehat{\beta} _ {\mathrm{be}} \approx +1$ and leaves only $\bar{\varepsilon} _ {i}$ in the between residual $\widehat{e} _ {bi}$! Whenever $\widehat{\sigma} _ {b}^{2} \le \widehat{\sigma} _ {\varepsilon}^{2}/3$ (for example, with small idiosyncratic noise $\varepsilon _ {it}$ and $N - k = 3 - 2 = 1$ between degree of freedom), the truncated Swamy–Arora estimator (17.44) sets $\widehat{\sigma} _ {u}^{2} = \max(0, \widehat{\sigma} _ {b}^{2} - \widehat{\sigma} _ {\varepsilon}^{2}/3) = 0$, forcing $\widehat{\rho} = 1$ in (17.48) and making feasible $\widehat{\beta} _ {\mathrm{re}} \equiv \widehat{\beta} _ {\mathrm{pool}}$ identically! (By contrast, in a strictly noiseless model $\varepsilon _ {it} \equiv 0$ where $u _ {i}$ is *not* an exact affine function of $\bar{X} _ {i}$, $\widehat{\sigma} _ {\varepsilon}^{2} = 0 \lt \widehat{\sigma} _ {b}^{2}$ gives $\widehat{\rho} = 0$ and $\widehat{\beta} _ {\mathrm{re}} = \widehat{\beta} _ {\mathrm{fe}} = -1$.)
+
+**Note.** Section 17.7 Fixed Effect Model. Source passage: Ch_17/Ch_17.md, lines 350-353; manuscript p. 608.

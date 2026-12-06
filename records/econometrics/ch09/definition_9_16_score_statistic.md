@@ -1,0 +1,20 @@
+[Econometrics: records](../README.md) / [`ch09`](README.md)
+
+### Definition (9.16 score statistic)
+
+**Depends on:** Definition (9.1 point hypothesis)
+
+**Statement.**
+Given the log likelihood function $\ell _ {n}\left(\beta, \sigma^{2}\right)$, a restriction $ℍ _ {0}: r(\beta)=\theta _ {0}$, and restricted estimators $\widetilde{\beta}$ and $\widetilde{\sigma}^{2}$, the **score statistic** for $ℍ _ {0}$ is defined as
+
+$$
+    S=\left(\frac{\partial}{\partial \beta} \ell _ {n}\left(\tilde{\beta}, \tilde{\sigma}^{2}\right)\right)^{\prime}\left(-\frac{\partial^{2}}{\partial \beta \partial \beta^{\prime}} \ell _ {n}\left(\tilde{\beta}, \tilde{\sigma}^{2}\right)\right)^{-1}\left(\frac{\partial}{\partial \beta} \ell _ {n}\left(\tilde{\beta}, \tilde{\sigma}^{2}\right)\right) .
+$$
+
+The idea is that if the restriction is true then the restricted estimators should be close to the maximum of the log-likelihood where the derivative is zero. However if the restriction is false then the restricted estimators should be distant from the maximum and the derivative should be large. Hence small values of $S$ are expected under $ℍ _ {0}$ and large values under $ℍ _ {1}$. Tests of $ℍ _ {0}$ reject for large values of $S$.
+
+**Note (addendum).** Mathematical completion: In the full parameter vector $\psi = (\beta^{\prime}, \sigma^{2})^{\prime} \in ℝ^{k} \times (0, \infty)$ of `Definition (5.5 normal regression model)`, the restricted MLE $(\widetilde{\beta}, \widetilde{\sigma}^{2})$ solves $\frac{\partial}{\partial\sigma^{2}}\ell _ {n}(\widetilde{\beta}, \widetilde{\sigma}^{2}) = -\frac{n}{2\widetilde{\sigma}^{2}} + \frac{1}{2\widetilde{\sigma}^{4}}\sum _ {i=1}^{n}\widetilde{e} _ {i}^{2} = 0$, so the full score vector is $(\frac{\partial}{\partial\beta^{\prime}}\ell _ {n}(\widetilde{\beta}, \widetilde{\sigma}^{2}), 0)^{\prime}$. Although the *observed* cross-Hessian $-\frac{\partial^{2}\ell _ {n}}{\partial\beta\partial\sigma^{2}}(\widetilde{\beta}, \widetilde{\sigma}^{2}) = \widetilde{\sigma}^{-4}𝑿^{\prime}\widetilde{𝒆}$ is nonzero whenever $\widetilde{\beta} \neq \widehat{\beta}$, the *expected* Fisher information matrix $ℐ _ {n}(\beta, \sigma^{2}) = \mathop{\mathrm{diag}}\nolimits(\sigma^{-2}𝑿^{\prime}𝑿,\thinspace \frac{n}{2\sigma^{4}})$ is block-diagonal (`Result (5.14 normal regression information matrix)`), whose $(\beta, \beta)$ block coincides with $-\frac{\partial^{2}\ell _ {n}}{\partial\beta\partial\beta^{\prime}}(\widetilde{\beta}, \widetilde{\sigma}^{2}) = \widetilde{\sigma}^{-2}𝑿^{\prime}𝑿$; hence $S$ equals the exact full-parameter Rao (1948) / Lagrange multiplier score statistic evaluated with expected information. In general likelihood models where nuisance parameters $\eta$ are not information-orthogonal to $\beta$ ($ℐ _ {\beta\eta} \neq 𝟎$), replacing $-\frac{\partial^{2}\ell _ {n}}{\partial\beta\partial\beta^{\prime}}$ by the Schur complement $ℐ _ {\beta\beta} - ℐ _ {\beta\eta}ℐ _ {\eta\eta}^{-1}ℐ _ {\eta\beta}$ is mandatory to preserve a $\chi _ {q}^{2}$ limit (Neyman (1959, Theorem 1); Newey and McFadden (1994, Theorem 9.2)).
+
+**Note.** Section 9.16 Score Tests. Source passage: Ch_09/Ch_09.md, lines 547-553; manuscript p. 236.
+
+**Note (references).** (1) Newey, Whitney K. and Daniel L. McFadden (1994): “Large sample estimation and hypothesis testing,” in Robert Engle and Daniel McFadden (editors), *Handbook of Econometrics*, Volume 4, 2111-2245, North Holland. · [DOI 10.1016/s1573-4412(05)80005-4](https://doi.org/10.1016/s1573-4412%2805%2980005-4) (2) Neyman, Jerzy (1959): “Optimal asymptotic tests of composite statistical hypotheses,” in Ulf Grenander (editor) *Probability and Statistics: The Harald Cramér Volume*, 213-234, Almqvist & Wiksell and Wiley. · No DOI, ISBN or JSTOR identifier found. (3) Rao, C. Radhakrishna (1948): “Large sample tests of statistical hypotheses concerning several parameters with applications to problems of estimation,” *Mathematical Proceedings of the Cambridge Philosophical Society*, 44, 50-57. · [DOI 10.1017/s0305004100023987](https://doi.org/10.1017/s0305004100023987)

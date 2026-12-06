@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: >-
+  If you use the records, the Lean code or the knowledge graphs, please cite
+  this repository and the two books.
+title: >-
+  hansen-books-lean: records, Lean 4 proofs and knowledge graphs for
+  "Probability and Statistics for Economists" and "Econometrics"
+abstract: >-
+  One record for each theorem, definition, example and exercise of two books by
+  Bruce E. Hansen, extracted from the manuscripts dated 7 September 2021, with
+  a Lean 4 proof for 1,069 of the records and a knowledge graph of the links
+  between them. The Lean code compiles with no sorry, and every declaration
+  depends only on propext, Classical.choice and Quot.sound.
+type: software
+license: Apache-2.0
+repository-code: https://github.com/djachoc/hansen-books-lean
+date-released: 2026-12-06
+authors:
+  - family-names: Jacho-Chávez
+    given-names: David T.
+    affiliation: Emory University
+references:
+  - type: book
+    title: Probability and Statistics for Economists
+    authors:
+      - family-names: Hansen
+        given-names: Bruce E.
+    publisher:
+      name: Princeton University Press
+    year: 2022
+    isbn: 978-0-691-23594-3
+  - type: book
+    title: Econometrics
+    authors:
+      - family-names: Hansen
+        given-names: Bruce E.
+    publisher:
+      name: Princeton University Press
+    year: 2022
+    isbn: 978-0-691-23589-9

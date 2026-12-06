@@ -1,0 +1,32 @@
+[Probability and Statistics: records](../README.md) / [`ch18`](README.md)
+
+### Theorem 18.9
+
+**Depends on:** Definition (18.6 normalized empirical distribution function), Definition (18.6 Kolmogorov-Smirnov statistic), Definition 18.6, Theorem 18.8, Definition (18.8 Brownian bridge)
+
+**Regime.** i.i.d. observations X_i ~ U[0, 1] (and, as noted after the theorem, any continuous null distribution F for the KS_n limit)
+
+**Delivers.** convergence in distribution of nu_n to a standard Brownian bridge B on [0, 1] and of the Kolmogorov-Smirnov statistic KS_n to sup\_{0 <= theta <= 1} &#124;B(theta)&#124;
+
+**Statement.**
+**Theorem 18.9** When $X \sim U[0,1]$ then $\nu _ {n} \xrightarrow[d]{ } B$, a standard Brownian bridge on [0,1], and the null asymptotic distribution of the Kolmogorov-Smirnov statistic is
+
+$$
+    K S _ {n} \underset{d}{\longrightarrow} \sup _ {0 \leq \theta \leq 1}\vert B(\theta)\vert .
+$$
+
+**Referenced equations:**
+
+$$
+    \nu _ {n}(\theta)=\sqrt{n}\left(F _ {n}(\theta)-F(\theta)\right) . \qquad (18.5)
+$$
+
+**Proof.** Not proved in source.
+
+**Note (addendum).** Mathematical completion (omitted proof of Theorem 18.9 and $\text{continuous-}F$ extension): Assume $X _ {1}, \dots, X _ {n} \stackrel{\mathrm{i.i.d.}}{\sim} \mathrm{Uniform}[0, 1]$ and $\mathrm{KS} _ {n} := \sup _ {\theta \in ℝ}\vert\nu _ {n}(\theta)\vert$. (1) *Proof for* $X _ {i} \sim \mathrm{Uniform}[0, 1]$: Since $ℙ(0 \le X _ {i} \le 1 \text{ for all } 1 \le i \le n) = 1$, $\nu _ {n}(\theta) = 0$ almost surely for ${\theta \lt 0}$ and ${\theta \ge 1}$, so $\mathrm{KS} _ {n} = \sup _ {0 \le \theta \le 1}\vert\nu _ {n}(\theta)\vert$ a.s. Restricting Theorem 18.8 from $\ell^{\infty}(ℝ)$ to $\ell^{\infty}([0, 1])$ (a ${1}$-Lipschitz map) gives $\nu _ {n} \rightsquigarrow B$ in $(\ell^{\infty}([0, 1]), \rho)$ in the Hoffmann-Jørgensen sense, where $B \in C[0, 1]$ is a tight Borel standard Brownian bridge (`Definition (18.8 Brownian bridge)` and `hansen_2022_econometrics :: Definition (16.7 demeaned and detrended Brownian motions and Brownian bridge)`). The supremum-norm map $g : \ell^{\infty}([0, 1]) \to ℝ$, $g(h) := \sup _ {0 \le \theta \le 1}\vert h(\theta)\vert$, satisfies $\vert g(h _ {1}) - g(h _ {2})\vert \le \sup _ {0 \le \theta \le 1}\vert h _ {1}(\theta) - h _ {2}(\theta)\vert = \rho(h _ {1}, h _ {2})$ by the reverse triangle inequality and is therefore globally ${1}$-Lipschitz ($\rho$-continuous); since $\mathrm{KS} _ {n} = g(\nu _ {n}) = \sup _ {q \in ℚ \cap [0, 1]}\vert\nu _ {n}(q)\vert$ is $(\Omega, ℱ)$-measurable, the Functional Continuous Mapping Theorem in van der Vaart and Wellner (2023, Theorem 1.3.6) (compare `hansen_2022_econometrics :: Theorem 16.5`) yields $\mathrm{KS} _ {n} \xrightarrow{d} \sup _ {0 \le \theta \le 1}\vert B(\theta)\vert$, whose exact Kolmogorov (1933) CDF for $z \gt 0$ is $ℙ(\sup _ {0 \le \theta \le 1}\vert B(\theta)\vert \le z) = 1 - 2\sum _ {k=1}^{\infty}(-1)^{k-1}e^{-2k^{2}z^{2}}$ (Billingsley (1999, eq. (9.40))). (2) *Change-of-variables extension to arbitrary continuous* $F$ *(and conservative bound for discontinuous* $F$): For any CDF $F$ on $ℝ$ with quantile function $q(u) = \inf\lbrace x \in ℝ : F(x) \ge u\rbrace$ (Definition 11.2), let $U _ {1}, \dots, U _ {n} \stackrel{\mathrm{i.i.d.}}{\sim} \mathrm{Uniform}(0, 1)$ with empirical process $\nu _ {n}^{\mathrm{unif}}(u) = \sqrt{n}(G _ {n}(u) - u)$ and set $\tilde{X} _ {i} := q(U _ {i})$. Because the Galois equivalence $\lbrace q(U _ {i}) \le \theta\rbrace = \lbrace U _ {i} \le F(\theta)\rbrace$ holds identically for all $\theta \in ℝ$ and $U _ {i} \in (0, 1)$, $(\tilde{X} _ {1}, \dots, \tilde{X} _ {n}) \stackrel{d}{=} (X _ {1}, \dots, X _ {n})$ and $\sqrt{n}(\tilde{F} _ {n}(\theta) - F(\theta)) = \nu _ {n}^{\mathrm{unif}}(F(\theta))$ pointwise, yielding the exact finite-sample representation $\mathrm{KS} _ {n} \stackrel{d}{=} \sup _ {u \in F(ℝ)}\vert\nu _ {n}^{\mathrm{unif}}(u)\vert$. When $F$ is continuous on $ℝ$, the Intermediate Value Theorem gives $(0, 1) \subset F(ℝ)$, so right-continuity of $\nu _ {n}^{\mathrm{unif}}$ on $[0, 1)$ and $\nu _ {n}^{\mathrm{unif}}(0) = \nu _ {n}^{\mathrm{unif}}(1) = 0$ a.s. make $\mathrm{KS} _ {n} \stackrel{d}{=} \sup _ {0 \le u \le 1}\vert\nu _ {n}^{\mathrm{unif}}(u)\vert$ **exactly distribution-free in every finite sample $n \ge 1$**, with limit $\sup _ {0 \le \theta \le 1}\vert B(\theta)\vert$; when $F$ has jump discontinuities, $h \mapsto \sup _ {u \in F(ℝ)}\vert h(u)\vert$ remains ${1}$-Lipschitz on $\ell^{\infty}([0, 1])$, giving $\mathrm{KS} _ {n} \xrightarrow{d} \sup _ {u \in \overline{F(ℝ)}}\vert B(u)\vert$, which is stochastically dominated by $\sup _ {0 \le \theta \le 1}\vert B(\theta)\vert$ (making uniform Kolmogorov-Smirnov critical values conservative).
+
+**Note.** The sentence preceding the theorem introduces the KS_n limit as a corollary of Theorem 18.8 in the U[0, 1] case (by continuous mapping with respect to the uniform metric (18.6)), and the paragraph following the theorem notes that a change-of-variables argument extends the same null asymptotic distribution of KS_n to any continuous distribution function F(theta). Section 18.8 Donsker's Theorem. Source passage: Ch_18/Ch_18.md, lines 404-408; manuscript p. 368.
+
+**Note (references).** (1) Billingsley, Patrick (1999): *Convergence of Probability Measures*, Second Edition, New York: Wiley. · [DOI 10.1002/9780470316962](https://doi.org/10.1002/9780470316962) (2) Hansen, Bruce E. (2022): *Econometrics*, Princeton University Press. · [ISBN 978-0-691-23589-9](https://press.princeton.edu/books/hardcover/9780691235899/econometrics) (3) Kolmogoroff, Andrei N. (1933): *Grundbegriffe der Wahrscheinlichkeitsrechnung*, Springer. · [DOI 10.1007/978-3-642-49888-6](https://doi.org/10.1007/978-3-642-49888-6) (4) van der Vaart, A. W. and Wellner, J. A. (2023). Weak Convergence and Empirical Processes: With Applications to Statistics, 2nd ed. Springer Series in Statistics. Springer, Cham. · [DOI 10.1007/978-3-031-29040-4](https://doi.org/10.1007/978-3-031-29040-4)
+
+**Note (machine verification):** [Lean 4 proof](../../../lean/Hansen_PSE/Ch18/DonskerAndKS.lean#L995-L1030). Also: [`theorem_18_9_of_aemeasurable`](../../../lean/Hansen_PSE/Ch18/DonskerAndKS.lean#L1032-L1074), [`theorem_18_9_continuous_ks_of_aemeasurable`](../../../lean/Hansen_PSE/Ch18/DonskerAndKS.lean#L1076-L1108), [`theorem_18_9`](../../../lean/Hansen_PSE/Ch18/DonskerAndKS.lean#L867-L993)

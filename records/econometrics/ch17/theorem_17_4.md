@@ -1,0 +1,31 @@
+[Econometrics: records](../README.md) / [`ch17`](README.md)
+
+### Theorem 17.4
+
+**Depends on:** Assumption 17.4, Definition (17.28 fixed effects 2SLS model and estimator), Result (17.28 within-transformation representation of fixed effects 2SLS)
+
+**Regime.** N -> infinity with T >= 2 fixed on a balanced panel; inherited: Assumption 17.4
+
+**Delivers.** sqrt(N)-asymptotic normality of the fixed effects 2SLS estimator with cluster-sandwich asymptotic variance V_beta
+
+**Statement.**
+**Theorem 17.4** Under Assumption 17.4, as $N \rightarrow \infty, \sqrt{N}\left(\widehat{\beta} _ {2 \text { sls }}-\beta\right) \xrightarrow[d]{ } \mathrm{N}\left(0, 𝑽 _ {\beta}\right)$ where
+
+$$
+    \begin{aligned}
+    𝑽 _ {\beta} & =\left(𝑸 _ {Z X}^{\prime} \mkern0mu \Omega _ {Z Z}^{-1} 𝑸 _ {Z X}\right)^{-1}\left(𝑸 _ {Z X}^{\prime} \mkern0mu \Omega _ {Z Z}^{-1} \Omega _ {Z \varepsilon} \Omega _ {Z Z}^{-1} 𝑸 _ {Z X}\right)\left(𝑸 _ {Z X}^{\prime} \mkern0mu \Omega _ {Z Z}^{-1} 𝑸 _ {Z X}\right)^{-1} \cr
+    \Omega _ {Z \varepsilon} & =𝔼\left[\dot{𝒁} _ {i}^{\prime} \boldsymbol{\varepsilon} _ {i} \boldsymbol{\varepsilon} _ {i}^{\prime} \dot{𝒁} _ {i}\right] .
+    \end{aligned}
+$$
+
+**Proof.** Not proved in source. The book says: "The proof of the result is similar to Theorem 17.2 so is omitted."
+
+**Note (printed slip).** In the display for $𝑽 _ {\beta}$, the undefined symbol $\Omega _ {Z Z}^{-1}$ is printed three times; read $𝑸 _ {Z Z}^{-1}$, where $𝑸 _ {Z Z} = 𝔼[\dot{𝒁} _ {i}^{\prime} \dot{𝒁} _ {i}]$ is defined in Assumption 17.4.4.
+
+**Note (addendum).** Mathematical completion (omitted complete proof of `Theorem 17.4` with corrected $𝑸 _ {Z Z}^{-1}$ and unbalanced-panel extension): Assume `Assumption 17.4` (reading $𝑸 _ {Z Z}^{-1}$ for all three occurrences of printed $\boldsymbol{\Omega} _ {ZZ}^{-1}$ in $𝑽 _ {\beta}$). Step 1 (*Sample representation*): Since $\dot{𝒀} _ {i} = 𝑴 _ {T}𝒀 _ {i} = \dot{𝑿} _ {i}\beta + 𝑴 _ {T}\boldsymbol{\varepsilon} _ {i}$ (as $𝑴 _ {T}𝟏 _ {T}u _ {i} = 𝟎$) and $\dot{𝒁} _ {i}^{\prime}𝑴 _ {T}\boldsymbol{\varepsilon} _ {i} = 𝒁 _ {i}^{\prime}𝑴 _ {T}^{2}\boldsymbol{\varepsilon} _ {i} = \dot{𝒁} _ {i}^{\prime}\boldsymbol{\varepsilon} _ {i}$, `Result (17.28 within-transformation representation of fixed effects 2SLS)` gives $\sqrt{N}(\widehat{\beta} _ {2\mathrm{sls}} - \beta) = (\widehat{𝑸} _ {ZX}^{\prime}\widehat{𝑸} _ {ZZ}^{-1}\widehat{𝑸} _ {ZX})^{-1}\widehat{𝑸} _ {ZX}^{\prime}\widehat{𝑸} _ {ZZ}^{-1}(\frac{1}{\sqrt{N}}\sum _ {i=1}^{N}\dot{𝒁} _ {i}^{\prime}\boldsymbol{\varepsilon} _ {i})$ whenever $\widehat{𝑸} _ {ZZ} := \frac{1}{N}\sum _ {i=1}^{N}\dot{𝒁} _ {i}^{\prime}\dot{𝒁} _ {i} \gt 𝟎$ and $\mathop{\mathrm{rank}}\nolimits(\widehat{𝑸} _ {ZX}) = k$, where $\widehat{𝑸} _ {ZX} := \frac{1}{N}\sum _ {i=1}^{N}\dot{𝒁} _ {i}^{\prime}\dot{𝑿} _ {i}$. Step 2 (*WLLN and invertibility w.p.a. 1*): By part 2 of `Assumption 17.4`, $(\dot{𝒁} _ {i}, \dot{𝑿} _ {i}, \boldsymbol{\varepsilon} _ {i})$ are i.i.d. across $i = 1, \dots, N$. By parts 7–8 and Cauchy–Schwarz, $𝔼\Vert\dot{𝒁} _ {i}^{\prime}\dot{𝒁} _ {i}\Vert _ {\mathrm{F}} \le 𝔼\Vert 𝒁 _ {i}\Vert _ {\mathrm{F}}^{2} \lt \infty$ and $𝔼\Vert\dot{𝒁} _ {i}^{\prime}\dot{𝑿} _ {i}\Vert _ {\mathrm{F}} \le (𝔼\Vert 𝒁 _ {i}\Vert _ {\mathrm{F}}^{2})^{1/2}(𝔼\Vert 𝑿 _ {i}\Vert _ {\mathrm{F}}^{2})^{1/2} \lt \infty$, so Khinchine's WLLN (`Theorem 6.1`) yields $\widehat{𝑸} _ {ZZ} \xrightarrow{p} 𝑸 _ {ZZ}$ and $\widehat{𝑸} _ {ZX} \xrightarrow{p} 𝑸 _ {ZX}$. Since $𝑸 _ {ZZ} \gt 𝟎$ (part 4) and $\mathop{\mathrm{rank}}\nolimits(𝑸 _ {ZX}) = k$ (part 5), for every $c \in ℝ^{k} \setminus \lbrace 𝟎\rbrace$ we have $𝑸 _ {ZX}c \ne 𝟎$ and hence $c^{\prime}(𝑸 _ {ZX}^{\prime}𝑸 _ {ZZ}^{-1}𝑸 _ {ZX})c = \Vert 𝑸 _ {ZZ}^{-1/2}𝑸 _ {ZX}c\Vert^{2} \gt 0$, proving $𝑨 := 𝑸 _ {ZX}^{\prime}𝑸 _ {ZZ}^{-1}𝑸 _ {ZX} \gt 𝟎$. By continuous mapping (`Theorem 6.6`), $\widehat{𝑸} _ {ZZ}^{-1} \xrightarrow{p} 𝑸 _ {ZZ}^{-1}$, $\widehat{𝑨} := \widehat{𝑸} _ {ZX}^{\prime}\widehat{𝑸} _ {ZZ}^{-1}\widehat{𝑸} _ {ZX} \xrightarrow{p} 𝑨 \gt 𝟎$ (so $ℙ(\widehat{𝑸} _ {ZZ} \gt 𝟎 \text{ and } \widehat{𝑨} \gt 𝟎) \to 1$), and $\widehat{𝑨}^{-1}\widehat{𝑸} _ {ZX}^{\prime}\widehat{𝑸} _ {ZZ}^{-1} \xrightarrow{p} 𝑨^{-1}𝑸 _ {ZX}^{\prime}𝑸 _ {ZZ}^{-1}$. Step 3 (*CLT and Slutsky*): By part 3, $𝔼[\dot{𝒁} _ {i}^{\prime}\boldsymbol{\varepsilon} _ {i}] = \sum _ {t=1}^{T}𝔼[Z _ {it}\varepsilon _ {it}] - T^{-1}\sum _ {t=1}^{T}\sum _ {s=1}^{T}𝔼[Z _ {is}\varepsilon _ {it}] = 𝟎$, and by parts 6 and 8 with Cauchy–Schwarz, $𝔼\Vert\dot{𝒁} _ {i}^{\prime}\boldsymbol{\varepsilon} _ {i}\Vert^{2} \le T\sum _ {t=1}^{T}(𝔼\Vert\dot{Z} _ {it}\Vert^{4})^{1/2}(𝔼[\varepsilon _ {it}^{4}])^{1/2} \lt \infty$, so $\boldsymbol{\Omega} _ {Z\varepsilon} = 𝔼[\dot{𝒁} _ {i}^{\prime}\boldsymbol{\varepsilon} _ {i}\boldsymbol{\varepsilon} _ {i}^{\prime}\dot{𝒁} _ {i}]$ is finite and symmetric positive semidefinite. Applying the multivariate CLT (`Theorem 6.3`) gives $\frac{1}{\sqrt{N}}\sum _ {i=1}^{N}\dot{𝒁} _ {i}^{\prime}\boldsymbol{\varepsilon} _ {i} \xrightarrow{d} \mathrm{N}(𝟎, \boldsymbol{\Omega} _ {Z\varepsilon})$, and Slutsky's theorem (`Theorem 6.7` / `hansen_2022_probabilitystatistics :: Theorem 8.7`) yields $\sqrt{N}(\widehat{\beta} _ {2\mathrm{sls}} - \beta) \xrightarrow{d} \mathrm{N}(𝟎, 𝑨^{-1}𝑸 _ {ZX}^{\prime}𝑸 _ {ZZ}^{-1}\boldsymbol{\Omega} _ {Z\varepsilon}𝑸 _ {ZZ}^{-1}𝑸 _ {ZX}𝑨^{-1})$. (*Unbalanced extension*: Replacing $𝑴 _ {T}$ by $𝑴 _ {i} = 𝑺 _ {i} - T _ {i}^{-1}\mathbb{1}\lbrace T _ {i} \ge 1\rbrace 𝒔 _ {i}𝒔 _ {i}^{\prime}$ under i.i.d. $(\boldsymbol{\varepsilon} _ {i}, 𝑿 _ {i}, 𝒁 _ {i}, 𝒔 _ {i})$ with $𝔼[\varepsilon _ {it} \mid 𝒁 _ {i}, 𝒔 _ {i}] = 0$ yields the identical limit theorem via $\Vert 𝑴 _ {i}\Vert _ {\mathrm{op}} \le 1$.)
+
+**Note.** Section 17.30 Asymptotic Distribution of Fixed Effects 2SLS Estimator. Source passage: Ch_17/Ch_17.md, lines 1515-1522; manuscript p. 633.
+
+**Note (references).** (1) Hansen, Bruce E. (2022): *Probability and Statistics for Economists*, Princeton University Press. · [ISBN 978-0-691-23594-3](https://press.princeton.edu/books/hardcover/9780691235943/probability-and-statistics-for-economists)
+
+**Note (machine verification):** [Lean 4 proof](../../../lean/Hansen_METRICS/Ch17/PanelLimits.lean#L891-L935). Also: [`theorem_17_4`](../../../lean/Hansen_METRICS/Ch17/PanelLimits.lean#L807-L887)

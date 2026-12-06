@@ -1,0 +1,19 @@
+[Econometrics: records](../README.md) / [`examples_ch19`](README.md)
+
+### Example (19.10 boundary bias simulation)
+
+**Depends on:** Definition (19.3 Nadaraya-Watson estimator), Definition (19.4 local linear estimator)
+
+**Statement.**
+To understand the problem it may be helpful to examine Figure 19.3. This shows a scatter plot of 100 observations generated as $X \sim U[0,10]$ and $Y \sim \mathrm{\nobreakspace N}(X, 1)$ so that $m(x)=x$. Suppose we are interested in the CEF $m(0)$ at the lower boundary $x=0$. The Nadaraya-Watson estimator equals a weighted average of the $Y$ observations for small values of $\vert X\vert$. Since $X \geq 0$, these are all observations for which $m(X) \geq m(0)$, and therefore $\widehat{m} _ {\mathrm{nw}}(0)$ is biased upwards. Symmetrically, the Nadaraya-Watson estimator at the upper boundary $x=10$ is a weighted average of observations for which $m(X) \leq m(10)$ and therefore $\widehat{m} _ {\mathrm{nw}}(10)$ is biased downwards.
+
+In contrast, the local linear estimators $\widehat{m} _ {\mathrm{LL}}(0)$ and $\widehat{m} _ {\mathrm{LL}}(10)$ are unbiased in this example because $m(x)$ is linear in $x$. The local linear estimator fits a linear regression line. Since the expectation is correctly specified there is no estimation bias.
+
+The exact bias ${ }^{4}$ of the NW estimator is shown in Figure 19.3 by the dashed lines. The long dashes is the expectation $𝔼\left[\widehat{m} _ {\mathrm{nw}}(x)\right]$ for $h=1$ and the short dashes is the expectation $𝔼\left[\widehat{m} _ {\mathrm{nw}}(x)\right]$ for $h=2$. We can see that the bias is substantial. For $h=2$ the bias is visible for all values of $x$. For the smaller bandwidth $h=1$ the bias is minimal for $x$ in the central range of the support, but is still quite substantial for $x$ near the boundaries.
+
+*[Figure 19.3: image not reproduced; see manuscript p. 683.]*
+Figure 19.3: Boundary Bias
+
+**Note (addendum).** Mathematical completion: For $X _ {i} \stackrel{\mathrm{i.i.d.}}{\sim} U[0, 10]$, $Y _ {i} \mid X _ {i} \sim \mathrm{N}(X _ {i}, 1)$ ($m(x) = x$), and the Gaussian kernel $K = \phi$ ($h \gt 0$), when $n \ge 2$ the event $\lbrace X _ {1}, \dots, X _ {n} \text{ not all equal}\rbrace$ has probability ${1}$, so $\det(𝒁(x)^{\prime}𝑲(x)𝒁(x)) \gt 0$ a.s. and exact linear reproduction (`Definition (19.4 local linear estimator)`) gives $𝔼[\widehat{m} _ {\mathrm{LL}}(x) \mid 𝑿] = x$ a.s. at every $x \in ℝ$—including the boundaries $x = 0$ and $x = 10$—with unconditional $𝔼[\widehat{m} _ {\mathrm{LL}}(x)] = x$ for $n = 100$ (note unconditional integrability $𝔼\vert\widehat{m} _ {\mathrm{LL}}(x)\vert \lt \infty$ requires $n \ge 3$ so inverse local design moments are integrable). By contrast, for Nadaraya–Watson with $K = \phi$ on $U[0, 10]$, the ratio of numerator and denominator expectations at any $x \in [0, 10]$ has the exact closed form $\frac{𝔼[\phi((X - x)/h)X]}{𝔼[\phi((X - x)/h)]} = x + h\frac{\phi(x/h) - \phi((10 - x)/h)}{\Phi((10 - x)/h) - \Phi(-x/h)}$: at $x = 0$ (and symmetrically $x = 10$), this yields leading boundary bias $+\sqrt{2/\pi}\thinspace h \approx +0.798h$ ($+0.80$ for $h = 1$ and $+1.60$ for $h = 2$, matching `Theorem 19.5` with $\mu _ {\phi} = 2\int _ {0}^{\infty} u\phi(u)\thinspace du = \sqrt{2/\pi}$), while at $x \in (0, 10)$ it vanishes only at the midpoint $x = 5$ and decays exponentially as $O(h e^{-\min(x, 10 - x)^{2}/(2h^{2})})$ away from the boundaries (explaining why bias is visible across $(0, 10)$ at $h = 2$ even though interior $B _ {\mathrm{nw}}(x) = 0$ since $m''(x) = f'(x) = 0$).
+
+**Note.** Footnote 4 notes that the exact expectation curves $𝔼[\widehat{m} _ {\mathrm{nw}}(x)]$ displayed in Figure 19.3 are calculated from 10,000 simulation replications. Section 19.10 Estimation at a Boundary. Source passage: Ch_19/Ch_19.md, lines 382-386, 391-392; manuscript p. 682-683.

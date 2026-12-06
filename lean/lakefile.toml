@@ -1,0 +1,21 @@
+name = "HansenBooks"
+version = "0.1.0"
+defaultTargets = ["Hansen_PSE", "Hansen_METRICS"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# Stat-Lean pins Mathlib, so Mathlib is not required a second time.
+[[require]]
+name = "StatLean"
+git = "https://github.com/djachoc/Stat-Lean"
+rev = "f3547e2b6d52fa7a3d1b2fc0c5347a6cca4ccba5"
+
+# Probability and Statistics for Economists.
+[[lean_lib]]
+name = "Hansen_PSE"
+
+# Econometrics. It imports Hansen_PSE.
+[[lean_lib]]
+name = "Hansen_METRICS"

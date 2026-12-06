@@ -1,0 +1,23 @@
+[Econometrics: records](../README.md) / [`ch05`](README.md)
+
+### Result (5.14 inefficiency of the unbiased variance estimator)
+
+**Depends on:** Result (5.14 Cramér-Rao lower bound), Exercise 5.12, Theorem 5.4
+
+**Regime.** Independent observations in the normal regression model, conditional on the design with invertible regressor cross-product. Inherited: Definition (5.5 normal regression model). Positive residual degrees of freedom and regressors in the model.
+
+**Delivers.** The unbiased residual variance estimator exceeds its Cramér-Rao variance bound.
+
+**Statement.**
+Thus in contrast to the coefficient estimator, the variance estimator is not Cramér-Rao efficient.
+
+**Proof.**
+The unbiased variance estimator $s^{2}$ of $\sigma^{2}$ has variance $2 \sigma^{4} /(n-k)$ (see Exercise 5.12) which is larger than the Cramér-Rao lower bound $2 \sigma^{4} / n$.
+
+**Note (addendum).** Mathematical completion (variance derivation and Lehmann–Scheffé UMVUE optimality of $s^{2}$): Strict inequality $\mathop{\mathrm{var}}\nolimits[s^{2} \mid 𝑿] \gt 2\sigma^{4}/n$ requires $n \gt k \ge 1$, $\sigma^{2} \gt 0$, mutually independent observations in `Definition (5.5 normal regression model)`, and $ℙ(\mathop{\mathrm{rank}}\nolimits(𝑿) = k) = 1$ (if $k = 0$—no estimated regression coefficients—then $n - k = n$ and $s^{2} = n^{-1}\sum _ {i=1}^{n}Y _ {i}^{2}$ attains $2\sigma^{4}/n$). First, to prove $\mathop{\mathrm{var}}\nolimits[s^{2} \mid 𝑿] = \mathop{\mathrm{var}}\nolimits[s^{2}] = \frac{2\sigma^{4}}{n - k}$ without relying on unverified `Exercise 5.1` or `Exercise 5.12`: by `Theorem 5.7`, $Q := (n - k)s^{2}/\sigma^{2} \sim \chi _ {n-k}^{2}$ (both conditionally on $𝑿$ and unconditionally), so $Q \stackrel{d}{=} \sum _ {j=1}^{n-k} Z _ {j}^{2}$ for i.i.d. $Z _ {j} \sim \mathrm{N}(0, 1)$. By `Theorem 5.1`, $𝔼[Z _ {j}^{2}] = 1$ and $𝔼[Z _ {j}^{4}] = 3$, so $\mathop{\mathrm{var}}\nolimits[Z _ {j}^{2}] = 3 - 1^{2} = 2$ and independence gives $𝔼[Q] = n - k$ and $\mathop{\mathrm{var}}\nolimits[Q] = 2(n - k)$; scaling $s^{2} = \frac{\sigma^{2}}{n - k}Q$ yields $𝔼[s^{2} \mid 𝑿] = \sigma^{2}$ and $\mathop{\mathrm{var}}\nolimits[s^{2} \mid 𝑿] = \mathop{\mathrm{var}}\nolimits[s^{2}] = \frac{\sigma^{4}}{(n - k)^{2}}\cdot 2(n - k) = \frac{2\sigma^{4}}{n - k} \gt \frac{2\sigma^{4}}{n}$ since $0 \lt n - k \lt n$ and $\sigma^{2} \gt 0$. Second, although $s^{2}$ does not attain the Cramér–Rao bound $2\sigma^{4}/n$ when $k \ge 1$ (attaining $2\sigma^{4}/n$ would require $\widetilde{\sigma}^{2} - \sigma^{2} = \frac{2\sigma^{4}}{n}S _ {\sigma^{2}} = n^{-1}\Vert 𝒀 - 𝑿\beta\Vert^{2} - \sigma^{2}$, which depends on the unknown $\beta$ and is not a statistic), **no unbiased estimator of $\sigma^{2}$ can have smaller variance than $s^{2}$**: conditional on $𝑿$ with $𝑿'𝑿 \gt 0$, writing $\Vert 𝒀 - 𝑿\beta\Vert^{2} = \Vert 𝒀\Vert^{2} - 2\beta'(𝑿'𝒀) + \beta'𝑿'𝑿\beta$ expresses $f(𝒚 \mid 𝑿; \beta, \sigma^{2}) = (2\pi\sigma^{2})^{-n/2}\exp\bigl(-\frac{\beta'𝑿'𝑿\beta}{2\sigma^{2}}\bigr)\exp\bigl(\eta _ {1}'(𝑿'𝒚) + \eta _ {2}\Vert 𝒚\Vert^{2}\bigr)$ as a $(k + 1)$-parameter canonical exponential family whose natural parameter $\eta = (\sigma^{-2}\beta',\thinspace -(2\sigma^{2})^{-1})'$ ranges over the open set $ℝ^{k} \times (-\infty, 0) \subset ℝ^{k+1}$. Hence $(𝑿'𝒀, \Vert 𝒀\Vert^{2})$—and via the smooth bijection $\widehat{\beta} = (𝑿'𝑿)^{-1}𝑿'𝒀$, $s^{2} = (n - k)^{-1}(\Vert 𝒀\Vert^{2} - \widehat{\beta}'𝑿'𝑿\widehat{\beta})$, the pair $(\widehat{\beta}, s^{2})$—is a **complete sufficient statistic** for $(\beta, \sigma^{2})$ given $𝑿$ (Lehmann and Romano (2005, Theorem 4.3.1)). By the Lehmann–Scheffé theorem (Lehmann and Scheffé (1950, Theorem 3.1)), $(\widehat{\beta}, s^{2})$ is the unique uniformly minimum-variance unbiased estimator (UMVUE) of $(\beta, \sigma^{2})$ conditional on $𝑿$ (and unconditionally across full-rank designs by taking expectations over $𝑿$).
+
+**Note.** The preceding sentence compares the variance in Exercise 5.12 with the bound. The variance comparison invokes Exercise 5.12, marked UNVERIFIED (an exercise posed without a solution). Section 5.14 Information Bound for Normal Regression. Source passage: Ch_05/Ch_05.md, lines 705-705; proof lines 704-704; manuscript p. 153.
+
+**Note (references).** (1) Lehmann, Erich L. and Henry Scheffé (1950): “Completeness, similar regions, and unbiased estimation: Part I,” *Sankhyā*, 10, 305-340. · [JSTOR 25048038](https://www.jstor.org/stable/25048038) (2) Lehmann, Erich L. and Joseph P. Romano (2005): *Testing Statistical Hypotheses*, Third Edition, Springer. · [DOI 10.1007/0-387-27605-X](https://doi.org/10.1007/0-387-27605-X)
+
+**Note (machine verification):** [Lean 4 proof](../../../lean/Hansen_METRICS/Ch05/ExactInferenceAndCRLB.lean#L3797-L3847)

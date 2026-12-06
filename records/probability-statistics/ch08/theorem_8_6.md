@@ -1,0 +1,22 @@
+[Probability and Statistics: records](../README.md) / [`ch08`](README.md)
+
+### Theorem 8.6
+
+**Depends on:** Definition 8.1
+
+**Regime.** Convergence in distribution, with probability zero on the discontinuity set of the transformation under the limit law. No moment condition.
+
+**Delivers.** Convergence in distribution after applying the transformation.
+
+**Statement.**
+**Theorem 8.6 Continuous Mapping Theorem (CMT)** If $Z _ {n} \xrightarrow[d]{ } Z$ as $n \rightarrow \infty$ and $h: ℝ^{m} \rightarrow ℝ^{k}$ has the set of discontinuity points $D _ {h}$ such that $ℙ\left[Z \in D _ {h}\right]=0$, then $h\left(Z _ {n}\right) \xrightarrow[d]{ } h(Z)$ as $n \rightarrow \infty$.
+
+**Proof.** Not proved in source. The book says: "We do not provide a proof as the details are rather advanced. See Theorem 2.3 of van der Vaart (1998)."
+
+**Note (addendum).** Mathematical completion (measurability hypothesis and omitted proof): (1) *Measurability and sharp condition*: Assume $Z _ n : (\Omega _ n, ℱ _ n, ℙ _ n) \to ℝ^m$ and $Z : (\Omega, ℱ, ℙ) \to ℝ^m$ ($m, k \ge 1$) are Borel measurable and $h : ℝ^m \to ℝ^k$ is $(ℬ(ℝ^m), ℬ(ℝ^k))$-measurable so that $h(Z _ n)$ and $h(Z)$ are random vectors (cf. `hansen_2022_econometrics :: Theorem 6.7`). For any map $h : ℝ^m \to ℝ^k$, each oscillation level set $S _ r := \lbrace x \in ℝ^m : \inf _ {\delta \gt 0}\sup _ {y, z \in B(x, \delta)}\Vert h(y) - h(z)\Vert \ge 1/r\rbrace$ is closed (if $x \notin S _ r$, some ball $B(x, \delta)$ has oscillation $\lt 1/r$, hence every $x^{\prime} \in B(x, \delta/2)$ satisfies $B(x^{\prime}, \delta/2) \subseteq B(x, \delta)$ and $x^{\prime} \notin S _ r$), so $D _ h = \bigcup _ {r=1}^{\infty} S _ r$ is an $F _ \sigma$ Borel set ($D _ h \in ℬ(ℝ^m)$; Billingsley (1999, Definition M10)). The condition $ℙ(Z \in D _ h) = 0$ is sharp: for $Z _ n = 1/n \xrightarrow{d} 0 = Z$ and $h(x) = \mathbb{1}\lbrace x \gt 0\rbrace$, $D _ h = \lbrace0\rbrace$ has $ℙ(Z \in D _ h) = 1$ and $h(Z _ n) = 1 \overset{d\rule[-0.5ex]{0pt}{0pt}}{\nrightarrow} 0 = h(Z)$. (2) *Complete proof* following van der Vaart (1998, Theorem 2.3) and Billingsley (1999, Theorem 2.7) (cf. Davidson (1994, Corollary 22.12)): By the Portmanteau closed-set characterization (van der Vaart (1998, Lemma 2.2) and Billingsley (1999, Theorem 2.1); `Definition 8.1`), $h(Z _ n) \xrightarrow{d} h(Z)$ holds iff $\limsup _ {n \to \infty}ℙ(h(Z _ n) \in F) \le ℙ(h(Z) \in F)$ for every closed set $F \subseteq ℝ^k$. Fix $F \subseteq ℝ^k$ closed and take any $x \in \overline{h^{-1}(F)}$, so $x _ j \to x$ for some sequence $x _ j \in h^{-1}(F)$ ($h(x _ j) \in F$). Either $x \in D _ h$, or $h$ is continuous at $x$ so $h(x _ j) \to h(x) \in F$ (since $F$ is closed), whence $x \in h^{-1}(F)$; this proves $\overline{h^{-1}(F)} \subseteq h^{-1}(F) \cup D _ h$. Applying Portmanteau to $Z _ n \xrightarrow{d} Z$ on the closed set $\overline{h^{-1}(F)}$ and using $ℙ(Z \in D _ h) = 0$ gives $\limsup _ {n \to \infty}ℙ(h(Z _ n) \in F)$ ${} = \limsup _ {n \to \infty}ℙ(Z _ n \in h^{-1}(F))$ ${} \le \limsup _ {n \to \infty}ℙ(Z _ n \in \overline{h^{-1}(F)})$ ${} \le ℙ(Z \in \overline{h^{-1}(F)})$ ${} \le ℙ(Z \in h^{-1}(F)) + ℙ(Z \in D _ h)$ ${} = ℙ(h(Z) \in F)$. (By van der Vaart (1998, Theorem 2.3), the same condition $ℙ(Z \in D _ h) = 0$ also preserves $Z _ n \xrightarrow{p} Z$ and $Z _ n \overset{\text{a.s.}\rule[-0.5ex]{0pt}{0pt}}{\longrightarrow} Z$ on a common probability space, generalizing `Theorem 7.7`.)
+
+**Note.** The chapter also calls this the Mann-Wald Theorem. Section 8.9 Delta Method. Source passage: Ch_08/Ch_08.md, lines 207-207; manuscript p. 170.
+
+**Note (references).** (1) Billingsley, Patrick (1999): *Convergence of Probability Measures*, Second Edition, New York: Wiley. · [DOI 10.1002/9780470316962](https://doi.org/10.1002/9780470316962) (2) Davidson, James (1994): *Stochastic Limit Theory: An Introduction for Econometricians*, Oxford University Press. · [DOI 10.1093/0198774036.001.0001](https://doi.org/10.1093/0198774036.001.0001) (3) Hansen, Bruce E. (2022): *Econometrics*, Princeton University Press. · [ISBN 978-0-691-23589-9](https://press.princeton.edu/books/hardcover/9780691235899/econometrics) (4) van der Vaart, Aad W. (1998): *Asymptotic Statistics*, Cambridge University Press. · [DOI 10.1017/CBO9780511802256](https://doi.org/10.1017/CBO9780511802256)
+
+**Note (machine verification):** [Lean 4 proof](../../../lean/Hansen_PSE/Ch08/CLTAndContinuousMapping.lean#L113-L127)

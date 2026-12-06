@@ -1,0 +1,14 @@
+[Econometrics: records](../README.md) / [`ch20`](README.md)
+
+### Definition (20.20 pointwise confidence interval)
+
+**Depends on:** Definition (20.1 series least squares estimator), Definition (20.18 conditional variance and HC3 standard error)
+
+**Statement.**
+When displaying nonparametric estimators such as $\widehat{m} _ {K}(x)$ it is customary to display confidence intervals. An asymptotic pointwise 95\% confidence interval for $m(x)$ is $\widehat{m} _ {K}(x) \pm 1.96 \widehat{V} _ {K}^{1 / 2}(x)$. These confidence intervals can be plotted along with $\widehat{m} _ {K}(x)$.
+
+**Note (addendum).** Mathematical completion: For nominal coverage $1 - \alpha \in (0, 1)$, let $z _ {1-\alpha/2} = \Phi^{-1}(1 - \alpha/2)$ ($z _ {0.975} \approx 1.95996$ for $95{\char"25}$ intervals) and $\widehat{s} _ {K}(x) = \sqrt{\widehat{V} _ {K}(x)}$ from (20.33), where $\widehat{V} _ {K}(x)$ carries the ${1}/n$ sample scaling of `Definition (20.18 conditional variance and HC3 standard error)`. Under `Theorem 20.10` (importantly including undersmoothing $n\delta _ {K}^{\ast2} \to 0$, or explicit bias correction) and ratio consistency $n\widehat{V} _ {K}(x)/V _ {K}^{\text{asymp}}(x) \xrightarrow{p} 1$ (Belloni, Chernozhukov, Chetverikov, and Kato (2015, Theorem 4.3)), Slutsky's theorem (`Theorem 6.7`) gives $(\widehat{m} _ {K}(x) - m(x))/\widehat{s} _ {K}(x) \xrightarrow{d} \mathrm{N}(0, 1)$, so $ℙ[m(x) \in [\widehat{m} _ {K}(x) \pm z _ {1-\alpha/2}\widehat{s} _ {K}(x)]] \to 1 - \alpha$ *pointwise* at each fixed $x \in S$. By contrast, the simultaneous coverage $ℙ[\forall x \in S,\mkern5mu m(x) \in [\widehat{m} _ {K}(x) \pm z _ {1-\alpha/2}\widehat{s} _ {K}(x)]]$ falls strictly below $1 - \alpha$ and converges to ${0}$ as $K \to \infty$ (since $\sup _ {x \in S}\vert\eta _ {K}^{\ast}(x)\vert \asymp \sqrt{2\log K} \to \infty$); valid $(1 - \alpha)$ uniform confidence bands replace $z _ {1-\alpha/2}$ by the $(1 - \alpha)$-quantile $c _ {1-\alpha,K}$ of $\sup _ {x \in S}\vert\widehat{\eta} _ {K}^{\ast}(x)\vert$ justified by `Result (20.21 Gaussian strong approximation for series process)`.
+
+**Note.** Defines the asymptotic 95% pointwise confidence interval $\widehat{m} _ K(x) \pm 1.96 \widehat{V} _ K^{1/2}(x)$; subsequent discussion notes that without undersmoothing or bias correction it covers the pseudo-true projection $m _ K(x)$ pointwise rather than $m(x)$ uniformly. Section 20.20 Confidence Bands. Source passage: Ch_20/Ch_20.md, lines 735-735; manuscript p. 728.
+
+**Note (references).** (1) Belloni, Alexandre, Victor Chernozhukov, Denis Chetverikov, and Kengo Kato (2015): “Some new asymptotic theory for least squares series: Pointwise and uniform results,” *Journal of Econometrics*, 186, 345-366. · [DOI 10.1016/j.jeconom.2015.02.014](https://doi.org/10.1016/j.jeconom.2015.02.014)

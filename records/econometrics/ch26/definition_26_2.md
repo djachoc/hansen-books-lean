@@ -1,0 +1,20 @@
+[Econometrics: records](../README.md) / [`ch26`](README.md)
+
+### Definition 26.2
+
+**Depends on:** none
+
+**Statement.**
+**Definition 26.2** The **Generalized Extreme Value (GEV)** joint distribution is
+
+$$
+    F\left(\varepsilon _ {1}, \varepsilon _ {2}, \ldots, \varepsilon _ {J}\right)=\exp \left(-\left[\sum _ {j=1}^{J} \exp \left(-\frac{\varepsilon _ {j}}{\tau}\right)\right]^{\tau}\right) \qquad (26.3)
+$$
+
+for ${0\lt\tau \leq 1}$.
+
+**Note (addendum).** Mathematical completion: For $J \ge 2$, the parameter restriction ${0 \lt \tau \le 1}$ is both necessary and sufficient for (26.3) to define a valid multivariate CDF on $ℝ^{J}$ (McFadden (1978, Theorem 1)): writing $y _ {j} = e^{-\varepsilon _ {j}} \gt 0$ and $G(y _ {1}, \dots, y _ {J}) := \bigl(\sum _ {j=1}^{J} y _ {j}^{1/\tau}\bigr)^{\tau}$, $F(\varepsilon) = \exp(-G(y))$ is smooth, right-continuous, satisfies $\lim _ {\varepsilon _ {j} \to -\infty} F(\varepsilon) = 0$ for each $j$ and $\lim _ {\min _ {j} \varepsilon _ {j} \to +\infty} F(\varepsilon) = 1$ (provided ${\tau \gt 0}$), and has standard Type I extreme value univariate marginals $F _ {j}(\varepsilon _ {j}) = \lim _ {\min _ {\ell \ne j} \varepsilon _ {\ell} \to +\infty} F(\varepsilon) = \exp(-e^{-\varepsilon _ {j}})$. For any $k$ distinct coordinates $(j _ {1}, \dots, j _ {k})$ ($1 \le k \le J$), differentiating $G$ yields $(-1)^{k-1}\frac{\partial^{k} G}{\partial y _ {j _ {1}}\cdots\partial y _ {j _ {k}}}(y) = \tau^{-(k-1)}\bigl(\prod _ {m=1}^{k-1}(m - \tau)\bigr)\bigl(\sum _ {j=1}^{J} y _ {j}^{1/\tau}\bigr)^{\tau - k}\prod _ {m=1}^{k} y _ {j _ {m}}^{1/\tau - 1}$. When ${0 \lt \tau \le 1}$, every factor $m - \tau \ge 0$ ($m \ge 1$), so Faà di Bruno's formula over all partitions $\pi \in \Pi _ {J}$ of $\lbrace1, \dots, J\rbrace$ shows the $J$-dimensional joint density $f(\varepsilon _ {1}, \dots, \varepsilon _ {J}) = \frac{\partial^{J} F}{\partial\varepsilon _ {1}\cdots\partial\varepsilon _ {J}}(\varepsilon) = \bigl(\prod _ {j=1}^{J} y _ {j}\bigr)\exp(-G(y))\sum _ {\pi \in \Pi _ {J}} \prod _ {B \in \pi}\bigl[(-1)^{\vert B\vert-1}\frac{\partial^{\vert B\vert}G}{\partial y _ {B}}(y)\bigr]$ is strictly positive everywhere on $ℝ^{J}$ (since the singleton partition is strictly positive and all other terms are nonnegative). Conversely, if ${\tau \gt 1}$ (with $J \ge 2$), the bivariate marginal mixed partial $\frac{\partial^{2} F _ {12}}{\partial\varepsilon _ {1}\partial\varepsilon _ {2}}(\varepsilon _ {1}, \varepsilon _ {2}) = e^{-(\varepsilon _ {1}+\varepsilon _ {2})/\tau}\exp(-S^{\tau})S^{\tau - 2}\bigl[S^{\tau} + \frac{1 - \tau}{\tau}\bigr]$ ($S := e^{-\varepsilon _ {1}/\tau} + e^{-\varepsilon _ {2}/\tau}$) is strictly negative whenever $S^{\tau} \lt \frac{\tau - 1}{\tau}$ (as $\varepsilon _ {1}, \varepsilon _ {2} \to +\infty$), violating rectangular 2-monotonicity, and if ${\tau \lt 0}$ then $\lim _ {\varepsilon _ {1} \to -\infty} F(\varepsilon) = \exp\bigl(-\bigl(\sum _ {j \ne 1} e^{-\varepsilon _ {j}/\tau}\bigr)^{\tau}\bigr) \gt 0$, so $F$ is not a CDF (even though $F(\varepsilon) \to 1$ as $\min _ {j}\varepsilon _ {j} \to +\infty$), while at $\tau = 0$ the formula is undefined.
+
+**Note.** Special case of the Generalized Extreme Value family introduced by McFadden (1981); see Definition (26.3 dissimilarity parameter) for special cases and correlation properties. Section 26.3 Multinomial Logit. Source passage: Ch_26/Ch_26.md, lines 65-71; manuscript p. 831.
+
+**Note (references).** (1) McFadden, Daniel (1978): “Modeling the choice of residential location,” in A. Karlgvist (editor) *Spatial Interaction Theory and Residential Location*, 75-96, North-Holland. · [Containing volume ISBN 0-444-85182-8](https://openlibrary.org/isbn/0444851828) (*Spatial Interaction Theory and Planning Models*) (2) McFadden, Daniel (1981): “Econometric models of probabilistic choice,” in Charles Manski and Daniel McFadden (editors) *Structural Analysis of Discrete Data with Econometric Applications*, 198-272, MIT Press. · [Containing volume ISBN 0-262-13159-5](https://openlibrary.org/isbn/0262131595)

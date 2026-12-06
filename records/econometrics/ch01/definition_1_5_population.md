@@ -1,0 +1,14 @@
+[Econometrics: records](../README.md) / [`ch01`](README.md)
+
+### Definition (1.5 population)
+
+**Depends on:** Definition 1.2
+
+**Statement.**
+In the random sampling framework, we think of an individual observation ($Y _ {i}, X _ {i}$) as a realization from a joint probability distribution $F(y, x)$ which we call the **population**. This “population” is infinitely large. This abstraction can be a source of confusion as it does not correspond to a physical population in the real world. It is an abstraction because the distribution $F$ is unknown, and the goal of statistical inference is to learn about features of $F$ from the sample. The *assumption* of random sampling provides the mathematical foundation for treating economic statistics with the tools of mathematical statistics.
+
+**Note (addendum).** Mathematical completion: Identifying the population with a joint cumulative distribution function $F : ℝ \times ℝ^{k} \to [0, 1]$ (`hansen_2022_probabilitystatistics :: Definition (6.2 population distribution)`) requires $F$ to satisfy the $(1+k)$-dimensional Lebesgue-Stieltjes distribution axioms: coordinatewise right-continuity, $\lim _ {\min _ {j} w _ {j} \to +\infty} F(w) = 1$, $\lim _ {w _ {j} \to -\infty} F(w) = 0$ for each coordinate $j \in \lbrace1, \dots, 1+k\rbrace$, and nonnegative $2^{1+k}$-vertex rectangular volume increments $\Delta _ {(a, b]} F \ge 0$ for all $a \le b$ in $ℝ^{1+k}$ (coordinatewise monotonicity alone is insufficient once $1 + k \ge 2$: for $G(y, x) = \mathbb{1}\lbrace y \ge 0,\thinspace x \ge 0,\thinspace y + x \ge 1\rbrace$ on $ℝ^{2}$, $G$ is right-continuous and coordinatewise nondecreasing with valid $\pm\infty$ limits, yet $\Delta _ {(0, 1] \times (0, 1]} G = G(1, 1) - G(1, 0) - G(0, 1) + G(0, 0) = 1 - 1 - 1 + 0 = -1 \lt 0$). Mathematically, the infinite-population abstraction also distinguishes superpopulation / with-replacement sampling $\mu _ {F}^{\otimes n}$ (`Definition 1.2`) from simple random sampling *without* replacement of $n \ge 2$ units from a finite physical population $\lbrace w _ {1}, \dots, w _ {N}\rbrace$ of size $N \ge n$: without-replacement draws satisfy `Definition 1.1` with empirical population law $\mu _ {N} = N^{-1}\sum _ {u=1}^{N}\delta _ {w _ {u}}$, but for any nonconstant scalar feature $g(W)$ have negative cross-draw covariance $\mathop{\mathrm{cov}}\nolimits(g(W _ {1}), g(W _ {2})) = -(N - 1)^{-1}\mathop{\mathrm{var}}\nolimits _ {\mu _ {N}}[g(W)] \ne 0$, violating `Definition 1.2` unless draws are taken with replacement or $n/N \to 0$ asymptotically.
+
+**Note.** Section 1.5 Standard Data Structures. Source passage: Ch_01/Ch_01.md, lines 109-109; manuscript p. 5-6.
+
+**Note (references).** (1) Hansen, Bruce E. (2022): *Probability and Statistics for Economists*, Princeton University Press. · [ISBN 978-0-691-23594-3](https://press.princeton.edu/books/hardcover/9780691235943/probability-and-statistics-for-economists)

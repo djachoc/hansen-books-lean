@@ -1,0 +1,12 @@
+[Econometrics: records](../README.md) / [`ch29`](README.md)
+
+### Definition (29.16 out-of-bag prediction error and CV criterion)
+
+**Depends on:** Definition (29.16 bagging estimator)
+
+**Statement.**
+One convenient by-product of bagging is a CV proxy called the **out-of-bag (OOB)** prediction error. A typical nonparametric bootstrap sample contains about 63\% of the original observations, meaning that about 37\% of the observations are not present in that bootstrap sample. Therefore a bootstrap estimate of the regression function $m(x)$ constructed on this bootstrap sample has "left out" about 37\% of the observations, meaning that valid prediction errors can be calculated on these "left out" observations. Alternatively, for any given observation $i$, out of the $B$ bootstrap samples about $0.63 \times B$ samples will contain this observation and about $0.37 \times B$ samples will not include this observation. The bagging "leave $i$ out" estimator $\widehat{m} _ {-i}(x)$ of $m(x)$ is obtained by averaging just this second set (the 37\% which exclude the observation). The **out-of-bag error** is $\widetilde{e} _ {i}=Y _ {i}-\widehat{m} _ {-i}\left(X _ {i}\right)$. The **out-of-bag CV** criterion is $\sum _ {i=1}^{n} \widetilde{e} _ {i}^{2}$. This can be used as an estimator of out-of-sample MSFE and can be used to compare and select models.
+
+**Note (addendum).** Mathematical completion: In a nonparametric bootstrap sample of size $n \ge 2$ drawn uniformly with replacement from $\lbrace1, \dots, n\rbrace$, the multiplicity $N _ {ib} \sim \mathop{\mathrm{Binomial}}\nolimits(n, 1/n)$ of observation $i$ in draw $b$ satisfies $ℙ^{\ast}(N _ {ib} = 0) = (1 - 1/n)^{n}$, which increases strictly toward $\lim _ {n \to \infty}(1 - 1/n)^{n} = e^{-1} \approx 0.36788$ ($36.8{\char"25}$, with inclusion probability $1 - (1 - 1/n)^{n} \to 1 - e^{-1} \approx 0.63212$). Letting $ℬ _ {-i} := \lbrace b \in \lbrace1, \dots, B\rbrace : N _ {ib} = 0\rbrace$, the out-of-bag predictor $\widehat{m} _ {-i}(X _ {i}) := \vert ℬ _ {-i}\vert^{-1}\sum _ {b \in ℬ _ {-i}}\widehat{m} _ {b}^{\ast}(X _ {i})$ is well-defined on the event $\bigcap _ {i=1}^{n}\lbrace\vert ℬ _ {-i}\vert \ge 1\rbrace$, whose conditional probability satisfies $ℙ^{\ast}\bigl(\bigcap _ {i=1}^{n}\lbrace\vert ℬ _ {-i}\vert \ge 1\rbrace\bigr) \ge 1 - n\bigl(1 - (1 - 1/n)^{n}\bigr)^{B} \ge 1 - n(1 - 1/4)^{B} \to 1$ exponentially fast as $B \to \infty$.
+
+**Note.** Section 29.16 Bagging. Source passage: Ch_29/Ch_29.md, lines 639-639; manuscript p. 942.

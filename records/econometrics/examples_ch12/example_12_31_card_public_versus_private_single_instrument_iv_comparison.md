@@ -1,0 +1,14 @@
+[Econometrics: records](../README.md) / [`examples_ch12`](README.md)
+
+### Example (12.31 Card public versus private single-instrument IV comparison)
+
+**Depends on:** Example (Section 12.6 College Proximity), Definition (12.31 overidentification restriction)
+
+**Statement.**
+For example, take the 2SLS estimates in the fourth column of Table 12.1 which use *public* and *private* as instruments for *education*. Suppose we instead estimate by IV using just *public* as an instrument and then repeat using *private*. The IV coefficient for *education* in the first case is 0.16 and in the second case 0.27. These appear to be quite different. However, the second estimate has a large standard error (0.16) so the difference may be sampling variation. An overidentification test addresses this question.
+
+**Note (addendum).** Mathematical completion: When $\ell - k = 1$ with $k _ {2} = 1$ and $\ell _ {2} = 2$ (`public` and `private`), testing the single overidentifying restriction $𝔼[Z e] = 0$ (`Theorem 12.16`) is algebraically and asymptotically equivalent (under conditional homoskedasticity and full-rank relevance of each instrument) to a Hausman-type Wald test of equality between the two single-instrument IV limits $\mathop{\mathrm{plim}}\nolimits\widehat{\beta} _ {\mathrm{iv},\mathit{public}} = \mathop{\mathrm{plim}}\nolimits\widehat{\beta} _ {\mathrm{iv},\mathit{private}}$ (${0.16}$ versus ${0.27}$, Newey (1985, Section 3))! Because `private` is a very weak single instrument ($\widehat{\gamma} _ {\mathit{private}} = 0.123$, s.e. ${0.101}$, individual $t = 1.22$ in `Table 12.2` Column 6, explaining the wide IV standard error ${0.16}$), the difference ${0.27} - 0.16 = 0.11$ is well within sampling noise ($S = 0.82$, $p = 0.37$ in `Table 12.1`). Caveat under heterogeneous treatment effects (`Section 12.34`): even if both `public` and `private` are completely valid instruments, they shift distinct complier subpopulations (students induced to attend by a nearby public college versus a nearby private college), so $\mathop{\mathrm{plim}}\nolimits\widehat{\beta} _ {\mathrm{iv},\mathit{public}} \neq \mathop{\mathrm{plim}}\nolimits\widehat{\beta} _ {\mathrm{iv},\mathit{private}}$ can arise purely from LATE heterogeneity across complier groups (Angrist and Imbens (1995, Section 3)).
+
+**Note.** Section 12.31 OverIdentification Tests. Source passage: Ch_12/Ch_12.md, lines 2217-2217; manuscript p. 376.
+
+**Note (references).** (1) Angrist, Joshua D. and Guido W. Imbens (1995): “Two-stage least squares estimation of average causal effects in models with variable treatment intensity,” *Journal of the American Statistical Association*, 90, 431-442. · [DOI 10.1080/01621459.1995.10476535](https://doi.org/10.1080/01621459.1995.10476535) (2) Newey, Whitney K. (1985): “Generalized method of moments specification testing,” *Journal of Econometrics*, 29, 229-256. · [DOI 10.1016/0304-4076(85)90154-x](https://doi.org/10.1016/0304-4076%2885%2990154-x)

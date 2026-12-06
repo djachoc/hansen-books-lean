@@ -1,0 +1,20 @@
+[Probability and Statistics: records](../README.md) / [`ch09`](README.md)
+
+### Definition (9.2 Lindeberg's condition)
+
+**Depends on:** none
+
+**Statement.**
+The key assumption is equation (9.1) which is known as **Lindeberg's Condition**. In its raw form it is difficult to interpret. The intuition for (9.1) is that it excludes any single observation from dominating the asymptotic distribution. Since (9.1) is quite abstract, in many contexts we use more elementary conditions which are simpler to interpret.
+
+**Referenced equations:**
+
+$$
+    \lim _ {n \rightarrow \infty} \frac{1}{\bar{\sigma} _ {n}^{2}} \sum _ {i=1}^{r _ {n}} 𝔼\left[X _ {n i}^{2} \mathbb{1}\left\lbrace X _ {n i}^{2} \geq \epsilon \bar{\sigma} _ {n}^{2}\right\rbrace\right]=0 . \qquad (9.1)
+$$
+
+**Note (addendum).** Mathematical completion: Well-posedness of (9.1) requires $\sigma _ {ni}^{2} = \mathop{\mathrm{var}}\nolimits[X _ {ni}] \lt \infty$ for all $1 \le i \le r _ {n}$ and $\bar{\sigma} _ {n}^{2} = \sum _ {i=1}^{r _ {n}} \sigma _ {ni}^{2} \gt 0$ for all sufficiently large $n$; when $\mu _ {ni} = 𝔼[X _ {ni}] \ne 0$, $X _ {n i}$ in (9.1) is replaced by $X _ {ni} - \mu _ {ni}$ (cf. `hansen_2022_econometrics :: Theorem 6.4`). Quantifying over all ${\epsilon \gt 0}$ makes strict/weak and linear/quadratic thresholds equivalent ($\lbrace Y^{2} \gt \epsilon\bar{\sigma} _ {n}^{2}\rbrace \subseteq \lbrace Y^{2} \ge \epsilon\bar{\sigma} _ {n}^{2}\rbrace \subseteq \lbrace Y^{2} \gt (\epsilon/2)\bar{\sigma} _ {n}^{2}\rbrace$, and monotonicity in $\epsilon$ reduces verification to $\epsilon _ {m} = 1/m \downarrow 0$). Mathematically, 'excludes any single observation from dominating' is Feller's asymptotic negligibility condition $\max _ {1 \le i \le r _ {n}} ℙ[\vert X _ {ni} - \mu _ {ni}\vert \gt \epsilon\bar{\sigma} _ {n}] \to 0$ (${\forall \epsilon \gt 0}$, or $\max _ {1 \le i \le r _ {n}} \sigma _ {ni}^{2}/\bar{\sigma} _ {n}^{2} \to 0$): by Feller's necessity theorem (Davidson (1994, Theorem 23.13); Billingsley (1995, Theorem 27.2)), for row-wise independent centered arrays, $Z _ {n} \xrightarrow{d} \mathrm{N}(0, 1)$ together with asymptotic negligibility is both necessary and sufficient for (9.1), quantified non-asymptotically by the Hall-Barbour bound $(1 - e^{-\epsilon^{2}/4})\bar{\sigma} _ {n}^{-2}\sum _ {i=1}^{r _ {n}} 𝔼[(X _ {ni} - \mu _ {ni})^{2}\mathbb{1}\lbrace\vert X _ {ni} - \mu _ {ni}\vert \gt \epsilon\bar{\sigma} _ {n}\rbrace] \le 43(\sup _ {z \in ℝ} \vert ℙ[Z _ {n} \le z] - \Phi(z)\vert + \bar{\sigma} _ {n}^{-4}\sum _ {i=1}^{r _ {n}} \sigma _ {ni}^{4})$ of Chen, Goldstein, and Shao (2011, Theorem 3.8). Without asymptotic negligibility, (9.1) can fail even when $Z _ {n} \sim \mathrm{N}(0, 1)$ identically: in Davidson (1994, Example 23.14), independent $X _ {i} \sim \mathrm{N}(0, 2^{i})$ with $r _ {n} = n$ yield $Z _ {n} \sim \mathrm{N}(0, 1)$ for every $n$, yet $\sigma _ {nn}^{2}/\bar{\sigma} _ {n}^{2} = 2^{n}/(2^{n+1} - 2) \to 1/2 \gt 0$ so (9.1) fails.
+
+**Note.** The variance symbol in (9.1) denotes the sum of the variances in a row of independent centered variables, as defined in Theorem 9.1. Section 9.2 Heterogeneous Central Limit Theory. Source passage: Ch_09/Ch_09.md, lines 32-32; manuscript p. 179.
+
+**Note (references).** (1) Billingsley, Patrick (1995): *Probability and Measure*, Third Edition, New York: Wiley. · [ISBN 0-471-00710-2](https://openlibrary.org/isbn/0471007102) (2) Chen, L.H.Y., Goldstein, L. and Shao, Q.-M. (2011). "Normal Approximation by Stein's Method." Probability and Its Applications. Springer-Verlag Berlin Heidelberg. · [DOI 10.1007/978-3-642-15007-4](https://doi.org/10.1007/978-3-642-15007-4) · ISBN 978-3-642-15006-7 (3) Davidson, James (1994): *Stochastic Limit Theory: An Introduction for Econometricians*, Oxford University Press. · [DOI 10.1093/0198774036.001.0001](https://doi.org/10.1093/0198774036.001.0001) (4) Hansen, Bruce E. (2022): *Econometrics*, Princeton University Press. · [ISBN 978-0-691-23589-9](https://press.princeton.edu/books/hardcover/9780691235899/econometrics)

@@ -1,0 +1,128 @@
+# Probability and Statistics: Central Limit Theory, examples
+
+Records of *Probability and Statistics for Economists* by Bruce E. Hansen (Princeton University Press, 2022). They follow the manuscript that the author made public, dated 7 September 2021: theorem, equation, exercise and page numbers are the manuscript's and can differ from the printed book.
+
+### Example (8.3 normal sample mean)
+
+**Depends on:** Definition (8.3 centered and scaled sample mean)
+
+**Statement.**
+In most cases it is effectively impossible to calculate the exact distribution of $Z_{n}$ even when $F$ is known, but there are some exceptions. The first (and notable) exception is when $X \sim \mathrm{~N}\left(\mu, \sigma^{2}\right)$. In this case we know that $Z_{n} \sim \mathrm{~N}\left(0, \sigma^{2}\right)$. Since this distribution is not changing with $n$, it means that $\mathrm{N}\left(0, \sigma^{2}\right)$ is the asymptotic distribution of $Z_{n}$.
+
+**Note (addendum).** Mathematical completion: Exact finite-sample normality $Z_n \sim \mathrm{N}(0, \sigma^2)$ requires $X_1, \dots, X_n$ ($n \ge 1$) to be mutually independent as well as $\mathrm{N}(\mu, \sigma^2)$-distributed (if $X_1 = \dots = X_n \sim \mathrm{N}(\mu, \sigma^2)$, then $Z_n = \sqrt{n}(X_1 - \mu) \sim \mathrm{N}(0, n\sigma^2)$ fails to stabilize). Under i.i.d. sampling, stacking $X = (X_1, \dots, X_n)^{\prime} \sim \mathrm{N}(\mu \mathbf{1}_n, \sigma^2 \boldsymbol{I}_n)$ (`Definition 5.5`) and applying `Theorem 5.15` with $\boldsymbol{B} = n^{-1/2}\mathbf{1}_n^{\prime}$ (or Bass (2024, Proposition 21.41)) gives $Z_n \sim \mathrm{N}(0, \sigma^2)$ for every $n \ge 1$, so $G_n(u) = G(u)$ for all $u \in \mathbb{R}$ and $Z_n \xrightarrow{d} \mathrm{N}(0, \sigma^2)$ trivially.
+
+**Note.** Section 8.3 Sample Mean. Source passage: Ch_08/Ch_08.md, lines 33-33; manuscript p. 166.
+
+**Note (references).** (1) Bass, Richard F. (2024): *Real Analysis for Graduate Students*, Version 5.0, self-published. · No DOI, ISBN or JSTOR identifier found.
+
+---
+
+### Example (8.3 chi-square sample mean)
+
+**Depends on:** Definition (8.3 centered and scaled sample mean)
+
+**Statement.**
+A case where we can calculate the exact distribution of $Z_{n}$ is when $X \sim \chi_{1}^{2}$. In this case the sum $\sum_{i=1}^{n} X_{i}$ has an exact chi-square distribution. The distribution of $Z_{n}$ takes the known form $\sqrt{n}\left(\chi_{n}^{2} / n-1\right)$. We display this distribution function in Figure 8.1 for $n=3,10$, and 100. We also display the N(0,2), which has the same mean and variance. We see that the distribution of $Z_{n}$ is very different from the normal for small $n$, but as $n$ increases the distribution approaches the N(0,2) distribution. For $n=100$ it appears to be quite close. This plot provide the intriguing suggestion that the asymptotic distribution of $Z_{n}$ is normal. In the following sections we provide further evidence.
+
+*[Figure 8.1: image not reproduced; see manuscript p. 167.]*
+
+Figure 8.1: Convergence of Sample Mean with Chi-Square Variables
+
+**Note (addendum).** Mathematical completion: Assume $X_1, \dots, X_n$ are i.i.d. $\chi_1^2$ random variables ($X_i \stackrel{d}{=} W_i^2$ with $W_i \stackrel{\mathrm{i.i.d.}}{\sim} \mathrm{N}(0, 1)$), so $\mu = \mathbb{E}[W_1^2] = 1$ (`Theorem 5.5`), $\sigma^2 = \mathbb{E}[W_1^4] - 1^2 = 3 - 1 = 2$ (`Theorem 5.6`), and $\sum_{i=1}^n X_i \stackrel{d}{=} \sum_{i=1}^n W_i^2 \sim \chi_n^2$. Analytically, for any fixed $t \in \mathbb{R}$ and $n > 4t^2$ (so $\vert2t/\sqrt{n}\vert < 1$), the MGF of $Z_n = \sqrt{n}(\chi_n^2/n - 1)$ is $M_n(t) = e^{-t\sqrt{n}}(1 - 2t/\sqrt{n})^{-n/2} = \exp\left(-t\sqrt{n} - \frac{n}{2}\log(1 - \frac{2t}{\sqrt{n}})\right) = \exp(t^2 + O(n^{-1/2})) \to \exp(t^2)$, the MGF of $\mathrm{N}(0, 2)$ (`Theorem 5.3`), confirming $Z_n \xrightarrow{d} \mathrm{N}(0, 2)$ by `Theorem 8.1`.
+
+**Note.** Figure 8.1 appears on folio 167. Its caption follows the illustration here. Section 8.3 Sample Mean. Source passage: Ch_08/Ch_08.md, lines 35-35, 65-67; manuscript p. 166-167.
+
+---
+
+### Example (8.7 exponential sample mean)
+
+**Depends on:** Theorem 8.3, Definition (8.7 approximate normal distribution of the sample mean)
+
+**Statement.**
+**Example**: If $X \sim \operatorname{exponential}(\lambda)$ then $\bar{X}_{n} \underset{a}{\sim} \mathrm{~N}\left(\lambda, \lambda^{2} / n\right)$. Furthermore, if $\lambda=5$ and $n=100, \bar{X}_{n} \underset{a}{\sim} \mathrm{N}(5,1/4)$.
+
+**Note (addendum).** Mathematical completion: Assume $X_1, \dots, X_n$ are i.i.d. with scale parameter $\lambda > 0$. Note that this textbook parameterizes $\operatorname{exponential}(\lambda)$ by scale (mean) with density $f(x) = \lambda^{-1}\exp(-x/\lambda)\mathbb{1}\{x > 0\}$, so $\mu = \mathbb{E}[X] = \lambda$ and $\sigma^2 = \operatorname{var}[X] = \lambda^2 < \infty$ (yielding $\sigma^2/n = 25/100 = 1/4$ at $\lambda = 5, n = 100$ by `Theorem 8.3`), whereas `Mathlib` and many probability texts (e.g., Bass (2024, Definition (densities and common distributions))) parameterize $\operatorname{exponential}(\lambda)$ by rate $\lambda e^{-\lambda x}$ (mean $\lambda^{-1}$, variance $\lambda^{-2}$).
+
+**Note.** Section 8.7 Applying the Central Limit Theorem. Source passage: Ch_08/Ch_08.md, lines 167-167; manuscript p. 169.
+
+**Note (references).** (1) Bass, Richard F. (2024): *Real Analysis for Graduate Students*, Version 5.0, self-published. · No DOI, ISBN or JSTOR identifier found.
+
+---
+
+### Example (8.7 gamma sample mean)
+
+**Depends on:** Theorem 8.3, Definition (8.7 approximate normal distribution of the sample mean)
+
+**Statement.**
+**Example**: If $X \sim \operatorname{gamma}(2,1)$ and $n=500$, then $\bar{X}_{n} \underset{a}{\sim} \mathrm{~N}(2,1 / 250)$.
+
+**Note (addendum).** Mathematical completion: Assume $X_1, \dots, X_n$ are i.i.d. $\operatorname{gamma}(2, 1)$ with density $f(x) = xe^{-x}\mathbb{1}\{x > 0\}$; by `Definition A.20`, $\mu = \int_0^{\infty} x^2 e^{-x}\,dx = \Gamma(3) = 2$ and $\mathbb{E}[X^2] = \int_0^{\infty} x^3 e^{-x}\,dx = \Gamma(4) = 6$, so $\sigma^2 = 6 - 2^2 = 2 < \infty$ and $\sigma^2/n = 2/500 = 1/250$ by `Theorem 8.3`.
+
+**Note.** Section 8.7 Applying the Central Limit Theorem. Source passage: Ch_08/Ch_08.md, lines 169-169; manuscript p. 169.
+
+---
+
+### Example (8.7 U.S. wages)
+
+**Depends on:** Theorem 8.3, Definition (8.7 approximate normal distribution of the sample mean), Example (Section 7.8 Illustrating Chebyshev's)
+
+**Statement.**
+**Example**: U.S. wages. Since $\mu=24$ and $\sigma^{2}=430, \bar{X}_{n} \underset{a}{\sim} \mathrm{~N}(24,0.43)$ if $n=1000$. We can also use the calculation to revisit the question of Section 7.8: how large does $n$ need to be so that $\bar{X}_{n}$ is within \$1 of the true mean? The asymptotic approximation states that if $n=2862$ then $1 / \operatorname{sd}\left(\bar{X}_{n}\right)=\sqrt{2862 / 430}=2.58$. Then
+
+$$
+    \mathbb{P}\left[\left\vert\bar{X}_{n}-\mu\right\vert \geq 1\right] \underset{a}{\sim} \mathbb{P}[\vert\mathrm{~N}(0,1)\vert \geq 2.58]=0.01
+$$
+
+from the normal table. Thus the asymptotic approximation indicates that a sample size of $n=2862$ is sufficient for this degree of accuracy, which is considerably different from the $n=43,000$ obtained by Chebyshev's inequality.
+
+**Note (addendum).** Mathematical completion: Assume an i.i.d. wage sample $X_1, \dots, X_n$ with $\mu = 24$ and $\sigma^2 = 430$. Solving $2(1 - \Phi(\sqrt{n/430})) = 0.01$ with the rounded two-decimal normal quantile $z_{0.995} \approx 2.58$ gives $n = 430 \times 2.58^2 = 2862.252$ (rounded to ${2862}$, where $\sqrt{2862/430} \approx 2.5799$ and $2(1 - \Phi(\sqrt{2862/430})) \approx 0.00988$), whereas the exact quantile $\Phi^{-1}(0.995) \approx 2.57583$ gives $n = \lceil 430 \times (\Phi^{-1}(0.995))^2 \rceil = \lceil 2853.01 \rceil = 2854$. Unlike the Chebyshev sample size $n = 43{,}000$ in `Example (Section 7.8 Illustrating Chebyshev's)`, which guarantees $\mathbb{P}(\vert\bar{X}_n - \mu\vert \ge 1) \le 0.01$ non-asymptotically for every finite $n \ge 43{,}000$, $n = 2862$ relies on the large-sample CLT limit $\lim_{n \to \infty}\mathbb{P}(\sqrt{n}\vert\bar{X}_n - \mu\vert/\sigma \ge z) = 2(1 - \Phi(z))$ (`Theorem 8.3`) and can differ by $O(n^{-1/2})$ from exact finite-sample tail probabilities under heavy wage skewness (Davidson (1994, Theorem 25.7); `Theorem 9.11`).
+
+**Note.** Section 8.7 Applying the Central Limit Theorem. Source passage: Ch_08/Ch_08.md, lines 171-177; manuscript p. 169-170.
+
+**Note (references).** (1) Davidson, James (1994): *Stochastic Limit Theory: An Introduction for Econometricians*, Oxford University Press. · [DOI 10.1093/0198774036.001.0001](https://doi.org/10.1093/0198774036.001.0001)
+
+---
+
+### Example (8.9 reciprocal normal limit)
+
+**Depends on:** Theorem 8.6
+
+**Statement.**
+For example, consider the function $h(u)=u^{-1}$. It is discontinuous at $u=0$. But if the limit distribution equals zero with probability zero (as is the case with the CLT), then $h(u)$ satisfies the conditions of Theorem 8.6. Thus if $Z_{n} \xrightarrow[d]{ } Z \sim \mathrm{~N}(0,1)$ then $Z_{n}^{-1} \xrightarrow[d]{ } Z^{-1}$.
+
+**Note (addendum).** Mathematical completion: Because `Theorem 8.6` requires a total Borel-measurable map $h : \mathbb{R} \to \mathbb{R}$, formally set $h(u) = u^{-1}$ for $u \ne 0$ and $h(0) = 0$ (matching `Mathlib`'s division-by-zero convention on the finite-sample event $\{Z_n = 0\}$, which satisfies $\limsup_{n \to \infty}\mathbb{P}(Z_n = 0) \le \mathbb{P}(Z = 0) = 0$ by the Portmanteau closed-set bound in van der Vaart (1998, Lemma 2.2)). Then $D_h = \{0\}$ has $\mathbb{P}(Z \in D_h) = 0$ for $Z \sim \mathrm{N}(0, 1)$, so $h(Z_n) \xrightarrow{d} Z^{-1}$ by `Theorem 8.6` (note that in the CLT, $\mathbb{P}(\mathrm{N}(0, \sigma^2) = 0) = 0$ requires non-degenerate variance $\sigma^2 > 0$; also $Z^{-1}$ has infinite first moment $\mathbb{E}\vert Z^{-1}\vert = \infty$, illustrating that `Theorem 8.6` requires no finite moments of $h(Z)$).
+
+**Note.** Section 8.9 Delta Method. Source passage: Ch_08/Ch_08.md, lines 214-214; manuscript p. 171.
+
+**Note (references).** (1) van der Vaart, Aad W. (1998): *Asymptotic Statistics*, Cambridge University Press. · [DOI 10.1017/CBO9780511802256](https://doi.org/10.1017/CBO9780511802256)
+
+---
+
+### Example (Section 8.10 delta method examples)
+
+**Depends on:** Theorem 8.3, Theorem 8.5, Theorem 8.8
+
+**Statement.**
+For univariate $X$ with finite variance, $\sqrt{n}\left(\bar{X}_{n}-\mu\right) \xrightarrow[d]{ } \mathrm{N}\left(0, \sigma^{2}\right)$. The Delta Method implies the following results.
+
+1. $\sqrt{n}\left(\bar{X}_{n}^{2}-\mu^{2}\right) \underset{d}{\longrightarrow} \mathrm{~N}\left(0,(2 \mu)^{2} \sigma^{2}\right)$.
+2. $\sqrt{n}\left(\exp \left(\bar{X}_{n}\right)-\exp (\mu)\right) \xrightarrow[d]{ } \mathrm{N}\left(0, \exp (2 \mu) \sigma^{2}\right)$.
+3. For $X>0, \sqrt{n}\left(\log \left(\bar{X}_{n}\right)-\log (\mu)\right) \underset{d}{\longrightarrow} \mathrm{~N}\left(0, \frac{\sigma^{2}}{\mu^{2}}\right)$.
+
+For bivariate $X$ and $Y$ with finite variances,
+
+$$
+    \sqrt{n}\binom{\bar{X}_{n}-\mu_{X}}{\bar{Y}_{n}-\mu_{Y}} \underset{d}{\longrightarrow} \mathrm{~N}(0, \Sigma) .
+$$
+
+The Delta Method implies the following results.
+
+1. $\sqrt{n}\left(\bar{X}_{n} \bar{Y}_{n}-\mu_{X} \mu_{Y}\right) \xrightarrow[d]{ } \mathrm{N}\left(0, h^{\prime} \Sigma h\right)$ where $h=\binom{\mu_{Y}}{\mu_{X}}$.
+2. If $\mu_{Y} \neq 0, \sqrt{n}\left(\frac{\bar{X}_{n}}{\bar{Y}_{n}}-\frac{\mu_{X}}{\mu_{Y}}\right) \xrightarrow[d]{ } \mathrm{N}\left(0, h^{\prime} \Sigma h\right)$ where $h=\binom{1 / \mu_{Y}}{-\mu_{X} / \mu_{Y}^{2}}$.
+3. $\sqrt{n}\left(\bar{X}_{n}^{2}+\bar{X}_{n} \bar{Y}_{n}-\left(\mu_{X}^{2}+\mu_{X} \mu_{Y}\right)\right) \xrightarrow[d]{ } \mathrm{N}\left(0, h^{\prime} \Sigma h\right)$ where $h=\binom{2 \mu_{X}+\mu_{Y}}{\mu_{X}}$.
+
+**Note (addendum).** Mathematical completion: Assume i.i.d. observations $X_1, \dots, X_n$ in the univariate list ($\mathbb{E}[X^2] < \infty$) and i.i.d. pairs $(X_1, Y_1), \dots, (X_n, Y_n)$ in the bivariate list ($\mathbb{E}[X^2] < \infty$ and $\mathbb{E}[Y^2] < \infty$, so $\mathbb{E}\Vert(X, Y)\Vert^2 < \infty$ in `Theorem 8.5`). In univariate item 1 ($h_1(u) = u^2$, $h_1^{\prime}(\mu) = 2\mu$), the $\sqrt{n}$-limit degenerates to ${0}$ when $\mu = 0$ (where $n\bar{X}_n^2 \xrightarrow{d} \sigma^2\chi_1^2$; `Result (8.9 scalar delta method)`); in item 2 ($h_2(u) = e^u$, $h_2^{\prime}(\mu) = e^\mu$), $e^{2\mu}\sigma^2 > 0$ whenever $\sigma^2 > 0$; in item 3 ($h_3(u) = \log u$, $h_3^{\prime}(\mu) = 1/\mu$), `Theorem 8.8` asymptotically requires only $\mu = \mathbb{E}[X] > 0$ (extending $\log$ Borel-measurably to $\mathbb{R}$), whereas the printed condition $X > 0$ a.s. additionally guarantees $\mu > 0$ and $\bar{X}_n > 0$ a.s. for every finite $n \ge 1$. In the bivariate list, note that $h$ denotes the evaluated gradient $\boldsymbol{H}(\mu_X, \mu_Y) = \nabla g(\mu_X, \mu_Y) \in \mathbb{R}^2$ rather than the transformation $g$ itself: for $g_1(u, v) = u v$, $\nabla g_1 = (v, u)^{\prime}$ gives $h^{\prime}\boldsymbol{\Sigma}h = \mu_Y^2\sigma_X^2 + 2\mu_X\mu_Y\sigma_{XY} + \mu_X^2\sigma_Y^2$ (degenerate at $\mu_X = \mu_Y = 0$); for $g_2(u, v) = u/v$ ($\mu_Y \ne 0$, with $\mathbb{P}(\bar{Y}_n = 0) \to 0$; cf. `hansen_2022_econometrics :: Definition (7.10 plug-in derivative matrix)`), $\nabla g_2 = (v^{-1}, -uv^{-2})^{\prime}$ gives $h^{\prime}\boldsymbol{\Sigma}h = \mu_Y^{-4}(\mu_Y^2\sigma_X^2 - 2\mu_X\mu_Y\sigma_{XY} + \mu_X^2\sigma_Y^2)$; and for $g_3(u, v) = u^2 + u v$, $\nabla g_3 = (2u + v, u)^{\prime}$ (degenerate at $\mu_X = \mu_Y = 0$).
+
+**Note.** In the bivariate display Σ denotes the covariance matrix of (X,Y), as in the multivariate CLT. Section 8.10 Examples. Source passage: Ch_08/Ch_08.md, lines 248-264; manuscript p. 171-172.
+
+**Note (references).** (1) Hansen, Bruce E. (2022): *Econometrics*, Princeton University Press. · [ISBN 978-0-691-23589-9](https://press.princeton.edu/books/hardcover/9780691235899/econometrics)

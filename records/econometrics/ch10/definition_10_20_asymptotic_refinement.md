@@ -1,0 +1,14 @@
+[Econometrics: records](../README.md) / [`ch10`](README.md)
+
+### Definition (10.20 asymptotic refinement)
+
+**Depends on:** Definition 10.3, Definition (10.19 percentile-t interval)
+
+**Statement.**
+Examining our results we find that one-sided asymptotic confidence intervals are first-order accurate but percentile-t intervals are second-order accurate. When a bootstrap confidence interval (or test) achieves high-order accuracy than the analogous asymptotic interval (or test), we say that the bootstrap method achieves an **asymptotic refinement**. Here, we have shown that the percentile-t interval achieves an asymptotic refinement.
+
+**Note (addendum).** Mathematical completion: Comparing coverage-error orders across interval constructions under smooth-function + Cramér regularity (Hall (1992, Section 3.5.5 and Section 3.6)) clarifies the final two sentences here: (i) **One-sided intervals:** conventional normal $C _ 1^{\mathrm{norm}}$ has error $O(n^{-1/2})$ whereas one-sided $\text{percentile-}t$ has error $O(n^{-1}) = o(n^{-1/2})$ (`Theorem 10.15`), an asymptotic refinement; (ii) **Equal-tailed two-sided intervals:** because the $n^{-1/2} p _ 1(z)\phi(z)$ skewness polynomial is *even* in $z$, the two tails $\pm z _ {1-\alpha/2}$ cancel at order $n^{-1/2}$ even for the plain normal interval $C _ 2^{\mathrm{norm}}$, giving coverage error $O(n^{-1})$, while in the equal-tailed two-sided $\text{percentile-}t$ interval $C^{\mathrm{pt}} = [\widehat{\theta} - s(\widehat{\theta})q _ {1-\alpha/2}^\ast, \widehat{\theta} - s(\widehat{\theta})q _ {\alpha/2}^\ast]$ the one-sided $O(n^{-1})$ covariance polynomial $-n^{-1} a _ {1-\alpha/2} z _ {1-\alpha/2}\phi(z _ {1-\alpha/2})$ is *odd* in $z$ and **doubles rather than cancels** (Hall (1992, eq. 3.42 and eq. 3.52)), leaving coverage error $1 - \alpha - 2 n^{-1} a _ {1-\alpha/2} z _ {1-\alpha/2}\phi(z _ {1-\alpha/2}) + O(n^{-2}) = O(n^{-1})$ (same order as $C _ 2^{\mathrm{norm}}$, so equal-tailed two-sided $C^{\mathrm{pt}}$ does *not* achieve an order-of-magnitude rate refinement over $C _ 2^{\mathrm{norm}}$!); (iii) **Symmetric two-sided $\text{percentile-}t$ interval:** $[\widehat{\theta} - s(\widehat{\theta})\bar{q} _ {1-\alpha}^\ast, \widehat{\theta} + s(\widehat{\theta})\bar{q} _ {1-\alpha}^\ast]$ (inverting $\vert T\vert \le \bar{q} _ {1-\alpha}^\ast$, `Theorem 10.17`) cancels both $n^{-1/2}$ and $n^{-3/2}$ by parity and matches the $n^{-1}$ polynomial to $O _ p(n^{-3/2})$, achieving coverage error $O(n^{-2}) = o(n^{-1})$—a genuine two-sided asymptotic refinement over $O(n^{-1})$.
+
+**Note.** Section 10.20 Percentile-t Asymptotic Refinement. Source passage: Ch_10/Ch_10.md, lines 1161-1161; manuscript p. 286.
+
+**Note (references).** (1) Hall, Peter (1992): *The Bootstrap and Edgeworth Expansion*, Springer-Verlag. · [DOI 10.1007/978-1-4612-4384-7](https://doi.org/10.1007/978-1-4612-4384-7)

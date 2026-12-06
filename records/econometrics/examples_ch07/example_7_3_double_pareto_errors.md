@@ -1,0 +1,14 @@
+[Econometrics: records](../README.md) / [`examples_ch07`](README.md)
+
+### Example (7.3 Double Pareto errors)
+
+**Depends on:** Theorem 7.3
+
+**Statement.**
+We illustrate this problem using a simulation. Let $Y=\beta _ {1} X+\beta _ {2}+e$ where $X$ is $\mathrm{N}(0,1)$ and $e$ is independent of $X$ with the Double Pareto density $f(e)=\frac{\alpha}{2}\vert e\vert^{-\alpha-1},\vert e\vert \geq 1$. If ${\alpha\gt2}$ the error $e$ has zero mean and variance $\alpha /(\alpha-2)$. As $\alpha$ approaches 2, however, its variance diverges to infinity. In this context the normalized least squares slope estimator $\sqrt{n \frac{\alpha-2}{\alpha}}\left(\widehat{\beta} _ {1}-\beta _ {1}\right)$ has the N(0,1) asymptotic distribution for any ${\alpha\gt2}$. In Figure 7.2(a) we display the finite sample densities of the normalized estimator $\sqrt{n \frac{\alpha-2}{\alpha}}\left(\widehat{\beta} _ {1}-\beta _ {1}\right)$, setting $n=100$ and varying the parameter $\alpha$. For $\alpha=3.0$ the density is very close to the N(0, 1) density. As $\alpha$ diminishes the density changes significantly, concentrating most of the probability mass around zero.
+
+**Note (printed slip).** The text says that for α = 3.0 the density is very close to the N(0,1) density, but Figure 7.2(a) has no curve for α = 3.0. Its legend lists α = 2.05, 2.1, 2.2 and 2.4, together with the N(0,1) density.
+
+**Note (addendum).** Mathematical completion: For $f(e) = \frac{\alpha}{2}\vert e\vert^{-\alpha-1}\mathbb{1}\lbrace\vert e\vert \ge 1\rbrace$ (${\alpha \gt 2}$), symmetry and $\int _ {1}^{\infty} \alpha u^{r-\alpha-1}\thinspace du = \alpha/(\alpha - r)$ ($r \lt \alpha$) confirm $𝔼[e] = 0$ and $\mathop{\mathrm{var}}\nolimits[e] = \alpha/(\alpha - 2)$, while $𝔼[e^{4}] = \infty$ for every ${2 \lt \alpha \le 4}$ (including all curves ${\alpha \in \lbrace2.05, 2.1, 2.2, 2.4\rbrace}$ in Figure 7.2(a) and $\alpha = 3.0$). Thus `Assumption 7.2` actually fails for ${2 \lt \alpha \le 4}$; nevertheless, because $\widetilde{X} = (X, 1)'$ ($X \sim \mathrm{N}(0, 1){}$) is independent of $e$, $𝑸 _ {\widetilde{X}\widetilde{X}} = 𝑰 _ {2} \gt 0$ and $𝔼[\Vert\widetilde{X}\Vert^{2}e^{2}] = 𝔼[X^{2} + 1]𝔼[e^{2}] = 2\alpha/(\alpha - 2) \lt \infty$ hold for all ${\alpha \gt 2}$, so the sharper score-covariance CLT (`Theorem 7.2`, `Theorem 7.3` completion) still yields $\sqrt{n\frac{\alpha-2}{\alpha}}(\widehat{\beta} _ {1} - \beta _ {1}) \xrightarrow{d} \mathrm{N}(0, 1)$. As ${\alpha \downarrow 2}$, the rescaled error $\sqrt{\frac{\alpha-2}{\alpha}}e _ {i}$ shrinks bulk observations $\vert e _ {i}\vert = O(1)$ by $\sqrt{\alpha - 2} \to 0$ while compensating variance through rare Pareto tail spikes, concentrating the $n = 100$ sampling density sharply near ${0}$.
+
+**Note.** Section 7.3 Asymptotic Normality. Source passage: Ch_07/Ch_07.md, lines 247-247; manuscript p. 167.

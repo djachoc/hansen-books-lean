@@ -1,0 +1,14 @@
+[Econometrics: records](../README.md) / [`ch09`](README.md)
+
+### Definition (9.4 one-sided t tests)
+
+**Depends on:** Definition 9.1, Definition 9.2, Definition (9.2 absolute t-statistic), Definition (9.3 significance level and asymptotic critical value)
+
+**Statement.**
+The alternative hypothesis $\theta \neq \theta _ {0}$ is sometimes called a "two-sided" alternative. In contrast, sometimes we are interested in testing for one-sided alternatives such as $ℍ _ {1}: \theta\gt\theta _ {0}$ or $ℍ _ {1}: \theta\lt\theta _ {0}$. Tests of $\theta=\theta _ {0}$ against $\theta\gt\theta _ {0}$ or $\theta\lt\theta _ {0}$ are based on the signed t-statistic $T=T\left(\theta _ {0}\right)$. The hypothesis $\theta=\theta _ {0}$ is rejected in favor of $\theta\gt\theta _ {0}$ if $T\gt c$ where $c$ satisfies $\alpha=1-\Phi(c)$. Negative values of $T$ are not taken as evidence against $ℍ _ {0}$, as point estimates $\widehat{\theta}$ less than $\theta _ {0}$ do not point to $\theta\gt\theta _ {0}$. Since the critical values are taken from the single tail of the normal distribution they are smaller than for two-sided tests. Specifically, the asymptotic 5\% critical value is $c=1.645$. Thus, we reject $\theta=\theta _ {0}$ in favor of $\theta\gt\theta _ {0}$ if $T\gt1.645$.
+
+Conversely, tests of $\theta=\theta _ {0}$ against $\theta\lt\theta _ {0}$ reject $ℍ _ {0}$ for negative t-statistics, e.g. if $T\lt-c$. Large positive values of $T$ are not evidence for $ℍ _ {1}: \theta\lt\theta _ {0}$. An asymptotic 5\% test rejects if $T\lt-1.645$.
+
+**Note (addendum).** Mathematical completion: Under `Assumption 7.2`, `Assumption 7.3`, and `Assumption 7.4` with $\alpha \in (0, 1)$ and $c = \Phi^{-1}(1 - \alpha)$ ($\Phi^{-1}(0.95) \approx 1.64485 \simeq 1.645$), the upper-tail test $\lbrace T(\theta _ {0}) \gt c\rbrace$ also controls pointwise asymptotic size over the **composite** one-sided null $ℍ _ {0}^{\le} : \theta \le \theta _ {0}$: writing $T(\theta _ {0}) = T(\theta) + \frac{\sqrt{n}(\theta - \theta _ {0})}{\sqrt{\widehat{V} _ {\theta}}}$, at the boundary $\theta = \theta _ {0}$ we have $ℙ _ {\theta _ {0}}[T(\theta _ {0}) \gt c] \to 1 - \Phi(c) = \alpha$, whereas for any strict interior null point $\theta \lt \theta _ {0}$, $T(\theta) \xrightarrow{d} \mathrm{N}(0, 1)$ and $\frac{\sqrt{n}(\theta - \theta _ {0})}{\sqrt{\widehat{V} _ {\theta}}} \xrightarrow{p} -\infty$ imply $ℙ _ {\theta}[T(\theta _ {0}) \gt c] \to 0 \lt \alpha$, so $\sup _ {\theta \le \theta _ {0}} \lim _ {n \to \infty} ℙ _ {\theta}[T(\theta _ {0}) \gt c] = \alpha$ (and symmetrically $\sup _ {\theta \ge \theta _ {0}} \lim _ {n \to \infty} ℙ _ {\theta}[T(\theta _ {0}) \lt -c] = \alpha$ for $ℍ _ {1} : \theta \lt \theta _ {0}$).
+
+**Note.** Section 9.4 t tests. Source passage: Ch_09/Ch_09.md, lines 122-124; manuscript p. 224-225.

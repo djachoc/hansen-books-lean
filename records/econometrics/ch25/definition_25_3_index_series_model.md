@@ -1,0 +1,12 @@
+[Econometrics: records](../README.md) / [`ch25`](README.md)
+
+### Definition (25.3 index series model)
+
+**Depends on:** Definition (25.2 response probability), Definition (25.3 binary choice index model)
+
+**Statement.**
+**Index Series Model**: $P(x)=G\left(x _ {K}^{\prime} \beta _ {K}\right)$ where $G(u)$ is a distribution function (either normal or logistic in practice), $x _ {K}=x _ {K}(x)$ is a vector of transformations of $x$, and $\beta _ {K}$ is a coefficient vector. A series expansion has the ability to approximate any continuous function including the transformed response probability $G^{-1}(p(x))$. This means that the index series model has the ability to approximate any continuous response probability. In addition, the model is boundary-respecting.
+
+**Note (addendum).** Mathematical completion: Because $G : ℝ \to (0, 1)$ (for $G = \Phi$ or $G = \Lambda$) maps onto the open interval $(0, 1)$ with $\lim _ {p \downarrow 0}G^{-1}(p) = -\infty$ and $\lim _ {p \uparrow 1}G^{-1}(p) = +\infty$, the transformed target $x \mapsto G^{-1}(P(x))$ (printed as $G^{-1}(p(x)){}$) is finite and continuous on a compact support $𝒳 \subset ℝ^{k}$ if and only if $P \in C(𝒳)$ is strictly bounded away from the boundaries, i.e., $\underline{p} \le P(x) \le 1 - \underline{p}$ on $𝒳$ for some $\underline{p} \in (0, 1/2]$. Nevertheless, if $P : 𝒳 \to [0, 1]$ is continuous on compact $𝒳$ and touches ${0}$ or ${1}$, $G(x _ {K}(x)^{\prime}\beta _ {K})$ still approximates $P$ uniformly whenever $\mathop{\mathrm{span}}\nolimits\lbrace x _ {K}\rbrace _ {K \ge 1}$ is dense in $C(𝒳)$ and $\Vert g\Vert _ {\infty} \lt \infty$: for any $\varepsilon \in (0, 1)$, clipping $P _ {\varepsilon}(x) := \min\lbrace\max\lbrace P(x), \varepsilon/2\rbrace, 1 - \varepsilon/2\rbrace \in [\varepsilon/2, 1 - \varepsilon/2]$ makes $G^{-1} \circ P _ {\varepsilon} \in C(𝒳)$, so choosing $\beta _ {K}$ with $\Vert x _ {K}^{\prime}\beta _ {K} - G^{-1} \circ P _ {\varepsilon}\Vert _ {\infty} \lt \varepsilon/(2\Vert g\Vert _ {\infty})$ yields $\Vert P - G(x _ {K}^{\prime}\beta _ {K})\Vert _ {\infty} \le \Vert P - P _ {\varepsilon}\Vert _ {\infty} + \Vert g\Vert _ {\infty}\Vert x _ {K}^{\prime}\beta _ {K} - G^{-1} \circ P _ {\varepsilon}\Vert _ {\infty} \lt \varepsilon$ while keeping $0 \lt G(x _ {K}(x)^{\prime}\beta _ {K}) \lt 1$ everywhere.
+
+**Note.** Section 25.3 Models for the Response Probability. Source passage: Ch_25/Ch_25.md, lines 92-92; manuscript p. 813.

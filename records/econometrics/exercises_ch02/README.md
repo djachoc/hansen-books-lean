@@ -1,0 +1,26 @@
+# Econometrics: Conditional Expectation and Projection, exercises
+
+The 22 records of [`exercises_ch02.md`](../exercises_ch02.md), one page each. [All chapters](../README.md) of *Econometrics*.
+
+- [Exercise 2.1](exercise_2_1.md)
+- [Exercise 2.2](exercise_2_2.md)
+- [Exercise 2.3](exercise_2_3.md)
+- [Exercise 2.4](exercise_2_4.md)
+- [Exercise 2.5](exercise_2_5.md)
+- [Exercise 2.6](exercise_2_6.md)
+- [Exercise 2.7](exercise_2_7.md)
+- [Exercise 2.8](exercise_2_8.md)
+- [Exercise 2.9](exercise_2_9.md)
+- [Exercise 2.10](exercise_2_10.md)
+- [Exercise 2.11](exercise_2_11.md)
+- [Exercise 2.12](exercise_2_12.md)
+- [Exercise 2.13](exercise_2_13.md)
+- [Exercise 2.14](exercise_2_14.md)
+- [Exercise 2.15](exercise_2_15.md)
+- [Exercise 2.16](exercise_2_16.md)
+- [Exercise 2.17](exercise_2_17.md)
+- [Exercise 2.18](exercise_2_18.md)
+- [Exercise 2.19](exercise_2_19.md)
+- [Exercise 2.20](exercise_2_20.md)
+- [Exercise 2.21](exercise_2_21.md)
+- [Exercise 2.22](exercise_2_22.md)

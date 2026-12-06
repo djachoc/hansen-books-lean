@@ -1,0 +1,23 @@
+[Econometrics: records](../README.md) / [`ch04`](README.md)
+
+### Result (4.23 clustering level and covariance estimation)
+
+**Depends on:** Definition (4.21 cluster-robust covariance estimator), Assumption 4.4
+
+**Regime.** Within-group dependence and a cluster-robust variance estimator. The direction discussed for omission assumes typically positive correlation.
+
+**Delivers.** Bias and precision implications of using finer or coarser groups.
+
+**Statement.**
+These considerations show that there is a trade-off between bias and variance in the estimation of the covariance matrix by cluster-robust methods.
+
+**Proof.**
+First, suppose cluster dependence is ignored or imposed at too fine a level (e.g. clustering by households instead of villages). Then variance estimators will be biased as they will omit covariance terms. As correlation is typically positive, this suggests that standard errors will be too small giving rise to spurious indications of significance and precision.
+
+Second, suppose cluster dependence is imposed at too aggregate a measure (e.g. clustering by states rather than villages). This does not cause bias. But the variance estimators will contain many extra components so the precision of the covariance matrix estimator will be poor. This means that reported standard errors will be imprecise – more random – than if clustering had been less aggregate.
+
+**Note (addendum).** Mathematical completion (exact bias–variance decomposition across nested fine vs coarse clusterings): Let a fine partition $\lbrace1, \dots, n\rbrace = \bigsqcup _ {c=1}^{C} 𝒥 _ {c}$ be nested inside a coarse partition $\lbrace1, \dots, n\rbrace = \bigsqcup _ {g=1}^{G} ℐ _ {g}$ via $ℐ _ {g} = \bigsqcup _ {c \in 𝒞 _ {g}} 𝒥 _ {c}$ ($G \lt C$), and write subcluster scores $𝒔 _ {c} := 𝑿 _ {(c)}'𝒆 _ {(c)}$, $\widehat{𝒔} _ {c} := 𝑿 _ {(c)}'\widehat{𝒆} _ {(c)}$ so $𝒔 _ {g} = \sum _ {c \in 𝒞 _ {g}}𝒔 _ {c}$ and $\widehat{𝒔} _ {g} = \sum _ {c \in 𝒞 _ {g}}\widehat{𝒔} _ {c}$. Algebraically, $\widehat{\Omega} _ {\mathrm{coarse}} = \sum _ {g=1}^{G}\widehat{𝒔} _ {g}\widehat{𝒔} _ {g}' = \widehat{\Omega} _ {\mathrm{fine}} + \sum _ {g=1}^{G}\sum _ {c \ne c' \in 𝒞 _ {g}}\widehat{𝒔} _ {c}\widehat{𝒔} _ {c'}'$ (and identically for the infeasible error-score matrices $\widetilde{\Omega} _ {\mathrm{coarse}} = \widetilde{\Omega} _ {\mathrm{fine}} + \sum _ {g=1}^{G}\sum _ {c \ne c' \in 𝒞 _ {g}}𝒔 _ {c}𝒔 _ {c'}'$). (1) *Too-fine bias*: If coarse clusters $g = 1, \dots, G$ are mutually independent (`Assumption 4.4`, $𝔼[𝒔 _ {c} \mid 𝑿] = 𝟎$) but subclusters within $g$ covary with $\Delta _ {n} := \sum _ {g=1}^{G}\sum _ {c \ne c' \in 𝒞 _ {g}}𝔼[𝒔 _ {c}𝒔 _ {c'}' \mid 𝑿] \ne 𝟎$, then $𝔼[\widetilde{\Omega} _ {\mathrm{coarse}} \mid 𝑿] = \Omega _ {n}$ whereas $𝔼[\widetilde{\Omega} _ {\mathrm{fine}} \mid 𝑿] = \Omega _ {n} - \Delta _ {n}$ (strictly downward-biased in the Loewner order whenever $\Delta _ {n} \gt 𝟎$). (2) *Too-coarse variance inflation*: Conversely, if the fine subclusters $c = 1, \dots, C$ are already mutually independent ($\Delta _ {n} = 𝟎$) with $𝔼[\Vert 𝒔 _ {c}\Vert^{4} \mid 𝑿] \lt \infty$ a.s., then $𝔼[\widetilde{\Omega} _ {\mathrm{coarse}} \mid 𝑿] = 𝔼[\widetilde{\Omega} _ {\mathrm{fine}} \mid 𝑿] = \Omega _ {n}$, yet for every $v \in ℝ^{k}$, mutual independence and zero mean of $u _ {c} := v'𝒔 _ {c}$ make $\lbrace u _ {c}^{2}\rbrace _ {c=1}^{C}$ and $\lbrace u _ {c}u _ {c'}\rbrace _ {g,\thinspace c \lt c' \in 𝒞 _ {g}}$ mutually uncorrelated conditional on $𝑿$, yielding the **exact conditional variance inflation identity** $\mathop{\mathrm{var}}\nolimits[v'\widetilde{\Omega} _ {\mathrm{coarse}}v \mid 𝑿] = \mathop{\mathrm{var}}\nolimits[v'\widetilde{\Omega} _ {\mathrm{fine}}v \mid 𝑿] + 4\sum _ {g=1}^{G}\sum _ {\substack{c, c' \in 𝒞 _ {g} \cr c \lt c'}}\mathop{\mathrm{var}}\nolimits[v'𝒔 _ {c} \mid 𝑿]\thinspace\mathop{\mathrm{var}}\nolimits[v'𝒔 _ {c'} \mid 𝑿] \ge \mathop{\mathrm{var}}\nolimits[v'\widetilde{\Omega} _ {\mathrm{fine}}v \mid 𝑿]$ (strictly larger whenever any coarse cluster merges at least two subclusters with positive score variance, while also shrinking rank from $\le C - 1$ to $\le G - 1$).
+
+**Note.** Informal discussion, not a derivation: the two preceding paragraphs describe the bias from clustering too finely (omitted covariance terms) and the imprecision from clustering too coarsely (extra estimated components). Section 4.23 At What Level to Cluster? Source passage: Ch_04/Ch_04.md, lines 1618-1618; proof lines 1614-1616; manuscript p. 131-132.
+
+**Note (machine verification):** [Lean 4 proof](../../../lean/Hansen_METRICS/Ch04/ResidualsHCAndCluster.lean#L3878-L4019)

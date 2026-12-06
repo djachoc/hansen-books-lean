@@ -1,0 +1,26 @@
+# Probability and Statistics: Basic Probability Theory, exercises
+
+The 22 records of [`exercises_ch01.md`](../exercises_ch01.md), one page each. [All chapters](../README.md) of *Probability and Statistics for Economists*.
+
+- [Exercise 1.1](exercise_1_1.md)
+- [Exercise 1.2](exercise_1_2.md)
+- [Exercise 1.3](exercise_1_3.md)
+- [Exercise 1.4](exercise_1_4.md)
+- [Exercise 1.5](exercise_1_5.md)
+- [Exercise 1.6](exercise_1_6.md)
+- [Exercise 1.7](exercise_1_7.md)
+- [Exercise 1.8](exercise_1_8.md)
+- [Exercise 1.9](exercise_1_9.md)
+- [Exercise 1.10](exercise_1_10.md)
+- [Exercise 1.11](exercise_1_11.md)
+- [Exercise 1.12](exercise_1_12.md)
+- [Exercise 1.13](exercise_1_13.md)
+- [Exercise 1.14](exercise_1_14.md)
+- [Exercise 1.15](exercise_1_15.md)
+- [Exercise 1.16](exercise_1_16.md)
+- [Exercise 1.17](exercise_1_17.md)
+- [Exercise 1.18](exercise_1_18.md)
+- [Exercise 1.19](exercise_1_19.md)
+- [Exercise 1.20](exercise_1_20.md)
+- [Exercise 1.21](exercise_1_21.md)
+- [Exercise 1.22](exercise_1_22.md)

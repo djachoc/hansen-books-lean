@@ -1,0 +1,28 @@
+[Probability and Statistics: records](../README.md) / [`ch11`](README.md)
+
+### Result (11.7 parametric moment estimator limit)
+
+**Depends on:** Procedure (11.7 parametric method of moments), Result (11.4 smooth function inference), Theorem 8.9
+
+**Regime.** i.i.d. observations, finite second moments of the chosen moment vector and a continuously differentiable parameter map at the true moments, inherited: Theorem 8.9.
+
+**Delivers.** Normal limit and covariance matrix for the parametric method-of-moments estimator.
+
+**Statement.**
+The method of moments estimator can be written as a function of the sample moments, thus $\widehat{\beta}=$ $h(\widehat{\mu})$. Therefore the asymptotic distribution is found by Theorem 8.9.
+
+$$
+    \sqrt{n}(\widehat{\beta}-\beta) \underset{d}{\longrightarrow} \mathrm{\nobreakspace N}\left(0, 𝑽 _ {\beta}\right)
+$$
+
+where $𝑽 _ {\beta}=𝑯^{\prime} 𝑽 _ {\mu} 𝑯$. Here, $𝑽 _ {\mu}$ is the covariance matrix for the moments used and $𝑯$ is the derivative of $𝒉(\mu)$.
+
+**Proof.** Not proved in source. The book says: “Therefore the asymptotic distribution is found by Theorem 8.9.”
+
+**Note (addendum).** Mathematical completion (omitted proof of parametric moment estimator consistency and asymptotic normality): Let $X _ {1}, \dots, X _ {n}$ be i.i.d. under $\beta _ {0} \in B \subseteq ℝ^{m}$, and let $g(X) \in ℝ^{m}$ be the chosen Borel-measurable moment vector with $\mu(\beta) = 𝔼 _ {\beta}[g(X)]$ and $\widehat{\mu} = \frac{1}{n}\sum _ {i=1}^{n}g(X _ {i})$. (1) *Consistency*: Assume $𝔼 _ {\beta _ {0}}\Vert g(X)\Vert \lt \infty$, $\mu : B \to \mu(B)$ is injective (global identification; Newey and McFadden (1994, Lemma 2.3)), $ℙ[\widehat{\mu} \in \mu(B)] \to 1$, and the inverse $h = \mu^{-1} : \mu(B) \to B$ is continuous at $\mu _ {0} := \mu(\beta _ {0})$ (if $\mu$ is continuous and $B$ is compact, $h$ is automatically continuous since a continuous bijection from a compact space to a Hausdorff space is a homeomorphism; on non-compact $B$, continuity of $\mu^{-1}$ at $\mu _ {0}$—equivalently well-separability $\inf _ {\beta \in B : \Vert\beta - \beta _ {0}\Vert \ge \epsilon}\Vert\mu(\beta) - \mu _ {0}\Vert \gt 0$ for all ${\epsilon \gt 0}$—must be assumed). Then $\widehat{\mu} \xrightarrow{p} \mu _ {0}$ by Theorem 7.6 and $\widehat{\beta} = h(\widehat{\mu}) \xrightarrow{p} \beta _ {0}$ by Theorem 7.7. (2) *Asymptotic normality*: Assume further that $\beta _ {0} \in \mathop{\mathrm{int}}\nolimits(B)$, $𝔼 _ {\beta _ {0}}\Vert g(X)\Vert^{2} \lt \infty$ with $𝑽 _ {\mu} = \mathop{\mathrm{var}}\nolimits _ {\beta _ {0}}[g(X)]$, and $\mu$ is continuously differentiable near $\beta _ {0}$ with nonsingular $m \times m$ transposed Jacobian $𝑮 := \frac{\partial}{\partial \beta}\mu(\beta _ {0})^{\prime}$ ($\det 𝑮 \ne 0$). By the Inverse Function Theorem of Rudin (1976, Theorem 9.24), $\mu$ restricts to a $C^{1}$-diffeomorphism from an open neighborhood $U \subseteq \mathop{\mathrm{int}}\nolimits(B)$ of $\beta _ {0}$ onto an open neighborhood $W \subseteq ℝ^{m}$ of $\mu _ {0}$, with local $C^{1}$ inverse $h _ {\mathrm{loc}} : W \to U$ satisfying $𝑯 = \frac{\partial}{\partial u}h _ {\mathrm{loc}}(\mu _ {0})^{\prime} = 𝑮^{-1}$. Because $\widehat{\mu} \xrightarrow{p} \mu _ {0} \in W$ and $\widehat{\beta} \xrightarrow{p} \beta _ {0} \in U$, $ℙ[\widehat{\mu} \in W,\thinspace \widehat{\beta} = h _ {\mathrm{loc}}(\widehat{\mu})] \to 1$, so `Result (11.4 smooth function inference)` and Theorem 8.9 (matching Newey and McFadden (1994, Theorem 3.2), Newey and McFadden (1994, Theorem 3.4), and `hansen_2022_econometrics :: Theorem 6.10`) yield $\sqrt{n}(\widehat{\beta} - \beta _ {0}) = \sqrt{n}(h _ {\mathrm{loc}}(\widehat{\mu}) - h _ {\mathrm{loc}}(\mu _ {0})) + o _ {p}(1) \xrightarrow{d} \mathrm{N}(0, 𝑯^{\prime}𝑽 _ {\mu}𝑯) = \mathrm{N}(0, 𝑮^{-1\prime}𝑽 _ {\mu}𝑮^{-1})$. (3) *Efficiency relative to MLE*: In a regular parametric model with Fisher information $ℐ(\beta _ {0}) = 𝔼 _ {\beta _ {0}}[ss^{\prime}] \gt 0$ ($s = \nabla _ {\beta}\log f(X \mid \beta _ {0}){}$), differentiating $\int (g(x) - \mu(\beta))f(x \mid \beta)\thinspace dx = 0$ gives $𝑮 = 𝔼 _ {\beta _ {0}}[s(g(X) - \mu _ {0})^{\prime}]$ and hence $𝑽 _ {\beta} - ℐ(\beta _ {0})^{-1} = 𝑮^{-1\prime}𝔼 _ {\beta _ {0}}[UU^{\prime}]𝑮^{-1} \ge 0$ for $U := (g(X) - \mu _ {0}) - 𝑮^{\prime}ℐ(\beta _ {0})^{-1}s$ (Newey and McFadden (1994, Theorem 5.1); cf. Theorem 10.7), with equality iff $g(X) - \mu _ {0} = 𝑮^{\prime}ℐ(\beta _ {0})^{-1}s$ a.s.
+
+**Note.** Section 11.7 Parametric Models. Source passage: Ch_11/Ch_11.md, lines 524-530; manuscript p. 234.
+
+**Note (references).** (1) Hansen, Bruce E. (2022): *Econometrics*, Princeton University Press. · [ISBN 978-0-691-23589-9](https://press.princeton.edu/books/hardcover/9780691235899/econometrics) (2) Newey, Whitney K. and Daniel L. McFadden (1994): “Large sample estimation and hypothesis testing,” in Robert Engle and Daniel McFadden (editors), *Handbook of Econometrics*, Volume 4, 2111-2245, North Holland. · [DOI 10.1016/s1573-4412(05)80005-4](https://doi.org/10.1016/s1573-4412%2805%2980005-4) (3) Rudin, Walter (1976): *Principles of Mathematical Analysis*, Third Edition, McGraw-Hill. · [ISBN 0-07-054235-X](https://openlibrary.org/isbn/007054235X)
+
+**Note (machine verification):** [Lean 4 proof](../../../lean/Hansen_PSE/Ch11/NonlinearMomentEquations.lean#L367-L404). Also: [`result_11_7_parametric_moment_estimator_limit_consistency`](../../../lean/Hansen_PSE/Ch11/NonlinearMomentEquations.lean#L259-L335), [`result_11_7_parametric_moment_estimator_limit_consistency_compact`](../../../lean/Hansen_PSE/Ch11/NonlinearMomentEquations.lean#L337-L365), [`result_11_7_parametric_moment_estimator_limit`](../../../lean/Hansen_PSE/Ch11/NonlinearMomentEquations.lean#L114-L257)

@@ -1,0 +1,30 @@
+[Probability and Statistics: records](../README.md) / [`ch06`](README.md)
+
+### Theorem 6.9
+
+**Depends on:** Definition (6.13 bias-corrected variance estimator), Theorem 6.8
+
+**Regime.** i.i.d. observations with finite second moment, bias-corrected sample variance.
+
+**Delivers.** Unbiasedness of the bias-corrected sample variance.
+
+**Statement.**
+**Theorem 6.9** If $𝔼\left[X^{2}\right]\lt\infty$ then $𝔼\left[s^{2}\right]=\sigma^{2}$ so $s^{2}$ is unbiased for $\sigma^{2}$.
+
+**Proof.**
+Since $\widehat{\sigma}^{2}$ is proportionately biased it can be corrected by rescaling.
+We define
+
+$$
+    s^{2}=\frac{n}{n-1} \widehat{\sigma}^{2}=\frac{1}{n-1} \sum _ {i=1}^{n}\left(X _ {i}-\bar{X} _ {n}\right)^{2} .
+$$
+
+It is straightforward to see that $s^{2}$ is unbiased for $\sigma^{2}$.
+
+**Note (addendum).** Mathematical completion: Omitted hypothesis: requires $n \ge 2$ (at $n = 1$, $s^{2} = \frac{1}{1 - 1}\sum _ {i=1}^{1}(X _ {i} - \bar{X} _ {1})^{2} = 0/0$ is undefined, and under the formal convention ${0}/0 = 0$ one gets $𝔼[s^{2}] = 0 \ne \sigma^{2}$ whenever $\sigma^{2} \gt 0$). Three key structural and moment derivations complete Theorem 6.9: (1) *Unbiasedness*: For $n \ge 2$ and pairwise uncorrelated equal-mean, equal-variance observations with $𝔼[X^{2}] \lt \infty$, Theorem 6.8 and Theorem 6.2 give $𝔼[s^{2}] = \frac{n}{n - 1}𝔼[\widehat{\sigma}^{2}] = \frac{n}{n - 1}\frac{n - 1}{n}\sigma^{2} = \sigma^{2}$ (companion `hansen_2022_econometrics :: Result (4.11 unbiasedness of the bias-corrected variance estimator)`). (2) *Order-*${2}$ *U-statistic identity and UMVUE optimality*: For every $(X _ {1}, \dots, X _ {n}) \in ℝ^{n}$ ($n \ge 2$), expanding $\sum _ {i=1}^{n}\sum _ {j=1}^{n}(X _ {i} - X _ {j})^{2} = \sum _ {i=1}^{n}\sum _ {j=1}^{n}((X _ {i} - \bar{X} _ {n}) - (X _ {j} - \bar{X} _ {n}))^{2} = 2n\sum _ {i=1}^{n}(X _ {i} - \bar{X} _ {n})^{2}$ yields $s^{2} = \frac{1}{n(n - 1)}\sum _ {1 \le i \lt j \le n}(X _ {i} - X _ {j})^{2} = \binom{n}{2}^{-1}\sum _ {1 \le i \lt j \le n}h(X _ {i}, X _ {j})$ with symmetric $\text{degree-}{2}$ kernel $h(x _ {1}, x _ {2}) = \frac{1}{2}(x _ {1} - x _ {2})^{2}$ (Hoeffding (1948); van der Vaart (1998, Example 12.2)). Consequently, by Halmos (1946, Theorem 5) and Lee (1990, Theorem 1.1.3), $s^{2}$ is the unique symmetric unbiased estimator and the *uniformly minimum-variance unbiased estimator* (UMVUE) of $\sigma^{2}$ across $ℱ _ {4} = \lbrace F : 𝔼 _ {F}[X^{4}] \lt \infty\rbrace$ (and under normality $X _ {i} \stackrel{\mathrm{i.i.d.}}{\sim} \mathrm{N}(\mu, \sigma^{2})$, $s^{2}$ is UMVUE by Lehmann and Scheffé (1950, Theorem 3.1) with variance $\frac{2\sigma^{4}}{n - 1} \gt \frac{2\sigma^{4}}{n}$, strictly exceeding the Cramér-Rao bound as shown in `hansen_2022_econometrics :: Result (5.14 inefficiency of the unbiased variance estimator)`). (3) *Exact third- and fourth-moment sampling formulas*: Under i.i.d. sampling ($n \ge 2$, $Y _ {i} := X _ {i} - \mu$), $𝔼\vert X\vert^{3} \lt \infty$ gives $\mathop{\mathrm{cov}}\nolimits(\bar{X} _ {n}, s^{2}) = \frac{1}{n(n - 1)}𝔼[(\sum _ {k=1}^{n}Y _ {k})(\sum _ {i=1}^{n}Y _ {i}^{2} - n\bar{Y} _ {n}^{2})] = \frac{1}{n(n - 1)}(n\mu _ {3} - n\frac{\mu _ {3}}{n}) = \frac{\mu _ {3}}{n}$ (using `Result (6.17 third moment of the normalized sample mean)`), while under $𝔼[X^{4}] \lt \infty$, the U-statistic kernel projections $h _ {1}(x _ {1}) = 𝔼[h(x _ {1}, X _ {2})] - \sigma^{2} = \frac{1}{2}((x _ {1} - \mu)^{2} - \sigma^{2})$ and $h(X _ {1}, X _ {2}) = \frac{1}{2}(Y _ {1} - Y _ {2})^{2}$ have variances $\zeta _ {1} = \mathop{\mathrm{var}}\nolimits[h _ {1}(X _ {1})] = \frac{1}{4}(\mu _ {4} - \sigma^{4})$ and $\zeta _ {2} = \frac{1}{4}𝔼[(Y _ {1} - Y _ {2})^{4}] - \sigma^{4} = \frac{1}{4}(2\mu _ {4} + 6\sigma^{4}) - \sigma^{4} = \frac{1}{2}(\mu _ {4} + \sigma^{4})$, so Hoeffding's exact U-statistic variance formula (Hoeffding (1948); Lee (1990, Theorem 1.3.3); van der Vaart (1998, Theorem 12.3)) yields $\mathop{\mathrm{var}}\nolimits[s^{2}] = \binom{n}{2}^{-1}(2(n - 2)\zeta _ {1} + \zeta _ {2}) = \frac{2}{n(n - 1)}(\frac{n - 2}{2}(\mu _ {4} - \sigma^{4}) + \frac{1}{2}(\mu _ {4} + \sigma^{4})) = \frac{1}{n}(\mu _ {4} - \frac{n - 3}{n - 1}\sigma^{4}) = \frac{\mu _ {4} - \sigma^{4}}{n} + \frac{2\sigma^{4}}{n(n - 1)} \ge \frac{2\sigma^{4}}{n(n - 1)}$.
+
+**Note.** The paragraph across folios 139–140 uses the rescaling displayed in the definition of the bias-corrected estimator to establish unbiasedness. The bias calculation in Theorem 6.8 uses the identity posed in Exercise 6.8, which is UNVERIFIED as a posed exercise. Section 6.13 Estimation of Variance. Source passage: Ch_06/Ch_06.md, lines 510-510; proof lines 500-505, 507-507; manuscript p. 140.
+
+**Note (references).** (1) Halmos, Paul R. (1946): “The theory of unbiased estimation,” *The Annals of Mathematical Statistics*, 17, 34-43. · [DOI 10.1214/aoms/1177731020](https://doi.org/10.1214/aoms/1177731020) (2) Hansen, Bruce E. (2022): *Econometrics*, Princeton University Press. · [ISBN 978-0-691-23589-9](https://press.princeton.edu/books/hardcover/9780691235899/econometrics) (3) Hoeffding, Wassily (1948): “A class of statistics with asymptotically normal distribution,” *The Annals of Mathematical Statistics*, 19, 293-325. · [DOI 10.1214/aoms/1177730196](https://doi.org/10.1214/aoms/1177730196) (4) Lee, A. J. (1990): *U-Statistics: Theory and Practice*, Marcel Dekker. · [ISBN 0-8247-8253-4](https://openlibrary.org/isbn/0824782534) (5) Lehmann, Erich L. and Henry Scheffé (1950): “Completeness, similar regions, and unbiased estimation: Part I,” *Sankhyā*, 10, 305-340. · [JSTOR 25048038](https://www.jstor.org/stable/25048038) (6) van der Vaart, Aad W. (1998): *Asymptotic Statistics*, Cambridge University Press. · [DOI 10.1017/CBO9780511802256](https://doi.org/10.1017/CBO9780511802256)
+
+**Note (machine verification):** [Lean 4 proof](../../../lean/Hansen_PSE/Ch06/SampleVarianceAndVector.lean#L173-L191). Also: [`theorem_6_9_uncorrelated`](../../../lean/Hansen_PSE/Ch06/SampleVarianceAndVector.lean#L668-L688)

@@ -1,0 +1,15 @@
+[Econometrics: records](../README.md) / [`examples_ch08`](README.md)
+
+### Example (8.2 constrained SSE contours)
+
+**Depends on:** Definition (8.2 constrained least squares)
+
+**Statement.**
+To illustrate we generated a random sample of 100 observations for the variables $\left(Y, X _ {1}, X _ {2}\right)$ and calculated the sum of squared errors function for the regression of $Y$ on $X _ {1}$ and $X _ {2}$. Figure 8.1 displays contour plots of the sum of squared errors function. The center of the contour plots is the least squares minimizer $\widehat{\beta} _ {\text {ols }}=(0.33,0.26)^{\prime}$. Suppose it is desired to estimate the coefficients subject to the constraint $\beta _ {1}+\beta _ {2}=1$. This constraint is displayed in the figure by the straight line. The constrained least squares estimator is the point on this straight line which yields the smallest sum of squared errors. This is the point which intersects with the lowest contour plot. The solution is the point where a contour plot is tangent to the constraint line and is marked as $\widetilde{\beta} _ {\text {cls }}=(0.52,0.48)^{\prime}$.
+
+*[Figure 8.1: image not reproduced; see manuscript p. 198.]*
+Figure 8.1: Constrained Least Squares Criterion
+
+**Note (addendum).** Mathematical completion: With $\widehat{\beta} _ {\mathrm{ols}} = (0.33, 0.26)^{\prime}$, $𝑹 = (1, 1)^{\prime}$, and $c = 1$, the unconstrained sum discrepancy is $𝑹^{\prime}\widehat{\beta} _ {\mathrm{ols}} - c = 0.33 + 0.26 - 1 = -0.41$, and $\widetilde{\beta} _ {\mathrm{cls}} = (0.52, 0.48)^{\prime}$ satisfies $\widetilde{\beta} _ {\mathrm{cls},1} + \widetilde{\beta} _ {\mathrm{cls},2} = 1.00$ with update vector $\widetilde{\beta} _ {\mathrm{cls}} - \widehat{\beta} _ {\mathrm{ols}} = (0.19, 0.22)^{\prime}$. By (8.21), the level sets of $\mathop{\mathrm{SSE}}\nolimits(\beta) = \mathop{\mathrm{SSE}}\nolimits(\widehat{\beta} _ {\mathrm{ols}}) + (\beta - \widehat{\beta} _ {\mathrm{ols}})^{\prime}(𝑿^{\prime}𝑿)(\beta - \widehat{\beta} _ {\mathrm{ols}})$ are concentric ellipses centered at $\widehat{\beta} _ {\mathrm{ols}}$ when $𝑿^{\prime}𝑿 \gt 0$, and at $\widetilde{\beta} _ {\mathrm{cls}}$ the ellipse gradient $\nabla\mathop{\mathrm{SSE}}\nolimits(\widetilde{\beta} _ {\mathrm{cls}}) = 2(𝑿^{\prime}𝑿)(\widetilde{\beta} _ {\mathrm{cls}} - \widehat{\beta} _ {\mathrm{ols}}) = -2𝑹\widetilde{\lambda} _ {\mathrm{cls}}$ is parallel to the line normal $𝑹 = (1, 1)^{\prime}$ (tangency). Notice that the CLS adjustment $(0.19, 0.22)^{\prime}$ differs from the unweighted Euclidean midpoint shift $(0.205, 0.205)^{\prime}$ because (8.9) projects obliquely along $\widehat{𝑸} _ {XX}^{-1}𝑹$, giving coordinate-shift ratio $(\widetilde{\beta} _ {\mathrm{cls},1} - \widehat{\beta} _ {\mathrm{ols},1})/(\widetilde{\beta} _ {\mathrm{cls},2} - \widehat{\beta} _ {\mathrm{ols},2}) = (\widehat{Q} _ {22} - \widehat{Q} _ {12})/(\widehat{Q} _ {11} - \widehat{Q} _ {12}) \approx 0.19/0.22$ and reflecting $\widehat{Q} _ {11} \gt \widehat{Q} _ {22}$ in the simulated sample.
+
+**Note.** Section 8.2 Constrained Least Squares. Source passage: Ch_08/Ch_08.md, lines 121-124; manuscript p. 198.

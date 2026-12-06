@@ -1,0 +1,14 @@
+[Econometrics: records](../README.md) / [`ch06`](README.md)
+
+### Definition 6.2
+
+**Depends on:** none
+
+**Statement.**
+**Definition 6.2** Let $Z _ {n}$ be a sequence of random vectors with distributions $F _ {n}(u)=ℙ\left[Z _ {n} \leq u\right]$. We say that $Z _ {n}$ **converges in distribution** to $Z$ as $n \rightarrow \infty$, denoted $Z _ {n} \xrightarrow[d]{ } Z$, if for all $u$ at which $F(u)=ℙ[Z \leq u]$ is continuous, $F _ {n}(u) \rightarrow$ $F(u)$ as $n \rightarrow \infty$. We refer to $Z$ and its distribution $F(u)$ as the **asymptotic distribution**, **large sample distribution**, or **limit distribution** of $Z _ {n}$.
+
+**Note (addendum).** Mathematical completion: Unlike `Definition 6.1`, $Z _ {n} : (\Omega _ {n}, ℱ _ {n}, ℙ _ {n}) \to ℝ^{k}$ ($n \ge 1$) and $Z : (\Omega, ℱ, ℙ) \to ℝ^{k}$ ($k \ge 1$) need not share a common probability space: $Z _ {n} \le u$ denotes the coordinatewise inequality $Z _ {n,j} \le u _ {j}$ for all $j = 1, \dots, k$, and $Z _ {n} \xrightarrow{d} Z$ depends solely on the pushforward Borel probability laws $\mu _ {n} = ℙ _ {n} \circ Z _ {n}^{-1}$ and $\mu = ℙ \circ Z^{-1}$ on $(ℝ^{k}, ℬ(ℝ^{k}))$ (so $Z$ is determined only up to equality in distribution; cf. `hansen_2022_probabilitystatistics :: Definition 8.1`). Restricting pointwise CDF convergence $F _ {n}(u) \to F(u)$ to the continuity set $C(F) := \lbrace u \in ℝ^{k} : F \text{ is continuous at } u\rbrace$ is indispensable: for deterministic $Z _ {n} = 1/n \to 0 = Z$, $Z _ {n} \xrightarrow{d} 0$ yet $F _ {n}(0) = 0 \not\to 1 = F(0)$ at the jump point $u = 0 \notin C(F)$. By the Portmanteau Theorem (van der Vaart (1998, Lemma 2.2); Billingsley (1999, Theorem 2.1)), $Z _ {n} \xrightarrow{d} Z$ is equivalent to weak convergence of probability measures in `Mathlib` ($𝔼[f(Z _ {n})] \to 𝔼[f(Z)]$ for every bounded continuous $f : ℝ^{k} \to ℝ$), to $\limsup _ {n \to \infty} ℙ[Z _ {n} \in K] \le ℙ[Z \in K]$ for every closed $K \subseteq ℝ^{k}$, and to $\liminf _ {n \to \infty} ℙ[Z _ {n} \in U] \ge ℙ[Z \in U]$ for every open $U \subseteq ℝ^{k}$; when $Z = c \in ℝ^{k}$ is deterministic, $Z _ {n} \xrightarrow{d} c$ holds if and only if $Z _ {n} \xrightarrow{p} c$ (`hansen_2022_probabilitystatistics :: Result (8.2 convergence to a constant)`).
+
+**Note.** Section 6.2 Modes of Convergence. Source passage: Ch_06/Ch_06.md, lines 22-22; manuscript p. 156.
+
+**Note (references).** (1) Billingsley, Patrick (1999): *Convergence of Probability Measures*, Second Edition, Wiley. · [DOI 10.1002/9780470316962](https://doi.org/10.1002/9780470316962) (2) Hansen, Bruce E. (2022): *Probability and Statistics for Economists*, Princeton University Press. · [ISBN 978-0-691-23594-3](https://press.princeton.edu/books/hardcover/9780691235943/probability-and-statistics-for-economists) (3) van der Vaart, Aad W. (1998): *Asymptotic Statistics*, Cambridge University Press. · [DOI 10.1017/CBO9780511802256](https://doi.org/10.1017/CBO9780511802256)

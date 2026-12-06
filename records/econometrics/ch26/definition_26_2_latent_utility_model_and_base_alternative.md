@@ -1,0 +1,22 @@
+[Econometrics: records](../README.md) / [`ch26`](README.md)
+
+### Definition (26.2 latent utility model and base alternative)
+
+**Depends on:** Definition (26.2 multinomial response and response probability)
+
+**Statement.**
+Multinomial response is typically motivated and derived from a model of latent utility. The utility of alternative $j$ is assumed to equal
+
+$$
+    U _ {j}^{\ast}=X^{\prime} \beta _ {j}+\varepsilon _ {j} \qquad (26.1)
+$$
+
+where $\beta _ {j}$ are coefficients and $\varepsilon _ {j}$ is an alternative-specific error. The coefficients $\beta _ {j}$ describe how the variable $X$ affects an individual's utility of alternative $j$. The error $\varepsilon _ {j}$ is individual-specific and contains unobserved factors affecting an individual's utility. In the marriage status example (where $X$ is age) the coefficients $\beta _ {j}$ describe how the utility of each marriage status varies with *age*, while the error $\varepsilon _ {j}$ contains the individual factors which are not captured by *age*.
+
+In the latent utility model an individual is assumed to select the alternative with the highest utility $U _ {j}^{\ast}$. Thus $Y=j$ if $U _ {j}^{\ast} \geq U _ {\ell}^{\ast}$ for all $\ell$. In model (26.1) this choice is unaltered if we add $X^{\prime} \gamma$ to each utility. This means that the coefficients $\beta _ {j}$ are not separately identified, at best the differences between alternatives $\beta _ {j}-\beta _ {\ell}$ are identified. Identification is achieved by imposing a normalization; the standard choice is to set $\beta _ {j}=0$ for a **base alternative** $j$, often taken as the last category $J$. Reported coefficients $\beta _ {j}$ should be interpreted as differences relative to the base alternative.
+
+The choice is also unchanged if each utility (26.1) is multiplied by positive constant. This means that the scale of the coefficients $\beta _ {j}$ is not identified. To achieve identification it is typical to fix the scale of the errors $\varepsilon _ {j}$. Consequently the scale of the coefficients $\beta _ {j}$ has no interpretive meaning.
+
+**Note (addendum).** Mathematical completion: Three conditions make the random utility model (RUM) $U _ {j}^{\ast} = X'\beta _ {j} + \varepsilon _ {j}$ ($j = 1, \dots, J$) mathematically well-posed and identified: (1) *Tie-freeness*: The argmax rule $Y = j \iff \forall \ell,\thinspace U _ {j}^{\ast} \ge U _ {\ell}^{\ast}$ defines a single-valued random variable $Y \in \lbrace1, \dots, J\rbrace$ a.s. (so $\sum _ {j=1}^{J} P _ {j}(X) = 1$) if and only if $ℙ[U _ {j}^{\ast} = U _ {\ell}^{\ast} \mid X] = ℙ[\varepsilon _ {j} - \varepsilon _ {\ell} = X'(\beta _ {\ell} - \beta _ {j}) \mid X] = 0$ for all $j \ne \ell$, which holds automatically whenever $(\varepsilon _ {1} - \varepsilon _ {J}, \dots, \varepsilon _ {J-1} - \varepsilon _ {J}) \mid X$ is absolutely continuous with respect to Lebesgue measure on $ℝ^{J-1}$ (counterexample: if $\varepsilon _ {j} \equiv 0$ and $\beta _ {1} = \beta _ {2}$, both $j = 1$ and $j = 2$ satisfy $U _ {j}^{\ast} \ge U _ {\ell}^{\ast}$ simultaneously without a tie-breaking rule). (2) *Location invariance*: Adding any choice-invariant random shift $c(X)$ (such as $X'\gamma$) to every $U _ {j}^{\ast}$ leaves all utility differences $U _ {j}^{\ast} - U _ {\ell}^{\ast} = X'(\beta _ {j} - \beta _ {\ell}) + (\varepsilon _ {j} - \varepsilon _ {\ell})$ unchanged, so $P _ {j}(x) = ℙ[\forall \ell \ne j,\thinspace \varepsilon _ {\ell} - \varepsilon _ {j} \le x'(\beta _ {j} - \beta _ {\ell}) \mid X = x]$ depends on $(\beta _ {1}, \dots, \beta _ {J})$ only through $(\beta _ {1} - \beta _ {J}, \dots, \beta _ {J-1} - \beta _ {J})$; normalizing a base alternative $\beta _ {J} = 0$ resolves location indeterminacy, while point identification of $\beta _ {j}$ ($j \lt J$) further requires regressor full rank $𝔼[XX'] \gt 0$. (3) *Scale invariance*: Multiplying every $U _ {j}^{\ast}$ by $s \gt 0$ replaces $(\beta _ {j}, \varepsilon _ {j})$ by $(s\beta _ {j}, s\varepsilon _ {j})$ while preserving $\mathop{\mathrm{argmax}}\nolimits _ {1 \le j \le J} U _ {j}^{\ast}$; scale identification fixes the error dispersion (e.g., $\mathop{\mathrm{var}}\nolimits[\varepsilon _ {j}] = \pi^{2}/6$ for standard Type I extreme value errors vs $\mathop{\mathrm{var}}\nolimits[\varepsilon _ {j}] = 1$ for standard normal errors).
+
+**Note.** Section 26.2 Multinomial Response. Source passage: Ch_26/Ch_26.md, lines 33-43; manuscript p. 830.

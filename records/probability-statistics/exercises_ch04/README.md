@@ -1,0 +1,28 @@
+# Probability and Statistics: Multivariate Distributions, exercises
+
+The 24 records of [`exercises_ch04.md`](../exercises_ch04.md), one page each. [All chapters](../README.md) of *Probability and Statistics for Economists*.
+
+- [Exercise 4.1](exercise_4_1.md)
+- [Exercise 4.2](exercise_4_2.md)
+- [Exercise 4.3](exercise_4_3.md)
+- [Exercise 4.4](exercise_4_4.md)
+- [Exercise 4.5](exercise_4_5.md)
+- [Exercise 4.6](exercise_4_6.md)
+- [Exercise 4.7](exercise_4_7.md)
+- [Exercise 4.8](exercise_4_8.md)
+- [Exercise 4.9](exercise_4_9.md)
+- [Exercise 4.10](exercise_4_10.md)
+- [Exercise 4.11](exercise_4_11.md)
+- [Exercise 4.12](exercise_4_12.md)
+- [Exercise 4.13](exercise_4_13.md)
+- [Exercise 4.14](exercise_4_14.md)
+- [Exercise 4.15](exercise_4_15.md)
+- [Exercise 4.16](exercise_4_16.md)
+- [Exercise 4.17](exercise_4_17.md)
+- [Exercise 4.18](exercise_4_18.md)
+- [Exercise 4.19](exercise_4_19.md)
+- [Exercise 4.20](exercise_4_20.md)
+- [Exercise 4.21](exercise_4_21.md)
+- [Exercise 4.22](exercise_4_22.md)
+- [Exercise 4.23](exercise_4_23.md)
+- [Exercise 4.24](exercise_4_24.md)

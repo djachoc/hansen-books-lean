@@ -1,0 +1,22 @@
+[Econometrics: records](../README.md) / [`ch19`](README.md)
+
+### Theorem 19.11
+
+**Depends on:** Proposition 19.1, Definition (19.23 multivariate AIMSE), Exercise 19.6
+
+**Regime.** d-dimensional regressor X with common bandwidth h minimizing multivariate AIMSE; inherited: Proposition 19.1, Definition (19.23 multivariate AIMSE)
+
+**Delivers.** AIMSE-optimal bandwidth rate h ~ n^{-1/(4+d)} and optimal AIMSE convergence rate O(n^{-4/(4+d)})
+
+**Statement.**
+**Theorem 19.11** For vector-valued $X$ the bandwidth which minimizes the AIMSE is of order $h \sim n^{-1 /(4+d)}$. With $h \sim n^{-1 /(4+d)}$ then $\mathop{\mathrm{AIMSE}}\nolimits=O\left(n^{-4 /(4+d)}\right)$.
+
+**Proof.** Not proved in source. The book says: "See Exercise 19.6."
+
+**Note (addendum).** Mathematical completion (omitted proof and Stone–Tsybakov minimax optimality): Assume $d \ge 1$, $n \ge 1$, $0 \lt R _ {K} \lt \infty$, $0 \lt \bar{\sigma}^{2} := \int _ {S}\sigma^{2}(x)w(x)\thinspace dx \lt \infty$, and strictly positive integrated squared bias $0 \lt \bar{B} _ {d} := \int _ {S}\bigl(\sum _ {j=1}^{d} B _ {j}(x)\bigr)^{2}f(x)w(x)\thinspace dx \lt \infty$ (if $\bar{B} _ {d} = 0$, e.g. $m(x _ {1}, x _ {2}) = x _ {1}^{2} - x _ {2}^{2}$ under isotropic LL, $\mathop{\mathrm{AIMSE}}\nolimits(h) = R _ {K}^{d}\bar{\sigma}^{2}(n h^{d})^{-1}$ is strictly decreasing on $(0, \infty)$ with no finite minimizer). *Proof*: On $(0, \infty)$, $A _ {d}(h) := h^{4}\bar{B} _ {d} + R _ {K}^{d}\bar{\sigma}^{2}n^{-1}h^{-d}$ is smooth with $\lim _ {h \downarrow 0} A _ {d}(h) = \lim _ {h \to \infty} A _ {d}(h) = +\infty$, $A _ {d}'(h) = 4\bar{B} _ {d}h^{3} - d R _ {K}^{d}\bar{\sigma}^{2}n^{-1}h^{-(d+1)} = h^{-(d+1)}(4\bar{B} _ {d}h^{4+d} - d R _ {K}^{d}\bar{\sigma}^{2}n^{-1})$, and $A _ {d}''(h) = 12\bar{B} _ {d}h^{2} + d(d + 1)R _ {K}^{d}\bar{\sigma}^{2}n^{-1}h^{-(d+2)} \gt 0$ for all $h \gt 0$. By strict convexity, the unique root $h _ {0} = \bigl(\frac{d R _ {K}^{d}\bar{\sigma}^{2}}{4\bar{B} _ {d}}\bigr)^{1/(4+d)}n^{-1/(4+d)}$ of $A _ {d}'(h) = 0$ is the unique global minimizer on $(0, \infty)$, achieving $A _ {d}(h _ {0}) = \bigl(1 + \frac{4}{d}\bigr)\bar{B} _ {d}^{d/(4+d)}\bigl(\frac{d R _ {K}^{d}\bar{\sigma}^{2}}{4}\bigr)^{4/(4+d)}n^{-4/(4+d)}$. More generally, for any sequence $h _ {n}$ with $0 \lt c _ {1} \le n^{1/(4+d)}h _ {n} \le c _ {2} \lt \infty$, we have $h _ {n} \to 0$, $n h _ {n}^{d} \ge c _ {1}^{d}n^{4/(4+d)} \to \infty$, $n h _ {n}^{d}(h _ {n}^{2})^{2} = (n^{1/(4+d)}h _ {n})^{4+d} \le c _ {2}^{4+d} = O(1)$ (satisfying all bandwidth conditions of `Proposition 19.1`), and $A _ {d}(h _ {n}) \le (c _ {2}^{4}\bar{B} _ {d} + c _ {1}^{-d}R _ {K}^{d}\bar{\sigma}^{2})n^{-4/(4+d)} = O(n^{-4/(4+d)})$. Furthermore, by Stone (1982, Theorem 1) for general $d$ (Stone (1980) gives the corresponding pointwise rates; for $d = 1$, compare Tsybakov (2009, Theorem 2.8), an $L _ {2}$ lower bound, and Tsybakov (2009, Corollary 2.2), the pointwise rate under equidistant design), over any Hölder or Sobolev ball $\Sigma(s, L)$ of smoothness $s \gt 0$ on $[0, 1]^{d}$ under Gaussian/regular noise, the minimax $L^{2}$-risk satisfies $\inf _ {\widetilde{m} _ {n}}\sup _ {m \in \Sigma(s, L)}𝔼\Vert\widetilde{m} _ {n} - m\Vert _ {L^{2}}^{2} \asymp n^{-2s/(2s+d)}$ ($= n^{-4/(4+d)}$ at $s = 2$), proving that the curse-of-dimensionality rate $O(n^{-4/(4+d)})$ is information-theoretically unimprovable over $C^{2}$ regression functions.
+
+**Note.** The book defers the proof to Exercise 19.6, which is marked UNVERIFIED (an exercise posed without a solution). Section 19.23 Curse of Dimensionality. Source passage: Ch_19/Ch_19.md, lines 895-895; manuscript p. 698.
+
+**Note (references).** (1) Stone, Charles J. (1980): “Optimal rates of convergence for nonparametric estimators,” *The Annals of Statistics*, 8, 1348-1360. · [DOI 10.1214/aos/1176345206](https://doi.org/10.1214/aos/1176345206) (2) Stone, Charles J. (1982): “Optimal global rates of convergence for nonparametric regression,” *The Annals of Statistics*, 10, 1040-1053. · [DOI 10.1214/aos/1176345969](https://doi.org/10.1214/aos/1176345969) (3) Tsybakov, Alexandre B. (2009): *Introduction to Nonparametric Estimation*, Springer. · [DOI 10.1007/b13794](https://doi.org/10.1007/b13794) · [ISBN 978-0-387-79051-0](https://openlibrary.org/isbn/9780387790510)
+
+**Note (machine verification):** [Lean 4 proof](../../../lean/Hansen_METRICS/Ch19/BandwidthAndRoughness.lean#L154-L182). Also: [`theorem_19_11_bounded_ratio`](../../../lean/Hansen_METRICS/Ch19/BandwidthAndRoughness.lean#L184-L219)

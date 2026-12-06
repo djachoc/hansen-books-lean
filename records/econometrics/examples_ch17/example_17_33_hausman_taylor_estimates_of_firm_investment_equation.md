@@ -1,0 +1,12 @@
+[Econometrics: records](../README.md) / [`examples_ch17`](README.md)
+
+### Example (17.33 Hausman-Taylor estimates of firm investment equation)
+
+**Depends on:** Example (17.4 pooled regression of firm investment equation), Definition (17.33 Hausman-Taylor GLS-IV estimator)
+
+**Statement.**
+To illustrate, the final column of Table 17.2 contains Hausman-Taylor estimates of the investment model treating $Q _ {i t-1}, D _ {i t-1}$, and $T _ {i}$ as endogenous for $u _ {i}$ and $C F _ {i t-1}$ and the industry dummies as exogenous. Relative to the fixed effects models this allows estimation of the coefficients on the trading indicator $T _ {i}$. The most interesting change relative to the previous estimates is that the coefficient on the trading indicator $T _ {i}$ doubles in magnitude relative to the random effects estimate. This is consistent with the hypothesis that $T _ {i}$ is correlated with the fixed effect and hence the random effects estimate is biased.
+
+**Note (addendum).** Mathematical completion: Checking the Hausman–Taylor order condition (`Definition (17.33 Hausman-Taylor model and 2SLS estimator)`), the time-varying exogenous regressor vector is $X _ {1,i t} = (C F _ {i,t-1})$ ($k _ {1} = 1$), the time-varying endogenous vector is $X _ {2,it} = (Q _ {i,t-1}, D _ {i,t-1})^{\prime}$ ($k _ {2} = 2$), the time-invariant exogenous vector $Z _ {1i}$ consists of the intercept and ${19}$ industry dummies ($\ell _ {1} = 20$), and the time-invariant endogenous vector is $Z _ {2i} = (T _ {i})$ ($\ell _ {2} = 1$). Thus $k _ {1} = 1 = \ell _ {2}$, making the specification **exactly identified**! In this just-identified setting, the single excluded between instrument identifying $\beta _ {4}$ on the trading indicator $T _ {i}$ is the firm-mean cash flow $\overline{CF} _ {i}$ (after controlling for industry dummies), so both consistency of $\widehat{\beta} _ {4,\mathrm{ht}} = 0.0369$ ($\mathrm{SE} = 0.0256$, vs $\widehat{\beta} _ {4,\mathrm{re}} = 0.0176$) and instrument strength hinge entirely on $𝔼[\overline{CF} _ {i}u _ {i}] = 0$ and strong partial correlation between $\overline{CF} _ {i}$ and $T _ {i}$ within industries (note the ${4\times}$ larger standard error ${0.0256}$ vs ${0.0063}$ under RE, reflecting weak-IV variance inflation when $\overline{CF} _ {i}$ weakly predicts $T _ {i}$).
+
+**Note.** Section 17.33 Hausman-Taylor Model. Source passage: Ch_17/Ch_17.md, lines 1740-1740; manuscript p. 638.

@@ -1,0 +1,26 @@
+# Probability and Statistics: Confidence Intervals
+
+The 22 records of [`ch14.md`](../ch14.md), one page each. [All chapters](../README.md) of *Probability and Statistics for Economists*. The same records, in the order of the book, are in [part 1](part_01.md), [part 2](part_02.md).
+
+- [Definition 14.1](definition_14_1.md)
+- [Definition 14.2](definition_14_2.md)
+- [Definition 14.3](definition_14_3.md)
+- [Definition 14.4](definition_14_4.md)
+- [Definition 14.5](definition_14_5.md)
+- [Definition (14.3 default 95 percent interval)](definition_14_3_default_95_percent_interval.md)
+- [Definition (14.3 normal-based interval)](definition_14_3_normal_based_interval.md)
+- [Definition (14.3 Student-based interval)](definition_14_3_student_based_interval.md)
+- [Result (14.4 exact interval for a normal mean)](result_14_4_exact_interval_for_a_normal_mean.md) (Lean 4 proof)
+- [Result (14.5 asymptotic interval for a sample mean)](result_14_5_asymptotic_interval_for_a_sample_mean.md) (Lean 4 proof)
+- [Result (14.6 interval for an asymptotically normal t-ratio)](result_14_6_interval_for_an_asymptotically_normal_t_ratio.md) (Lean 4 proof)
+- [Result (14.7 exact interval for a normal variance)](result_14_7_exact_interval_for_a_normal_variance.md) (Lean 4 proof)
+- [Definition (14.8 test inversion)](definition_14_8_test_inversion.md)
+- [Theorem 14.1](theorem_14_1.md) (Lean 4 proof)
+- [Theorem 14.2](theorem_14_2.md) (Lean 4 proof)
+- [Result (14.8 inversion of t-statistics)](result_14_8_inversion_of_t_statistics.md) (Lean 4 proof)
+- [Result (14.8 likelihood-ratio confidence interval)](result_14_8_likelihood_ratio_confidence_interval.md) (partial Lean 4 proof)
+- [Definition 14.6](definition_14_6.md)
+- [Definition 14.7](definition_14_7.md)
+- [Definition 14.8](definition_14_8.md)
+- [Definition 14.9](definition_14_9.md)
+- [Result (14.10 uniform Student interval under normal sampling)](result_14_10_uniform_student_interval_under_normal_sampling.md) (Lean 4 proof)

@@ -1,0 +1,12 @@
+[Probability and Statistics: records](../README.md) / [`examples_ch07`](README.md)
+
+### Example (7.10 cube of the mean)
+
+**Depends on:** Theorem 7.5, Theorem 7.7
+
+**Statement.**
+A convenient property about the CMT is that it does not require that the transformation possess any moments. Suppose that $X$ has a finite mean and variance but does not possess finite moments higher than two. Consider the parameter $\beta=\mu^{3}$ and its estimator $\widehat{\beta}=\bar{X} _ {n}^{3}$. Since $𝔼\vert X\vert^{3}=\infty, 𝔼\vert\widehat{\beta}\vert=\infty$. But since the sample mean $\bar{X} _ {n}$ is consistent, $\bar{X} _ {n} \xrightarrow[p]{ } \mu=𝔼[X]$. By an application of the continuous mapping theorem we obtain $\widehat{\beta} \underset{p}{\longrightarrow} \mu^{3}=\beta$. Thus $\widehat{\beta}$ is consistent even though it does not have a finite mean.
+
+**Note (addendum).** Mathematical completion: Consistency $\widehat{\beta} = \bar{X} _ {n}^{3} \xrightarrow{p} \mu^{3}$ holds under i.i.d. sampling with $𝔼\vert X\vert \lt \infty$ alone by `Theorem 7.5` and `Theorem 7.7` (finite variance is not needed). To prove the asserted non-integrability $𝔼\vert\widehat{\beta}\vert = 𝔼\vert\bar{X} _ {n}\vert^{3} = \infty$ for every $n \ge 1$ when $(X _ {1}, \dots, X _ {n})$ are i.i.d. with $𝔼\vert X _ {1}\vert^{3} = \infty$ (note independence is essential: if $n = 2$ and $X _ {2} = -X _ {1}$, then $\bar{X} _ {2} = 0$ has $𝔼\vert\bar{X} _ {2}\vert^{3} = 0$), let $S _ {n} = \sum _ {i=1}^{n} X _ {i}$ and $S _ {-1} = \sum _ {i=2}^{n} X _ {i}$ (with $S _ {-1} = 0$ for $n = 1$), and choose $M \gt 0$ large enough that $p _ {M} = ℙ[\vert S _ {-1}\vert \le M] \gt 0$. On $\lbrace\vert S _ {-1}\vert \le M\rbrace$, $\vert X _ {1}\vert \le \vert S _ {n}\vert + M$ and convexity of $u \mapsto u^{3}$ on $[0, \infty)$ give $\vert X _ {1}\vert^{3} \le 4\vert S _ {n}\vert^{3} + 4M^{3}$; multiplying by $\mathbb{1}\lbrace\vert S _ {-1}\vert \le M\rbrace$ and using independence of $X _ {1}$ and $S _ {-1}$ yields $p _ {M}𝔼\vert X _ {1}\vert^{3} = 𝔼[\vert X _ {1}\vert^{3}\mathbb{1}\lbrace\vert S _ {-1}\vert \le M\rbrace] \le 4𝔼\vert S _ {n}\vert^{3} + 4M^{3}p _ {M}$, forcing $𝔼\vert S _ {n}\vert^{3} = \infty$ and hence $𝔼\vert\bar{X} _ {n}\vert^{3} = n^{-3}𝔼\vert S _ {n}\vert^{3} = \infty$.
+
+**Note.** Section 7.10 Continuous Mapping Theorem. Source passage: Ch_07/Ch_07.md, lines 314-314; manuscript p. 157.

@@ -1,0 +1,18 @@
+[Probability and Statistics: records](../README.md) / [`ch12`](README.md)
+
+### Definition (12.6 vector minimizer)
+
+**Depends on:** Definition (12.4 minimizer)
+
+**Statement.**
+The goal is to find the $m \times 1$ minimizer
+
+$$
+    x _ {0}=\underset{x}{\mathop{\mathrm{argmin}}\nolimits} f(x) .
+$$
+
+**Note (addendum).** Mathematical completion: For $f : \Theta \to ℝ$ on $\Theta \subseteq ℝ^{m}$ ($m \ge 1$), $\mathop{\mathrm{argmin}}\nolimits _ {x \in \Theta}f(x) := \lbrace x _ {0} \in \Theta : \forall x \in \Theta,\thinspace f(x _ {0}) \le f(x)\rbrace$ is nonempty if $\Theta$ is nonempty compact and $f$ is continuous (Magnus and Neudecker (2019, Theorem 7.1), or if $\Theta$ is nonempty closed and $f$ is lower semicontinuous and coercive, $\lim _ {\Vert x\Vert _ {2} \to \infty, x \in \Theta}f(x) = +\infty$), and is a singleton if $f$ is strictly convex on convex $\Theta$. For interior local optimality at $x _ {0} \in \mathop{\mathrm{int}}\nolimits(\Theta)$: (1) *First- and second-order necessary conditions* (Magnus and Neudecker (2019, Theorem 7.2)): if $f$ is Fréchet differentiable at $x _ {0}$, then $g(x _ {0}) = 0$ (interiority is essential, as $f(x) = a^{\prime}x$ on $\lbrace\Vert x\Vert _ {2} \le 1\rbrace$ shows), and if $f$ is twice Fréchet differentiable at $x _ {0}$, then $𝑯(x _ {0}) \ge 0$ (`Definition (A.11 positive semi-definite matrix)`); (2) *Second-order sufficient condition* (Magnus and Neudecker (2019, Theorem 7.4)): if $f$ is twice Fréchet differentiable at $x _ {0} \in \mathop{\mathrm{int}}\nolimits(\Theta)$ with $g(x _ {0}) = 0$ and $𝑯(x _ {0}) \gt 0$ (`Definition (A.11 positive definite matrix and matrix ordering)`), Rayleigh's bound $u^{\prime}𝑯(x _ {0})u \ge \lambda _ {\min}(𝑯(x _ {0}))\Vert u\Vert _ {2}^{2}$ (Horn and Johnson (2012, Theorem 4.2.2)) gives $f(x) \ge f(x _ {0}) + \frac{1}{4}\lambda _ {\min}(𝑯(x _ {0}))\Vert x - x _ {0}\Vert _ {2}^{2}$ near $x _ {0}$, ensuring a strict local minimum (and the global minimum if $f$ is convex on convex $\Theta$, Magnus and Neudecker (2019, Theorem 7.8); neither condition is reversible when $\det 𝑯(x _ {0}) = 0$, as $x _ {1}^{2} - x _ {2}^{4}$ and $\Vert x\Vert _ {2}^{4}$ show). In econometric M-estimation (`hansen_2022_econometrics :: Definition (22.1 m-estimator and criterion function)` and `hansen_2022_econometrics :: Theorem 22.1`), approximate numerical minimization within $o _ {p}(1)$ suffices for consistency (Newey and McFadden (1994, Theorem 2.1)) and within $o _ {p}(n^{-1})$ suffices for $\sqrt{n}$-asymptotic normality (Newey and McFadden (1994, Theorem 7.1)).
+
+**Note.** Section 12.6 Minimization in Multiple Dimensions. Source passage: Ch_12/Ch_12.md, lines 376-380; manuscript p. 259.
+
+**Note (references).** (1) Hansen, Bruce E. (2022): *Econometrics*, Princeton University Press. · [ISBN 978-0-691-23589-9](https://press.princeton.edu/books/hardcover/9780691235899/econometrics) (2) Horn, R. A. and C. R. Johnson (2012, copyright 2013). Matrix Analysis. 2nd ed. Cambridge University Press. · [DOI 10.1017/CBO9781139020411](https://doi.org/10.1017/CBO9781139020411) · ISBN 978-0-521-83940-2 (3) Magnus, Jan R., and H. Neudecker (2019): *Matrix Differential Calculus with Applications in Statistics and Econometrics*, Third Edition, Wiley. · [DOI 10.1002/9781119541219](https://doi.org/10.1002/9781119541219) (4) Newey, Whitney K. and Daniel L. McFadden (1994): “Large sample estimation and hypothesis testing,” in Robert Engle and Daniel McFadden (editors), *Handbook of Econometrics*, Volume 4, 2111-2245, North Holland. · [DOI 10.1016/s1573-4412(05)80005-4](https://doi.org/10.1016/s1573-4412%2805%2980005-4)

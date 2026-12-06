@@ -1,0 +1,12 @@
+[Econometrics: records](../README.md) / [`examples_ch02`](README.md)
+
+### Example (2.32 quantiles under censoring)
+
+**Depends on:** Example (2.32 top-coded income), Definition 2.10, Definition (2.2 quantiles and percentiles)
+
+**Statement.**
+A pessimistic conclusion might be that it is impossible to identify parameters of interest from censored data without parametric assumptions. Interestingly, this pessimism is unwarranted. It turns out that we can identify the quantiles $q _ {\alpha}$ of $F$ for $\alpha \leq ℙ[Y \leq \tau]$. For example, if 20\% of the distribution is censored we can identify all quantiles for $\alpha \in(0,0.8)$.
+
+**Note (addendum).** Mathematical completion (proof of quantile identification and atom/plateau boundary at $\tau$): Using the general quantile definition $q _ {\alpha}(F) := \inf\lbrace y \in ℝ : F(y) \ge \alpha\rbrace$ (`Definition (2.2 quantiles and percentiles)`, Footnote 6) and $F^{\ast}(u) = F(u)\mathbb{1}\lbrace u \lt \tau\rbrace + \mathbb{1}\lbrace u \ge \tau\rbrace$, note first that $F^{\ast}$ nonparametrically identifies the strict uncensored share $\alpha _ {-} := \lim _ {u \uparrow \tau} F^{\ast}(u) = ℙ[Y \lt \tau]$ (whereas $ℙ[Y \le \tau] = F(\tau)$ differs from $\alpha _ {-}$ if $F$ has a point mass at $\tau$). For every $\alpha \in (0, \alpha _ {-})$, there exists $u _ {0} \lt \tau$ with $F^{\ast}(u _ {0}) = F(u _ {0}) \ge \alpha$, so $\lbrace y \in ℝ : F(y) \ge \alpha\rbrace$ and $\lbrace y \in ℝ : F^{\ast}(y) \ge \alpha\rbrace$ share the same elements below $\tau$ and hence the exact same infimum $q _ {\alpha}(F) = q _ {\alpha}(F^{\ast}) \le u _ {0} \lt \tau$! At $\alpha = \alpha _ {-} \gt 0$, $\lbrace y \lt \tau : F(y) \lt \alpha _ {-}\rbrace = \lbrace y \lt \tau : F^{\ast}(y) \lt \alpha _ {-}\rbrace$ still yields $q _ {\alpha _ {-}}(F) = \sup\lbrace y \lt \tau : F^{\ast}(y) \lt \alpha _ {-}\rbrace = q _ {\alpha _ {-}}(F^{\ast}) \le \tau$. However, if $F$ has a point mass at $\tau$ ($\alpha _ {-} \lt F(\tau) \lt 1$), $F^{\ast}$ cannot distinguish $F(\tau) = 0.85$ (where $q _ {0.82}(F) = \tau$) from $\tilde{F}(\tau) = \alpha _ {-} = 0.80$ with mass shifted above $\tau$ (where $q _ {0.82}(\tilde{F}) \gt \tau$): thus for arbitrary $F$, $q _ {\alpha}(F)$ is nonparametrically identified for all $\alpha \in (0, ℙ[Y \lt \tau]]$, which coincides with $(0, ℙ[Y \le \tau]]$ whenever $ℙ[Y = \tau] = 0$ (continuous $F$ at $\tau$).
+
+**Note.** Section 2.32 Identification. Source passage: Ch_02/Ch_02.md, lines 1894-1894; manuscript p. 56.

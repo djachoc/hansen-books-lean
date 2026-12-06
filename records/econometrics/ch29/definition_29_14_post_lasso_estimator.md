@@ -1,0 +1,16 @@
+[Econometrics: records](../README.md) / [`ch29`](README.md)
+
+### Definition (29.14 Post-Lasso estimator)
+
+**Depends on:** Definition (29.8 Lasso estimator)
+
+**Statement.**
+The Lasso estimator $\widehat{\beta} _ {\text {Lasso }}$ simultaneously selects variables and shrinks coefficients. Shrinkage introduces bias into estimation. This bias can be reduced by applying least squares after Lasso selection. This is known as the **Post-Lasso** estimator.
+
+The procedure takes two steps. First, estimate the model $Y=X^{\prime} \beta+e$ by Lasso. Let $X _ {S}$ denote the variables in $X$ which have non-zero coefficients in $\widehat{\beta} _ {\text {Lasso }}$. Let $\beta _ {S}$ denote the corresponding coefficients in $\beta$. Second, the coefficient $\beta _ {S}$ is estimated by least squares, thus $\widehat{\beta} _ {S}=\left(𝑿 _ {S}^{\prime} 𝑿 _ {S}\right)^{-1}\left(𝑿 _ {S}^{\prime} 𝒀\right)$. This is the Post-Lasso least squares estimator. Belloni and Chernozhukov (2013) provide conditions under which the post-Lasso estimator has the same convergence rates as the Lasso estimator.
+
+**Note (addendum).** Mathematical completion: Two edge cases are needed for finite-sample well-posedness of $\widehat{\beta} _ {S} = (𝑿 _ {S}^{\prime}𝑿 _ {S})^{-1}𝑿 _ {S}^{\prime}𝒀$ (with $\widehat{\beta} _ {S^{c}} = 0$): (1) if $S = \emptyset$ ($\widehat{\beta} _ {\mathrm{Lasso}} = 0$, which occurs iff $\Vert2𝑿^{\prime}𝒀\Vert _ {\infty} \le \lambda$), set $\widehat{\beta} _ {\mathrm{Post\text{-}Lasso}} = 0$; (2) if $p \gt n$ and $\widehat{\beta} _ {\mathrm{Lasso}}$ is non-unique, an arbitrary interior point of $ℳ(\lambda)$ can have linearly dependent active columns $𝑿 _ {S}$, whereas every extreme-point Lasso solution (and the unique solution when columns of $𝑿$ are in general position, Tibshirani (2013, Lemma 3)) satisfies $\mathop{\mathrm{rank}}\nolimits(𝑿 _ {S}) = \vert S\vert \le \min(n, p)$ so $𝑿 _ {S}^{\prime}𝑿 _ {S} \gt 0$ is invertible (otherwise replace $(𝑿 _ {S}^{\prime}𝑿 _ {S})^{-1}𝑿 _ {S}^{\prime}$ by $𝑿 _ {S}^{\dagger}$). Belloni and Chernozhukov (2013, Theorem 2) prove that under Restricted/Sparse Eigenvalues (`Assumption 29.1`) and bounded sparse maximum eigenvalues of $𝑸 _ {n}$ (which control false positives via $\vert\widehat{S} \setminus S _ {0}\vert = O _ {p}(\Vert\beta\Vert _ {0}){}$), Post-Lasso eliminates $\ell _ {1}$-shrinkage bias on $\widehat{S}$ and attains the oracle rate $(\widehat{\beta} _ {\mathrm{PL}} - \beta)^{\prime}𝑸 _ {n}(\widehat{\beta} _ {\mathrm{PL}} - \beta) = O _ {p}((\Vert\beta\Vert _ {0} + \vert\widehat{S} \setminus S _ {0}\vert)(\log p)/n) = O _ {p}(\Vert\beta\Vert _ {0}(\log p)/n)$, with strictly smaller bias when $\widehat{S} \supseteq S _ {0}$.
+
+**Note.** Section 29.14 Post-Lasso. Source passage: Ch_29/Ch_29.md, lines 541-543; manuscript p. 938.
+
+**Note (references).** (1) Belloni, Alexandre, Victor Chernozhukov (2013): “Least squares after model selection in high-dimensional sparse models,” *Bernoulli*, 19, 521-547. · [DOI 10.3150/11-bej410](https://doi.org/10.3150/11-bej410) (2) Tibshirani, Ryan J. (2013): “The lasso problem and uniqueness,” *Electronic Journal of Statistics*, 7, 1456-1490. · [DOI 10.1214/13-EJS815](https://doi.org/10.1214/13-EJS815)

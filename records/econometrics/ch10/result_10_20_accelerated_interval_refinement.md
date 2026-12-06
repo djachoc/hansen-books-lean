@@ -1,0 +1,22 @@
+[Econometrics: records](../README.md) / [`ch10`](README.md)
+
+### Result (10.20 accelerated interval refinement)
+
+**Depends on:** Definition (10.18 accelerated bias-corrected percentile interval), Definition (10.19 percentile-t interval), Definition (10.20 asymptotic refinement)
+
+**Regime.** Smooth-function expansion setting for the accelerated and studentized intervals.
+
+**Delivers.** Asymptotic equivalence and refinement for the accelerated interval.
+
+**Statement.**
+The $\mathrm{BC} _ {a}$ interval, however, can be shown to be asymptotically equivalent to the percentile-t interval, and thus achieves an asymptotic refinement. We do not make this demonstration here as it is advanced. See Section 3.10.4 of Hall (1992).
+
+**Proof.** Not proved in source. The book says: "We do not make this demonstration here as it is advanced." It points to Hall (1992), Section 3.10.4, a monograph on the bootstrap that this chapter also cites earlier; the argument lies outside both books.
+
+**Note (addendum).** Mathematical completion (omitted proof of `Result (10.20 accelerated interval refinement)`): Following Hall (1992, Section 3.10.4, eqs. 3.85–3.96), assume the smooth function model $\widehat{\theta} = g(\bar{h})$ under `Theorem 10.15` ($𝔼[\Vert h(Y _ 1)\Vert^6] \lt \infty$, $g \in C^3$ near $\mu$, $V _ \theta = \sigma^2 \gt 0$, and Cramér's condition), with nonparametric delta-method scale $\widehat{\sigma}$ and linear influence function $\psi _ i = 𝑮'(h(Y _ i) - \mu)$ of standardized skewness $\gamma _ \psi = 𝔼[\psi _ 1^3]/\sigma^3$. Writing $n^{-1/2}b$ for the leading mean bias of $S = n^{1/2}(\widehat{\theta} - \theta)/\sigma$ and $\beta _ 2$ for the standardized quadratic curvature of $g$ (Hall (1992, eqs. 3.85–3.89)), the Edgeworth polynomials of $S$ and $T = n^{1/2}(\widehat{\theta} - \theta)/\widehat{\sigma}$ are $p _ 1(x) = -b - \frac{1}{6}(\gamma _ \psi + 3\beta _ 2)(x^2 - 1)$ and $q _ 1(x) = -b + \frac{1}{6}(2\gamma _ \psi + 3\beta _ 2)x^2 + \frac{1}{6}(\gamma _ \psi + 3\beta _ 2)$. Evaluating at $x = 0$ gives $z _ 0^\ast = \Phi^{-1}(ℙ^\ast(S^\ast \le 0)) = n^{-1/2}\widehat{p} _ 1(0) + o _ p(n^{-1/2}) = n^{-1/2}(-b + \frac{1}{6}\gamma _ \psi + \frac{1}{2}\beta _ 2) + o _ p(n^{-1/2})$, while Efron's jackknife acceleration satisfies $\widehat{a} = \frac{1}{6}n^{-1/2}\gamma _ \psi + o _ p(n^{-1/2})$. Expanding the $\mathrm{BC} _ a$ normal quantile $z _ {x(1-\alpha)} = z _ 0^\ast + \frac{z _ {1-\alpha} + z _ 0^\ast}{1 - \widehat{a}(z _ {1-\alpha} + z _ 0^\ast)} = z _ {1-\alpha} + 2z _ 0^\ast + \widehat{a} z _ {1-\alpha}^2 + o _ p(n^{-1/2})$ and substituting into $q _ \beta^\ast(\widehat{\theta}^\ast) = \widehat{\theta} + n^{-1/2}\widehat{\sigma}[z _ \beta - n^{-1/2}\widehat{p} _ 1(z _ \beta) + o _ p(n^{-1/2})]$ at $\beta = x(1 - \alpha)$ yields $q _ {x(1-\alpha)}^\ast = \widehat{\theta} + n^{-1/2}\widehat{\sigma}[z _ {1-\alpha} + 2z _ 0^\ast + \widehat{a} z _ {1-\alpha}^2 - n^{-1/2}\widehat{p} _ 1(z _ {1-\alpha}) + o _ p(n^{-1/2})]$. Computing the $n^{-1/2}$ coefficient identically gives $2(-b + \frac{1}{6}\gamma _ \psi + \frac{1}{2}\beta _ 2) + \frac{1}{6}\gamma _ \psi z^2 - [-b - \frac{1}{6}(\gamma _ \psi + 3\beta _ 2)(z^2 - 1)] = -b + \frac{1}{6}(2\gamma _ \psi + 3\beta _ 2)z^2 + \frac{1}{6}(\gamma _ \psi + 3\beta _ 2) = q _ 1(z)$! Hence $q _ {x(1-\alpha)}^\ast = \widehat{\theta} - n^{-1/2}\widehat{\sigma} q _ \alpha^\ast(T^\ast) + o _ p(n^{-1})$ matches the one-sided $\text{percentile-}t$ endpoint to second order, yielding one-sided coverage $1 - \alpha + o(n^{-1/2})$ ($O(n^{-1})$ under 8th moments; note that equal-tailed two-sided $C^{\mathrm{bca}}$ retains $O(n^{-1})$ error, unlike symmetric $\text{percentile-}t$'s $O(n^{-2}){}$).
+
+**Note.** Section 10.20 Percentile-t Asymptotic Refinement. Source passage: Ch_10/Ch_10.md, lines 1167-1167; manuscript p. 286.
+
+**Note (references).** (1) Hall, Peter (1992): *The Bootstrap and Edgeworth Expansion*, Springer-Verlag. · [DOI 10.1007/978-1-4612-4384-7](https://doi.org/10.1007/978-1-4612-4384-7)
+
+**Note (machine verification):** [Partial Lean 4 proof](../../../lean/Hansen_METRICS/Ch10/BootstrapTestsAndRegression.lean#L1867-L2016). Proved: the result, given the Edgeworth expansions of the statistic and of its bootstrap version, and that the chance of a zero standard error vanishes faster than one over the square root of n. Not proved: those expansions. Also: [`result_10_20_accelerated_interval_refinement_op`](../../../lean/Hansen_METRICS/Ch10/BootstrapTestsAndRegression.lean#L2053-L2094)

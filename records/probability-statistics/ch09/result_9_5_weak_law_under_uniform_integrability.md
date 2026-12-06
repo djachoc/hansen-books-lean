@@ -1,0 +1,22 @@
+[Probability and Statistics: records](../README.md) / [`ch09`](README.md)
+
+### Result (9.5 weak law under uniform integrability)
+
+**Depends on:** Definition 9.1, Definition (9.5 integrable random variable)
+
+**Regime.** Independent and uniformly integrable sequence. An i.i.d. sequence with a finite absolute first moment is given as a special case.
+
+**Delivers.** Weak law of large numbers for the sample mean.
+
+**Statement.**
+If $X _ {i}$ is i.i.d. and $𝔼\vert X\vert\lt\infty$ it is uniformly integrable. Uniform integrability is more general, allowing for non-identically distributed random variables, yet imposing enough homogeneity so that many results for i.i.d. random variables hold as well for uniformly integrable random variables. For example, if $X _ {i}$ is an independent and uniformly integrable sequence then the WLLN holds for the sample mean.
+
+**Proof.** Not proved in source.
+
+**Note (addendum).** Mathematical completion (omitted proof of weak law under uniform integrability): (1) If $\lbrace X _ {i}\rbrace _ {i \ge 1}$ are identically distributed with $𝔼\vert X _ {1}\vert \lt \infty$, then $\sup _ {i \ge 1} 𝔼[\vert X _ {i}\vert\mathbb{1}\lbrace\vert X _ {i}\vert \gt M\rbrace] = 𝔼[\vert X _ {1}\vert\mathbb{1}\lbrace\vert X _ {1}\vert \gt M\rbrace] \to 0$ as $M \to \infty$ by `Definition (9.5 integrable random variable)`, so $\lbrace X _ {i}\rbrace$ is uniformly integrable. (2) For heterogeneous $\lbrace X _ {i}\rbrace _ {i \ge 1}$, require $𝔼\vert X _ {i}\vert \lt \infty$ for every $i \ge 1$ (so $\lim _ {M \to \infty} \sup _ {i \ge 1} 𝔼[\vert X _ {i}\vert\mathbb{1}\lbrace\vert X _ {i}\vert \gt M\rbrace] = 0$) and pairwise (or mutual) independence (independence is indispensable: for $X _ {i} \equiv X _ {1}$ with $ℙ[X _ {1} = \pm 1] = 1/2$, $\lbrace X _ {i}\rbrace$ is uniformly bounded and hence uniformly integrable with $𝔼[X _ {i}] = 0$, yet $\bar{X} _ {n} = X _ {1} \overset{p\rule[-0.5ex]{0pt}{0pt}}{\nrightarrow} 0$). Because $𝔼[\bar{X} _ {n}]$ need not converge when $\mu _ {i} := 𝔼[X _ {i}]$ varies with $i$, the heterogeneous WLLN states that $\bar{X} _ {n} - 𝔼[\bar{X} _ {n}] \xrightarrow{p} 0$ — and in fact converges in $L^{1}$ (cf. Davidson (1994, Theorem 19.7) and Davidson (1994, Corollary 19.9) for martingale differences): fix ${\epsilon \gt 0}$ and pick $M \gt 0$ such that $\sup _ {i \ge 1} 𝔼[\vert X _ {i}\vert\mathbb{1}\lbrace\vert X _ {i}\vert \gt M\rbrace] \le \epsilon/4$. Split $X _ {i} = Y _ {i} + W _ {i}$ with $Y _ {i} := X _ {i}\mathbb{1}\lbrace\vert X _ {i}\vert \le M\rbrace$ and $W _ {i} := X _ {i}\mathbb{1}\lbrace\vert X _ {i}\vert \gt M\rbrace$. For the tail average, $𝔼\vert n^{-1}\sum _ {i=1}^{n} (W _ {i} - 𝔼[W _ {i}])\vert \le n^{-1}\sum _ {i=1}^{n} 2𝔼\vert W _ {i}\vert \le \epsilon/2$. For the truncated average, $Y _ {1}, \dots, Y _ {n}$ are pairwise independent (Theorem 4.7) and hence uncorrelated (Theorem 4.8) with $\mathop{\mathrm{var}}\nolimits[Y _ {i}] \le 𝔼[Y _ {i}^{2}] \le M^{2}$, so Theorem 2.11 and Theorem 4.10 give $𝔼\vert n^{-1}\sum _ {i=1}^{n} (Y _ {i} - 𝔼[Y _ {i}])\vert \le (\mathop{\mathrm{var}}\nolimits[n^{-1}\sum _ {i=1}^{n} Y _ {i}])^{1/2} = (n^{-2}\sum _ {i=1}^{n} \mathop{\mathrm{var}}\nolimits[Y _ {i}])^{1/2} \le M/\sqrt{n} \lt \epsilon/2$ for all $n \gt 4M^{2}/\epsilon^{2}$. Thus $𝔼\vert\bar{X} _ {n} - 𝔼[\bar{X} _ {n}]\vert \lt \epsilon$ for all $n \gt 4M^{2}/\epsilon^{2}$, and Markov's inequality (Theorem 7.3) yields $\bar{X} _ {n} - 𝔼[\bar{X} _ {n}] \xrightarrow{p} 0$ (so $\bar{X} _ {n} \xrightarrow{p} \mu$ whenever $n^{-1}\sum _ {i=1}^{n} \mu _ {i} \to \mu$).
+
+**Note.** Section 9.5 Uniform Integrability. Source passage: Ch_09/Ch_09.md, lines 182-182; manuscript p. 182.
+
+**Note (references).** (1) Davidson, James (1994): *Stochastic Limit Theory: An Introduction for Econometricians*, Oxford University Press. · [DOI 10.1093/0198774036.001.0001](https://doi.org/10.1093/0198774036.001.0001)
+
+**Note (machine verification):** [Lean 4 proof](../../../lean/Hansen_PSE/Ch09/UniformIntegrabilityAndMoments.lean#L384-L398). Also: [`result_9_5_weak_law_uniform_integrability_part2_pairwise`](../../../lean/Hansen_PSE/Ch09/UniformIntegrabilityAndMoments.lean#L400-L652), [`result_9_5_weak_law_uniform_integrability_part1`](../../../lean/Hansen_PSE/Ch09/UniformIntegrabilityAndMoments.lean#L117-L127), [`result_9_5_weak_law_uniform_integrability_part2`](../../../lean/Hansen_PSE/Ch09/UniformIntegrabilityAndMoments.lean#L129-L382)
