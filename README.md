@@ -15,6 +15,9 @@
 
 [David T. Jacho-Chávez](https://www.davidjachochavez.org)
 
+> [!IMPORTANT]
+> The records follow the drafts of the two books that Bruce E. Hansen made public, dated 7 September 2021, and not the editions published by Princeton University Press in 2022. The published editions are the definitive versions of both books. The drafts are not identical to them: wording, results, numbering and page references can differ. Check any result against the published book before citing it.
+
 This repository covers two books by Bruce E. Hansen, *Probability and Statistics for Economists* and *Econometrics*. It holds one record for each theorem, definition, example and exercise, a proof in <a href="https://lean-lang.org"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/lean-logo-official-TM-white-2400x900.svg"><img src="assets/lean-logo-official-TM-transparent-2400x900.svg" alt="Lean" height="18" align="absmiddle"></picture></a> 4 for 1,069 of those records (20 of them partial, as each of those records says), and a knowledge graph of the links between them.
 
 | | Probability and Statistics | Econometrics | Both books |
@@ -31,7 +34,7 @@ The graph of both books has 516 links that go from one book to the other.
 
 ## Disclaimer
 
-The records were extracted from the last PDF versions of *Probability and Statistics for Economists* and *Econometrics* that Bruce E. Hansen made publicly available, both dated 7 September 2021. They were not extracted from the copy-edited versions published by Princeton University Press, so wording, numbering and page references may differ from the printed books. Bruce E. Hansen holds all copyrights in the two books, and their text is reproduced here for study and teaching. The notes, the Lean code and the graphs were prepared by David T. Jacho-Chávez, who maintains this repository. Any error they contain, or that the extraction introduced, is his alone.
+The records were extracted from the last PDF versions of *Probability and Statistics for Economists* and *Econometrics* that Bruce E. Hansen made publicly available, both dated 7 September 2021. They were not extracted from the copy-edited versions published by Princeton University Press, so wording, numbering and page references may differ from the printed books. The author regards the published editions as the definitive versions. Bruce E. Hansen holds all copyrights in the two books, and their text is reproduced here for study and teaching. The notes, the Lean code and the graphs were prepared by David T. Jacho-Chávez, who maintains this repository. Any error they contain, or that the extraction introduced, is his alone.
 
 ## What is here
 

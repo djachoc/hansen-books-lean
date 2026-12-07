@@ -14,7 +14,7 @@ abstract: >-
 type: software
 license: Apache-2.0
 repository-code: https://github.com/djachoc/hansen-books-lean
-date-released: 2026-12-06
+date-released: 2026-12-07
 authors:
   - family-names: Jacho-Chávez
     given-names: David T.
